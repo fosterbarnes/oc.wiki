@@ -1,0 +1,48 @@
+# Install
+
+## Requirements
+
+| Feature | Needs |
+|---|---|
+| oc | Windows 10 or 11, x64; PowerShell 7 (`pwsh`) on PATH |
+| Claude Code models | Claude Code CLI (`claude`), installed and signed in |
+| Cursor models | Node.js on PATH and a Cursor account |
+| `/work` and `/done` | Git, and the project must be a git repository |
+| Sidebar file search | [Everything](https://www.voidtools.com/) running, with `es.exe` on PATH |
+| Scripts or sub-agents opening in a new tab | WezTerm or Windows Terminal |
+| Pasting images with `ctrl+v` | WezTerm |
+| `/revive` rebuilding oc | Bun (not 1.4.0) and a copy of oc's source |
+
+## Install
+
+**Note:** TODO(release): There is no public installer yet. The release zip has no `oc.exe`/`occ.exe`,
+and `.scripts/install.ps1` targets a fixed personal folder. Update these steps when that is fixed.
+
+1. Download the latest `windows-x64` zip from [Releases](https://github.com/fosterbarnes/oc/releases).
+2. Extract it to a folder you keep, for example `%LOCALAPPDATA%\oc`.
+3. Add that folder to your PATH.
+4. Open a new PowerShell 7 window and run `oc`.
+
+The first launch starts the background server. Later launches connect to it, so they open faster.
+
+To use Claude Code models, install and sign in to the Claude Code CLI first. To use Cursor models,
+pick a Cursor model in `/models` and sign in through your browser.
+
+## Running next to stock OpenCode
+
+oc and stock OpenCode use the same data and config folders by default: `%USERPROFILE%\.local\share\opencode`
+and `%USERPROFILE%\.config\opencode`. To keep them apart, start one with different
+`XDG_DATA_HOME`, `XDG_CONFIG_HOME`, and `XDG_STATE_HOME` values, and make sure `OPENCODE_DB` is not
+set to a shared path. If both resident servers run at the same time, use different server ports.
+
+## Uninstall
+
+Delete the install folder and remove it from PATH. To also remove oc's stored data, config, and
+state, optionally delete:
+
+- `%USERPROFILE%\.local\share\opencode`
+- `%USERPROFILE%\.config\opencode`
+- `%USERPROFILE%\.local\state\opencode`
+
+**Warning:** These folders are shared with stock OpenCode by default. Deleting them also removes
+stock OpenCode data and settings stored there.

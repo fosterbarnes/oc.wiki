@@ -1,0 +1,72 @@
+# Sidebar
+
+## Sidebar
+
+**Sidebar position** in `ctrl+o` puts the sidebar on the left, right, top, or bottom. Top and
+bottom size to their content, up to half the terminal height.
+
+Top to bottom:
+
+- **Session, model, and reasoning:** click to switch session, change model, or cycle reasoning level. These follow the current session.
+- **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`.
+- **Context, MCP, and LSP** (from stock OpenCode).
+- **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. (beta)
+- **Sub-agents:** the session's running and recently finished sub-agents. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
+- **Todos** (from stock OpenCode). Off by default; turn on with **Enable todos** in `ctrl+o`.
+- **Scripts:** see [Script runner](#script-runner).
+- **Files:** a tree of the project, or any folder you set as the file root. Click a file to put its path in your prompt; right-click to also copy it. Search uses [Everything](https://www.voidtools.com/) (needs `es.exe` on PATH and Everything running).
+- **Changed files:** click to open in your editor (`openEditedWith`, set per file extension).
+- **Footer:** project path and git branch.
+
+Settings are saved to `%USERPROFILE%\.config\openSidebar\config.json`, or `.config/openSidebar.json`
+in a project to override them there.
+
+## Script runner
+
+The sidebar lists two kinds of scripts:
+
+- `package.json` scripts, run with the project's package manager (bun, pnpm, yarn, or npm, from the lock file).
+- Files in the project's `.scripts` folder, run by extension: PowerShell, sh, Bash, Zsh, Python, Node, TypeScript, cmd, Ruby, and PHP by default.
+
+Click a script to run it. Right-click to paste it into your prompt and copy it. Pinned scripts (`*`)
+sort first.
+
+`Configure project scripts` sets the shell, which languages and extensions count (add your own), and
+where scripts open. In WezTerm or Windows Terminal they can open in a new tab, a new window, or a
+split; elsewhere they open in their own window.
+
+## Sidebar settings
+
+Global settings are in `%USERPROFILE%\.config\openSidebar\config.json`. A project can override
+settings in `.config/openSidebar.json`.
+
+| Key | Values | Default | What it does |
+|---|---|---|---|
+| `projectDirectory` | Existing directory path | Current project/config root | Selects the directory shown in the sidebar. |
+| `visibility.showMcp` | Boolean | `true` | Controls MCP visibility. Legacy top-level `showMcp` is also read. |
+| `visibility.showLsp` | Boolean | `true` | Controls LSP visibility. Legacy top-level `showLsp` is also read. |
+| `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | `openai`, `cursor`, `opencode-go`, `openrouter` | Selects the provider usage meters shown. |
+| `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
+| `scripts.shell.args` | Array of strings | `-NoLogo`, `-NoExit`, `-Command` | Sets shell arguments before a package-script command. |
+| `scripts.terminal` | `native`, `wezterm-tab`, `wezterm-window`, `wezterm-horizontal`, `wezterm-vertical` | `native` | Chooses where scripts open. |
+| `scripts.wezterm.horizontal` | `{ "Percent": 1..99 }` or `{ "Cells": positive integer }` | `{ "Percent": 50 }` | Sets the size of a side-by-side script split. |
+| `scripts.wezterm.vertical` | `{ "Percent": 1..99 }` or `{ "Cells": positive integer }` | `{ "Percent": 50 }` | Sets the size of a stacked script split. |
+| `scripts.languages[]` | Objects with `id`, `title`, `enabled`, `launcher`, and `extensions` | Built-ins: PowerShell, sh, Bash, Zsh, Python, Node, TypeScript, cmd, Ruby, PHP | Adds or changes runnable script languages, launchers, and extensions. |
+| `scripts.languages[].id` | Nonempty string | Built-in language IDs | Identifies a script language to add or override. |
+| `scripts.languages[].title` | Nonempty string | Built-in display title | Sets the language name in script settings. |
+| `scripts.languages[].enabled` | Boolean | Built-in value; otherwise `true` | Enables discovery of scripts with the language's extensions. |
+| `scripts.languages[].launcher.executable` | Nonempty command or path | Existing launcher; new language uses `pwsh` | Selects the executable used for matching script files. |
+| `scripts.languages[].launcher.args` | Array of strings | Existing arguments; new language uses `[]` | Sets launcher arguments before the script file. |
+| `scripts.languages[].extensions` | Array of extensions | Existing extensions; new language uses `[]` | Selects file extensions recognized as runnable scripts. Extensions are normalized to lowercase with a leading dot. |
+| `scriptPins` | Array of strings | `[]` | Stores pinned script identifiers. |
+| `favoriteFileRoots` | Array of existing directories | `[]` | Stores favorite file-browser roots. |
+| `fileRootPins` | Legacy array of existing directories | Unset | Supplies favorites only when `favoriteFileRoots` is not an array. |
+| `recentFileRoots` | Array of existing directories | `[]` | Stores recently used file-browser roots. |
+| `fileRoots.<sessionID>.customRoots` | Array of existing directories | `[]` per session | Stores additional file-browser roots for a session. |
+| `fileRoots.<sessionID>.activeRoot` | Existing directory path | Unset; project directory is used | Chooses the active file-browser root for a session. |
+| `cursorSessionToken` | Nonempty token string; legacy migration input | Unset | Migrates an old Cursor usage token to a separate file and removes this JSON key. |
+
+The project file accepts the same settings over global defaults. Script and usage settings are
+normally configured globally through the sidebar.
+Valid nested visibility flags take precedence over legacy top-level flags, independently for
+MCP and LSP. Saved visibility choices survive reopening the project.

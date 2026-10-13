@@ -1,0 +1,26 @@
+# FAQ
+
+**Do I need Claude Code or Cursor subscriptions?** No. oc works with any model stock
+OpenCode supports. The Claude Code and Cursor models are extras for people who already pay for
+those plans.
+
+**Does this replace OpenCode?** No. oc is a fork of OpenCode 1.18.29 with extra features. Stock
+OpenCode is still the stable, general option.
+
+**Is using my Claude subscription this way allowed?**
+For chat, oc runs the official, unmodified Claude Code CLI, which you sign in to through
+Anthropic's own login. Anthropic's Claude Code terms describe signing in to the unmodified Claude
+Code CLI with your own subscription as allowed, and forbid third-party apps that use subscription
+credentials directly. One exception to be aware of: the optional Claude usage meter in the sidebar
+(off by default) reads the CLI's saved token to fetch your usage numbers. The Cursor provider talks to Cursor's service in an
+unofficial way. oc is not affiliated with Anthropic, Cursor, or OpenAI; you are responsible for
+following each provider's terms.
+
+**Why doesn't `ctrl+c` quit?** In oc's key layout it clears the prompt. Quit with `ctrl+x q` or
+`/exit`, or switch to stock keys with **Keybind layout** in `ctrl+o`.
+
+**Why is oc still running after I closed the window?** That's the background server; it makes the
+next launch fast. Stop it with `oc --kill-server`, or run `opencode` instead if you'd rather not have it (see
+[Launching](Launching)).
+
+**Is there a macOS or Linux version?** Not currently. oc is built and tested on Windows only.
