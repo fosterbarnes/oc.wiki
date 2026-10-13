@@ -1,4 +1,7 @@
-# Troubleshooting
+Find your error message below. If it isn't listed, turn on [debug logging](#logs-and-debug-logging)
+and [open an issue](https://github.com/fosterbarnes/oc/issues/new) with the log.
+
+## Error messages
 
 **"Resident port 127.0.0.1:4096 is occupied..."** Another program, or an oc server this launcher
 does not own, is using the port. Close it, or set a different `server.port` in `oc.json`.

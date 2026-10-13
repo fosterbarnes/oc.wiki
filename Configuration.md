@@ -1,8 +1,16 @@
-# Configuration
+Every setting oc adds on top of [OpenCode's own settings](https://opencode.ai/docs/config/). Most
+of these can also be changed from `ctrl+o`; you only need this page to edit files by hand.
 
-oc reads stock OpenCode settings as usual. These are the verified oc-specific settings. Global
-configuration files live in `%USERPROFILE%\.config\opencode\`. Defaults describe behavior when a
-key is omitted.
+Global files live in `%USERPROFILE%\.config\opencode\`. A default is what happens when the key is
+left out.
+
+| File | Holds |
+|---|---|
+| [`oc.json`](#ocjson) | Launcher, background server, revive, startup animation |
+| [`opencode.jsonc`](#opencodejsonc-oc-additions) | Todos, context limit, images, agents, permissions |
+| [`tui.json`](#tuijson-or-tuijsonc) | Editor, sidebar, sub-agent tabs, keys |
+| `provider.claude-code.options` | See [Claude Code](Claude-Code#claude-provider-options) |
+| `openSidebar\config.json` | See [Sidebar](Sidebar#sidebar-settings) |
 
 ## `oc.json`
 
@@ -35,8 +43,7 @@ fields are preserved; sub-agent controls use native configuration below.
 
 ## `opencode.jsonc` oc additions
 
-These settings may be in global or project `opencode.jsonc`. `provider.claude-code.options.*`
-settings are nested under `provider.claude-code.options`.
+These settings may be in global or project `opencode.jsonc`.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
@@ -59,33 +66,8 @@ settings are nested under `provider.claude-code.options`.
 | `permission.plan_execute` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that asks how to execute a completed plan. |
 | `permission.plan_next_phase` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that starts the next plan phase in a new Go session. |
 | `permission.plan_closeout` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that archives a completed plan. |
-| `provider.claude-code.options.cliPath` | Executable path or command | `claude` | Selects the Claude Code executable. |
-| `provider.claude-code.options.cwd` | Directory path | Session directory, then live process directory, then captured project directory | Overrides the working directory for Claude child processes. |
-| `provider.claude-code.options.accounts` | Array of Claude config directories, in order | Unset; the CLI's normal login | Pools several Claude logins as one account. |
-| `provider.claude-code.options.defaultSubagentModel` | Model identifier | Unset | Supplies a fallback Claude model for discovered subagents without a full provider/model pin. |
-| `provider.claude-code.options.skipPermissions` | Boolean | `true`, unless a permission preset overrides it | Enables Claude CLI permission bypass for ordinary tool-enabled turns. |
-| `provider.claude-code.options.permissionMode` | `acceptEdits`, `auto`, `bypassPermissions`, `default`, `dontAsk`, `plan` | Unset | Selects Claude Code's permission mode. |
-| `provider.claude-code.options.permissionPreset` | `read-only` | Unset | Applies a read-only bundle that overrides bypass, permission mode, proxy selection, and tool restrictions. |
-| `provider.claude-code.options.mcpConfig` | String or array of strings | Unset | Supplies additional MCP configuration to the Claude provider. |
-| `provider.claude-code.options.strictMcpConfig` | Boolean | Unset for ordinary turns; forced true for command and text-only turns | Restricts Claude to the supplied MCP configuration. |
-| `provider.claude-code.options.proxyTools` | `task`, `task_batch`, `question`, `session_tail`, `run_after_turn`, `time` | `Task`, `run_after_turn`, `time` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch`. |
-| `provider.claude-code.options.proxyOpencodeTools` | Array of oc registry tool names, case-insensitive | Empty/unset | Forwards named oc tools through the proxy using the calling agent's permissions. |
-| `provider.claude-code.options.stripContextReminders` | Boolean | `false` | Removes DCP reminder blocks when no reachable compress proxy needs them. |
-| `provider.claude-code.options.extraDisallowedTools` | Array of Claude built-in tool names | Empty/unset | Disables additional Claude tools by name. |
-| `provider.claude-code.options.proxyToolTimeoutMs` | Map of tool names to nonnegative milliseconds; `0` removes deadline; maximum `2147483647` | Task, task_batch, and question have no deadline; other tools: `600000` | Overrides proxy tool deadlines. |
-| `provider.claude-code.options.ignoreAnthropicApiKey` | Boolean | `false` | Removes Anthropic API credentials from Claude child environments so stored subscription login can be used. |
-| `provider.claude-code.options.idleProcessTimeoutMs` | Milliseconds; omit or use `0` to disable | Disabled | Stops an idle retained Claude worker while keeping its session available for resume. |
-| `provider.claude-code.options.turnStats` | Boolean | `false` | Adds cost, duration, and token summary beneath finished Claude replies. |
-| `provider.claude-code.options.webSearch` | `claude`, `disabled`, or an oc tool name | `claude` | Uses Claude's own search, disables it, or routes it through the selected oc search tool. |
-| `provider.claude-code.options.hotReloadMcp` | Boolean | `true` | Reopens the retained Claude process between turns when oc MCP configuration changes. |
-| `provider.claude-code.options.multiStepContinuation` | Boolean | `true` | Adds a prompt hint encouraging Claude to continue multi-step work within one turn. |
-| `provider.claude-code.options.autoContinueIncompleteTurns` | Boolean or `smart` | `smart` | Continues incomplete Claude results within the same oc turn when enabled. |
-| `provider.claude-code.options.logging.file` | Boolean | `false` | Enables the Claude provider's file log. |
-| `provider.claude-code.options.logging.dir` | Directory path | `~/.local/share/opencode-claude-code/` | Sets the provider's file-log directory when file logging is enabled. |
-| `provider.claude-code.options.logging.mode` | `silent` or `debug` | `silent` | Chooses whether lower-level provider log messages are echoed to the TUI. |
-| `provider.claude-code.options.logging.level` | `debug`, `info`, `notice`, `warn`, `error` | `info` | Sets the minimum provider log level. |
 
-For Claude usage notes, see [Claude Code](Claude-Code).
+Claude Code provider options are on the [Claude Code](Claude-Code#claude-provider-options) page.
 
 ## `tui.json` or `tui.jsonc`
 

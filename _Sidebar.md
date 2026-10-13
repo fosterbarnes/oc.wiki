@@ -1,24 +1,27 @@
-**[Home](Home)**
+### [oc wiki](Home)
 
-**Start**
+**Get started**
 - [Install](Install)
-- [FAQ](FAQ)
-- [Troubleshooting](Troubleshooting)
-
-**Using oc**
 - [Launching](Launching)
+- [Keybinds](Keybinds)
+
+**Daily use**
 - [Sessions](Sessions)
 - [Sidebar](Sidebar)
-- [Keybinds](Keybinds)
-- [Configuration](Configuration)
+- [Agents and Skills](Agents-and-Skills)
 
 **Models**
 - [Claude Code](Claude-Code)
 - [Cursor](Cursor)
 
-**Agents**
-- [Agents and Skills](Agents-and-Skills)
+**Reference**
+- [Configuration](Configuration)
 - [Companion Tools](Companion-Tools)
+
+**Help**
+- [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)
 
 **Contributing**
 - [Developing](Developing)
+- [Editing this wiki](Editing-This-Wiki)

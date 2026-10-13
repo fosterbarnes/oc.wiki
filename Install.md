@@ -1,4 +1,4 @@
-# Install
+What oc needs, how to install it, and how to remove it.
 
 ## Requirements
 
@@ -15,8 +15,9 @@
 
 ## Install
 
-**Note:** TODO(release): There is no public installer yet. The release zip has no `oc.exe`/`occ.exe`,
-and `.scripts/install.ps1` targets a fixed personal folder. Update these steps when that is fixed.
+> [!WARNING]
+> There is no public installer yet. The release zip does not include `oc.exe` or `occ.exe`, so
+> these steps describe the intended flow. <!-- TODO(release): update when installers are portable. -->
 
 1. Download the latest `windows-x64` zip from [Releases](https://github.com/fosterbarnes/oc/releases).
 2. Extract it to a folder you keep, for example `%LOCALAPPDATA%\oc`.
@@ -44,5 +45,6 @@ state, optionally delete:
 - `%USERPROFILE%\.config\opencode`
 - `%USERPROFILE%\.local\state\opencode`
 
-**Warning:** These folders are shared with stock OpenCode by default. Deleting them also removes
-stock OpenCode data and settings stored there.
+> [!CAUTION]
+> These folders are shared with stock OpenCode by default. Deleting them also removes stock
+> OpenCode data and settings stored there.

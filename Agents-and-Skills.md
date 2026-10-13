@@ -1,4 +1,4 @@
-# Agents and Skills
+How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 
 ## Commands and skills
 

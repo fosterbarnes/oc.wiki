@@ -1,17 +1,37 @@
-# oc wiki
+**oc** is a Windows build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code and
+Cursor models, one session list for every project, a background server for fast launches, and a
+sidebar with usage, files, scripts, and sub-agents.
 
-For a quick overview and download, see the [README](https://github.com/fosterbarnes/oc#readme).
+> [!NOTE]
+> oc is Windows only for now. Features marked **(beta)** work but are still being polished.
 
-- [Install](Install): requirements, install, coexistence with stock OpenCode, and uninstall.
-- [Launching](Launching): oc launchers, background server, `opencode`, revive, and ocdebug.
-- [Sessions](Sessions): session lists, status marks, names, questions, context limit, `/work`, and `/done`.
-- [Sidebar](Sidebar): sidebar sections, script runner, and sidebar settings.
-- [Keybinds](Keybinds): key table, leader key, quitting, and the full key reference.
-- [Configuration](Configuration): oc configuration files and verified settings.
-- [Claude Code](Claude-Code): Claude Code models, behavior, and provider options.
-- [Cursor](Cursor): Cursor models, sign-in, and runtime details.
-- [Agents and Skills](Agents-and-Skills): slash commands, skills, and agent settings.
-- [Troubleshooting](Troubleshooting): common errors, log locations, and debug logging.
-- [FAQ](FAQ): common questions about oc and provider accounts.
-- [Companion Tools](Companion-Tools): separate tools that work with oc.
-- [Developing](Developing): source tree, project references, and development requirements.
+## Quick start
+
+1. **Install:** follow [Install](Install).
+2. **Open a project:** run `oc <folder>`, or `occ` to reopen your last session. See [Launching](Launching).
+3. **Pick a model:** press `ctrl+m`. To use your Claude or Cursor subscription, see
+   [Claude Code](Claude-Code) or [Cursor](Cursor).
+4. **Find oc's commands:** press `ctrl+o` for the oc command list.
+
+`ctrl+c` does not quit in oc. Quit with `ctrl+x` then `q`, or `/exit`. See [Keybinds](Keybinds).
+
+## Find a topic
+
+| I want to... | Page |
+|---|---|
+| Install, update, or uninstall oc | [Install](Install) |
+| Open projects, restart oc, or stop the background server | [Launching](Launching) |
+| Find old sessions, mark them done, or work in a copy of the repo | [Sessions](Sessions) |
+| Use the sidebar: usage, files, scripts, sub-agents | [Sidebar](Sidebar) |
+| Learn or change the keys | [Keybinds](Keybinds) |
+| Use my Claude subscription, or several Claude accounts | [Claude Code](Claude-Code) |
+| Use my Cursor subscription | [Cursor](Cursor) |
+| Write agents, commands, and skills | [Agents and Skills](Agents-and-Skills) |
+| Look up a setting | [Configuration](Configuration) |
+| Fix an error or find the logs | [Troubleshooting](Troubleshooting) |
+
+## Help
+
+- Common questions: [FAQ](FAQ)
+- Something broken: [Troubleshooting](Troubleshooting), then [open an issue](https://github.com/fosterbarnes/oc/issues)
+- Build oc from source: [Developing](Developing)

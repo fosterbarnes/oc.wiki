@@ -1,5 +1,3 @@
-# Companion Tools
-
 These are separate projects that work with oc. They are not bundled with it.
 
 <!-- TODO(user): add links once these are public, or remove any you won't publish. -->

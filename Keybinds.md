@@ -1,6 +1,4 @@
-# Keybinds
-
-New keys (`ctrl+x` is the leader key: press it, then the next key):
+Keys oc adds or changes. `ctrl+x` is the leader key: press it, then the next key.
 
 | Key | Where | Action |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Sessions
+Finding, marking, naming, and handing off sessions, and working in a copy of your repo.
 
 ## Session list and marks
 

@@ -1,6 +1,6 @@
-# Sidebar
+The panel next to the chat: usage, plugins, sub-agents, scripts, files, and changes.
 
-## Sidebar
+## Sections
 
 **Sidebar position** in `ctrl+o` puts the sidebar on the left, right, top, or bottom. Top and
 bottom size to their content, up to half the terminal height.
@@ -18,8 +18,8 @@ Top to bottom:
 - **Changed files:** click to open in your editor (`openEditedWith`, set per file extension).
 - **Footer:** project path and git branch.
 
-Settings are saved to `%USERPROFILE%\.config\openSidebar\config.json`, or `.config/openSidebar.json`
-in a project to override them there.
+Choices you make in the sidebar are saved for you; see [Sidebar settings](#sidebar-settings) to edit
+them by hand.
 
 ## Script runner
 

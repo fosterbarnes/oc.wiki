@@ -1,4 +1,4 @@
-# Developing
+Where to look when building or changing oc itself.
 
 - What oc adds and how complete each part is: [FORK.md](https://github.com/fosterbarnes/oc/blob/main/FORK.md)
 - Stock OpenCode in this checkout: [README.OG.md](https://github.com/fosterbarnes/oc/blob/main/README.OG.md)

@@ -1,4 +1,4 @@
-# Launching
+How to open oc, what keeps running in the background, and how to restart or update oc in place.
 
 ## oc and occ
 

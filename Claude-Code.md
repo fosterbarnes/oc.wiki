@@ -1,5 +1,3 @@
-# Claude Code
-
 oc runs the Claude Code CLI installed on your machine, signed in with your own account. Claude
 Code keeps its own system prompt, built-in tools, transcript, and `/compact`. oc streams the
 replies into the session, and the context % updates while a turn is still running.
