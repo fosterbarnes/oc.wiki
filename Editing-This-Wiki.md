@@ -1,5 +1,10 @@
 How this wiki is laid out, so pages stay easy to find and consistent.
 
+The wiki is the source of truth for how oc works for users. The
+[README](https://github.com/fosterbarnes/oc#readme) is the short pitch and links here; when a
+feature changes, update its wiki page. How the code works lives in the repo (`FORK.md`,
+`AGENTS.md`), not here.
+
 ## Layout
 
 - `Home.md` is the landing page: what oc is, a quick start, and a "find a topic" table.

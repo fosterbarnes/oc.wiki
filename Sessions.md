@@ -39,10 +39,20 @@ right away. Changing the setting does not interrupt running agents.
 
 `/work` copies the project into a git worktree next to it and moves the session there. The copy
 includes your staged, unstaged, and untracked changes; your own folder and git index are not
-touched. If the project has a `package.json`, the copy gets a `bun install`.
+touched. Ignored regular root `.env*` files are copied; other ignored files are not. If the
+project has a `package.json`, the copy gets a `bun install`. `/work` waits until the current turn
+is idle, and only you can run it. The agent is told it is in a copy: its changes merge back
+unstaged, it must not commit, and it should call `work_done` when finished (or you run `/done`).
 
-`/done` brings the copy's changes back into the original folder as unstaged edits, leaves your own
-work there alone, and deletes the copy. Differences in whitespace or line endings alone are
-ignored. If both sides changed the same lines, your folder is left untouched, the copy gets
-conflict markers, and the agent is asked to fix them; run `/done` again when it finishes. A copy
-made from a copy returns to the copy it came from.
+`/done` waits for the current turn to succeed, then brings the copy's changes back into the
+original folder as unstaged edits, leaves your own work there alone, moves the session back, and
+deletes the copy. It never commits. Differences in whitespace or line endings alone are ignored.
+
+If both sides changed the same lines, your folder is left untouched, the copy gets conflict markers
+(binaries, deletions, and renames have none), and the agent is asked to resolve every listed path
+and call `work_done` with those paths. The server retries after that turn, at most two rounds. A
+bare `/done` does not mark pending conflicts as resolved.
+
+A copy made from a copy returns to the copy it came from; finish nested copies before their parent.
+If cleanup fails after a successful merge, run `/done` again from the parent. After a server
+restart, run `/done` again to resume.

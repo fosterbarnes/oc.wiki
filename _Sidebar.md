@@ -22,6 +22,9 @@
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
+**About**
+- [Why I made oc](Why-I-Made-oc)
+
 **Contributing**
 - [Developing](Developing)
 - [Editing this wiki](Editing-This-Wiki)

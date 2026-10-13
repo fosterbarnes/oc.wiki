@@ -35,3 +35,4 @@ sidebar with usage, files, scripts, and sub-agents.
 - Common questions: [FAQ](FAQ)
 - Something broken: [Troubleshooting](Troubleshooting), then [open an issue](https://github.com/fosterbarnes/oc/issues)
 - Build oc from source: [Developing](Developing)
+- Why oc exists: [Why I made oc](Why-I-Made-oc)

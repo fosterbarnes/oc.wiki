@@ -1,4 +1,19 @@
-Keys oc adds or changes. `ctrl+x` is the leader key: press it, then the next key.
+Keys oc adds or changes, and other behavior that differs from stock OpenCode. `ctrl+x` is the
+leader key: press it, then the next key.
+
+## Behavior changes
+
+- **Quitting:** `ctrl+c` clears the prompt and never quits. Quit with `ctrl+x q` or `/exit`.
+- **Closing the last window doesn't stop oc:** the background server keeps running, so the next
+  launch opens where you left off. Stop it with `oc --kill-server` or from `ctrl+o`
+  ([Launching](Launching#background-server)).
+- **The session list shows every project,** not just the folder you're in. Picking a session opens
+  it in its own folder.
+- **oc sessions are named `<folder> - <task>`** after your first prompt, using `/rename`'s model.
+- **Sending a prompt marks the session in progress.** Agents can't mark it complete or failed
+  unless you allow it ([Sessions](Sessions#session-list-and-marks)).
+
+## Keys
 
 | Key | Where | Action |
 |---|---|---|

@@ -10,6 +10,9 @@ general option.
 
 ## Is using my Claude subscription this way allowed?
 
+<!-- TODO(user): review this answer before publishing. Sources: https://code.claude.com/docs/en/legal-and-compliance
+and https://www.theregister.com/software/2026/02/20/anthropic-clarifies-ban-on-third-party-tool-access-to-claude/5014546 -->
+
 For chat, oc runs the official, unmodified Claude Code CLI, which you sign in to through
 Anthropic's own login. Anthropic's Claude Code terms describe signing in to the unmodified Claude
 Code CLI with your own subscription as allowed, and forbid third-party apps that use subscription

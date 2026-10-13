@@ -29,6 +29,17 @@ The first launch starts the background server. Later launches connect to it, so 
 To use Claude Code models, install and sign in to the Claude Code CLI first. To use Cursor models,
 pick a Cursor model in `/models` and sign in through your browser.
 
+## Windows integration
+
+- **Terminal tab:** the title starts with `■` in the active agent's color, and busy, idle, and
+  error states show as tab progress where the terminal supports it. WezTerm colors the square
+  through the tab-title snippet in
+  [docs/wezterm.md](https://github.com/fosterbarnes/oc/blob/main/docs/wezterm.md).
+- **WezTerm and Windows Terminal:** scripts and sub-agents can open in a new tab, window, or split.
+- **File search:** the sidebar uses [Everything](https://www.voidtools.com/) through `es.exe`.
+- **No flashing consoles:** the background server and its child processes run hidden.
+- **PowerShell 7:** the launcher uses `pwsh` to start the server.
+
 ## Running next to stock OpenCode
 
 oc and stock OpenCode use the same data and config folders by default: `%USERPROFILE%\.local\share\opencode`
