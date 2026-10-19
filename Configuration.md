@@ -55,7 +55,10 @@ These settings may be in global or project `opencode.jsonc`.
 | `command_palette.order` | Object mapping command names to finite numbers | `{}` | Moves numbered commands before unlisted commands within each category, with lower numbers first. |
 | `instructionsByModel` | Map of model glob patterns to path/URL arrays or `{ "base": string }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |
 | `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
+| `time.clock` | `24h` or `12h` | `24h` | Clock format for every time oc shows. Set it from **Time** in the oc palette. |
+| `time.timezone` | `auto` or an IANA zone such as `America/Chicago` | `auto` | Time zone for displayed times, the agent `time` tool, the date in the system prompt, and warm-up schedules. `auto` uses the system zone. Read from global `opencode.jsonc` only. |
 | `command.<name>.permission` | Permission action or tool rules using `allow`, `ask`, and `deny` | Unset | Applies permissions to this command's turn rather than changing the session permanently. |
+| `command.<name>.toolHost` | Map of tool names (or `*`) to `auto`, `oc`, or `harness` | `auto` for every tool | On Claude Code, chooses between Claude Code's own tool and oc's tool for this command's turn. See [Agents and Skills](Agents-and-Skills). |
 | `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in Tab cycling. The default agent stays first. |
 | `agent.<name>.display_name` | String | Title-cased agent name | Sets the readable agent label shown in the TUI. |
 | `agent.<name>.forceModel` or `agent.<name>.options.forceModel` | Claude model name | Unset | Overrides the Claude model for this agent unless it pins a full provider/model identifier. |
@@ -76,8 +79,10 @@ Claude Code provider options are on the [Claude Code](Claude-Code#claude-provide
 | `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`; no editor if both are unset | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. |
 | `sidebar_button_style` | `minimal` or `outlined` | `minimal` | Shows sidebar buttons as compact text or outlined buttons. |
 | `keybind_preset` | `oc` or `opencode` | `oc` | Chooses oc shortcuts or stock OpenCode shortcuts plus oc-only commands. |
+| `theme` | Theme name | Unset; `oc` uses `drac`, `opencode` uses `opencode` | Forces one theme in both `oc` and `opencode`, overriding the palette picks. See [Launching](Launching#opencode-no-background-server). |
 | `subagent_tabs.click` | `inline` or `tab` | `inline` | Opens a clicked sub-agent in this view or in a new terminal tab. |
 | `subagent_tabs.auto_open` | Boolean | `false` | Opens each new sub-agent in its own terminal tab. |
+| `smooth_streaming` **(beta)** | Boolean | `false` | Reveals streamed replies and reasoning at a steady pace instead of in bursts, about 130 ms behind arrival. A finished part shows its full text at once. Toggle it with **Smooth streaming** in `ctrl+o`. |
 | `palette_keys` | Object mapping command names to key chords | `{}` | Hotkeys for palette commands, set with **Set hotkey** (`ctrl+k`) in the command list. |
 | `keybinds.selection_copy_mode` | Binding | `none` | Binds the toggle between mouse-release copying and Ctrl+C copying. |
 | `keybinds.oc_settings_palette` | Binding | `ctrl+o` | Opens the oc command palette. |
@@ -94,11 +99,14 @@ Claude Code provider options are on the [Claude Code](Claude-Code#claude-provide
 | `keybinds.session_complete_toggle` | Binding | `ctrl+shift+return` | Toggles the session's complete mark. |
 | `keybinds.session_failed_toggle` | Binding | `ctrl+shift+backspace` | Toggles the session's failed mark. |
 | `keybinds.session_in_progress_toggle` | Binding | `ctrl+shift+i` | Toggles the session's in-progress mark. |
-| `keybinds.model_favorite_move_up` | Binding | `shift+up` | Moves a favorite model upward. |
-| `keybinds.model_favorite_move_down` | Binding | `shift+down` | Moves a favorite model downward. |
+| `keybinds.model_favorite_category` | Binding | `ctrl+g` | Opens the selected favorite's [category picker](Keybinds#favorite-model-categories). |
+| `keybinds.model_favorite_move_up` | Binding | `shift+up` | Moves a favorite model upward; at the top of its category it joins the category above. |
+| `keybinds.model_favorite_move_down` | Binding | `shift+down` | Moves a favorite model downward; at the bottom of its category it joins the category below. |
 | `keybinds.model_hidden_toggle` | Binding | `ctrl+h` | Toggles a model's hidden status. |
 | `keybinds.prompt_submit_background` | Binding | `ctrl+return` | Sends a Home prompt to a new session while staying on Home. |
 | `keybinds["dialog.session.status.cycle"]` | Binding | `ctrl+s` | Cycles the session picker's status filter. |
+| `keybinds["dialog.session_rename.copy"]` | Binding | `ctrl+c` | Copies the session's current name from the rename dialog. |
+| `keybinds["dialog.close"]` | Binding | oc: none; opencode: `ctrl+c` | Closes the open dialog. Set to `ctrl+c` to restore stock behavior in the oc layout. `esc` always closes. |
 | `keybinds["prompt.autocomplete.favorite"]` | Binding | `ctrl+f` | Toggles a slash-menu entry's favorite status. |
 | `keybinds.app_exit` | Binding | oc: `<leader>q`; opencode: `ctrl+c`, `ctrl+d`, `<leader>q` | Changes the exit shortcut so Ctrl+C does not quit in the oc layout. |
 | `keybinds.model_list` | Binding | oc: `ctrl+m`, `<leader>m`; opencode: `<leader>m` | Opens the model picker. |
@@ -117,3 +125,14 @@ Claude Code provider options are on the [Claude Code](Claude-Code#claude-provide
 A binding may be a shortcut string, keystroke object, binding object, or array of these. Use `false`
 or `none` to disable it. User overrides take precedence over the selected preset. For the full key
 list, see [Keybinds](Keybinds).
+
+## Reloading without a restart
+
+`/reload` in the oc palette (`ctrl+o`, next to **Revive**) reloads the project's config, agents,
+commands, skills, providers, MCP servers, and server plugins. It does not rebuild oc. It is refused
+while a session in that project is working; sessions in other projects do not block it. While the
+reload runs (usually about a second), a prompt sent in that project is refused as busy; send it
+again. If the config is invalid, oc keeps the old settings and shows the error.
+
+`/reload` does not reload plugin module code, process environment variables, launcher settings in
+`oc.json`, or TUI plugins. Use **Revive** for those.

@@ -6,6 +6,18 @@ These are separate projects that work with oc. They are not bundled with it.
   the background server.
 - **SuperPlan, SuperGo, and Debug agents:** planning and execution agent profiles that use oc's
   plan tools (`plan_execute`, `plan_next_phase`, `plan_closeout`).
-- **bgShell:** plugin that runs independent commands as parallel background jobs.
 - **Crow:** keeps each Crow tab on one oc session.
 - **Everything search MCP:** MCP server for fast file search through Everything.
+
+## bgShell (retired)
+
+The bgShell plugin is retired. oc's built-in background shell replaces it (see
+[Sessions](Sessions#background-shell)). To move over:
+
+1. Stop any bgShell jobs that are still running.
+2. Remove the bgShell plugin from your config.
+3. Change calls to `bgRun` into `bash` with `background: true`. `bgStatus` and `bgKill` keep their
+   names.
+4. For Claude Code, opt in to the built-in tools by setting `proxyOpencodeTools` in the
+   [Claude Code](Claude-Code#claude-provider-options) provider options to
+   `["bash", "bgStatus", "bgKill"]`.

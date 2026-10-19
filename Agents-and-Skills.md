@@ -12,6 +12,59 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 - **Per-command permissions:** a `permission:` block in a command file's frontmatter (`allow` or
   `deny` per tool) applies only to that command's turn. For example, a planning command can allow
   writing plan files and nothing else, or a command can allow `session_complete`.
+- **Which tools a command uses on Claude Code:** commands keep Claude Code's own tools (Bash,
+  Read, Edit, ...). A tool switches to oc's version only when the command limits it, for example
+  edits allowed only in a plans folder, because only oc can check those limits. Override this per
+  tool with `toolHost:` in a command or skill file's frontmatter:
+
+  ```yaml
+  toolHost:
+    "*": auto      # default for every tool
+    bash: harness  # always Claude Code's own Bash
+    edit: oc       # always oc's edit tool
+  ```
+
+  `auto` picks as described above, `oc` always uses oc's tool, and `harness` always uses Claude
+  Code's own tool, even if the command limits it. A tool the command denies stays off either way.
+  Claude Code's WebSearch has no oc version, so it follows the command's `websearch` permission,
+  and `websearch: oc` turns it off. Normal oc models always use oc's tools, and Cursor already runs its tools through oc.
+
+## Agent files
+
+- **Hot reload:** add, edit, or remove an agent file in `agents/` (for example a new entry in
+  `agents/sub/general.md`) and the next task call can use it, without a restart. If a file breaks,
+  oc keeps the last version that worked and shows a toast. A Claude Code chat sees new names in its
+  task tool's list after its Claude process restarts, but it can already call them by name.
+- Plugin changes to agents remain applied after hot reload. Fields the plugin did not change
+  still follow your agent-file edits.
+- Not hot reloaded: files a `{file:...}` prompt points to, `agent` blocks in `opencode.jsonc`, and
+  a config folder that did not exist when oc started. Use `/reload` for those.
+
+## Managing subagents
+
+Open `/viewSub` to list subagents, grouped by provider, then model, with each entry's effort on the right.
+Press **Enter** on an entry to copy its name. Choose **Add subagent…** or press **Ctrl+A**,
+select a model, and select one or more efforts if available. **No effort** uses the provider
+default. Confirm the selection, then edit the suggested name. Multiple efforts create separate
+entries with effort suffixes.
+
+Press **Ctrl+D** twice on a selected entry to delete it. This shortcut works only in the
+Subagents dialog and only for names in its writable agent file. The list refreshes after
+adding or deleting.
+
+The default writable file is `~/.config/opencode/agents/sub/general.md`. The `subagentFile`
+setting in `opencode.jsonc` can select another existing agent file. Keep that file under a loaded
+`agents/` directory so its entries are discovered and hot reloaded. Edits preserve comments and
+the Markdown body; malformed YAML or unsupported mapping layouts are rejected without writing.
+
+### Per-session on/off
+
+**Session subagents** (`/sessionSub`, or the **Subagents** button in the sidebar) switches subagents
+on or off for the current chat only. Agent files and config are untouched. **All subagents** removes
+the task tool from that chat. Switched-off subagents leave the task tool's list and their calls are
+refused. The sidebar button shows how many are off. A change applies from the next message. Naming an
+agent yourself with `@agent` still runs it. A Claude Code chat keeps its old list until its Claude
+process restarts, but calls to switched-off subagents are still refused.
 
 ## Tools
 
@@ -19,8 +72,14 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
   to `%LOCALAPPDATA%\oc\images` and the agent gets its path. **Clear saved images** in `ctrl+o`
   empties that folder.
-- **bgRun:** with the bgShell plugin installed, **bgRun** in `ctrl+o` shows or hides its
-  background-job tools from agents.
+- **Background shell:** `bash` takes `background: true` to start a job that keeps running.
+  `bgStatus` and `bgKill` manage it. **bgRun** in `ctrl+o` shows or hides these tools from agents.
+  Details are on [Sessions](Sessions#background-shell).
+- **Sub-agent model:** the `task` tool takes an optional `model`: `provider/model`, or
+  `provider/model#variant` for a variant. It applies to that one call. This picks the model only;
+  the child agent's permissions and prompt do not change, and the parent's reasoning effort is not
+  passed down. On Claude, an explicit model overrides an agent's `forceModel` and
+  `defaultSubagentModel` for that turn. The task row shows the `provider/model#variant` in use.
 
 ## Agent settings
 

@@ -4,13 +4,23 @@ replies into the session, and the context % updates while a turn is still runnin
 
 - **Skills:** oc's skills load as native Claude Code skills.
 - **oc tools:** oc offers some of its own tools to Claude through the `proxyTools` setting. The
-  default is subagents (`Task`), `run_after_turn`, and `time`; add `Question` for oc's question
-  prompts. Subagents started this way show up in oc's sidebar.
+  default is subagents (`Task`), `run_after_turn`, `time`, and `schedule`; add `Question` for
+  oc's question prompts. Subagents started this way show up in oc's sidebar.
+- **Scheduling:** `schedule` lets Claude queue a prompt for later (`schedule_prompt`,
+  `schedule_list`, `schedule_cancel`). It lands in the session's queue like a prompt you
+  scheduled yourself, survives restarts, and fires once. Claude Code's own `CronCreate` and
+  `ScheduleWakeup` are off, so its `/loop` skill does not work under oc.
+- **Tools oc turns off:** `EnterWorktree` and `ExitWorktree` (they move Claude into another
+  folder that oc does not track), and `Workflow` whenever oc runs Claude's subagents.
+  Background Bash jobs and `Monitor` still work, but end when Claude's process restarts (oc
+  restart, account switch, `/reload`).
 - **Todos:** with todos on, Claude's task list fills oc's todo list at the end of each turn.
 - **Start fresh:** a new Claude conversation in an existing chat gets your last exchange, so it
   isn't starting blind.
 - **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party harness
-  management**. Running chats keep the old CLI until their process restarts.
+  updates**, alongside **Update all** and the other harness updaters. Account switching,
+  warm-up, and auto-resume stay under **Third party harness management**. Running chats keep
+  the old CLI until their process restarts.
 
 If Claude says your account isn't logged in, run `claude auth login` and resend your message.
 
@@ -19,7 +29,7 @@ If Claude says your account isn't logged in, run `claude auth login` and resend 
 List Claude config folders in `accounts` and oc treats them as one account:
 
 ```jsonc
-"provider": { "claude-code": { "options": { "accounts": ["~/.claude", "~/.claudeSecond"] } } }
+"provider": { "claude-code": { "options": { "accounts": ["~/.claude", "~/.claude2"] } } }
 ```
 
 A chat stays on one login until Claude rejects a request for usage, then continues the same turn on
@@ -27,12 +37,115 @@ the next login. Logins already at 100% are skipped. **Switch Claude account** in
 by hand, and the sidebar shows a usage row per account with `«` on the active one. Sign each folder
 in once with `$env:CLAUDE_CONFIG_DIR = '<folder>'; claude auth login`.
 
+## Schedule Claude warm-up (beta)
+
+oc can send a tiny scheduled Haiku greeting for each connected Claude subscription login so an
+idle five-hour usage window may start before your main work. Greetings are separate from ordinary
+chats and do not appear in the session list.
+
+Requires Claude Code 2.1.293 or later and a stored Claude subscription login. API-key and
+third-party-provider logins are not eligible. An unsupported CLI reports an update requirement.
+If the CLI is missing, no connected-account warm-up entries appear.
+
+### Palette entries
+
+With at least one connected subscription login, `ctrl+o` under **Third party harness management**
+lists one entry per login:
+
+```text
+Schedule Claude warm-up: .claude
+Schedule Claude warm-up: .claude2
+```
+
+Labels come from the global account pool. If two folders share a basename, the parent path is
+shown so you can tell them apart. With no connected logins, there is no warm-up entry.
+
+Signing out hides that account's entry and leaves its saved schedule dormant. Signing back into
+the same configured account folder restores it. A temporary status-probe error keeps the last
+known account list and displays the error.
+
+Schedules are **machine-global**. They follow the global `accounts` list in `opencode.jsonc`
+only. A project file that overrides `provider.claude-code` for that project does **not** schedule
+background warm-ups for that override.
+
+### Defaults and schedule shape
+
+| Setting | Default |
+|---|---|
+| Enabled | Off until you save a nonempty schedule |
+| Times per day | Up to four distinct `HH:mm` values |
+| Time format | Typed as 24-hour `HH:mm` (for example `07:00`, `12:00`, `22:00`); shown in the **Time** clock format |
+| Time zone | The **Time** zone in the oc palette (shown on the dialog) |
+| Modes | **Every day** (one list) or **By weekday** (seven day rows) |
+| Empty day | No warm-up that day |
+| Pause | Keeps all times; only sending stops |
+| Clear everything | Saving an entirely empty schedule turns warm-up off |
+
+Shipped builds start with no enabled times. Switching between **Every day** and **By weekday**
+in the editor only applies when you **Save** (weekday mode starts with seven identical rows;
+daily mode takes Monday's times from weekday mode).
+
+### While you edit times
+
+For each complete valid `HH:mm` while typing or pasting, the dialog shows an **Est. reset** time
+five hours later, including next-day rollover (for example `22:00` → `03:00` the next day).
+Incomplete tokens such as `07:` have no preview yet.
+
+> [!NOTE]
+> Previews are labeled **If this starts a new 5-hour window.** They are estimates for ordinary
+> days, not Claude's live reset clock and not a promise that an already-active window will move.
+> Previewing never sends a message or reads usage.
+
+The saved view also shows the next scheduled attempt (with the server time zone) and the **latest**
+attempt only: time plus outcome, or **No attempts yet**. There is no run history.
+
+### When greetings run and what they skip
+
+The server listener fires each due time while the server is running. You do not need a TUI window open.
+
+| Host | Background warm-ups |
+|---|---|
+| Resident `oc` (`oc` / `occ`) | Continue after you close every TUI while the server stays up |
+| Native `opencode` | Only while that `opencode` process is alive |
+
+If the PC sleeps, the server stops, or a tick is late by more than about a minute, missed slots
+are **skipped**. oc does not catch up with a burst of back-to-back greetings.
+
+Each greeting is one small CLI call (Haiku, low effort, no tools, not stored as an oc session).
+A greeting can still run when a TUI is already open.
+
+### What success means (and does not)
+
+Paid Claude plans share **five-hour session** limits and **weekly** limits across Claude.ai,
+Claude Code, and Desktop for the same account. Model, effort, context, and tools affect
+consumption. Warm-up aligns timing when the account is idle; it does **not** add weekly
+allowance or reserve usage.
+
+> [!WARNING]
+> First-message anchoring after idle is reported by third-party tools but **not** guaranteed by
+> Anthropic. Treat **Claude Settings → Usage** as the source of truth. A greeting during an
+> already-active window cannot move that window's reset. A warm-up more than five hours before
+> work may expire before it helps.
+
+When a send completes successfully, the outcome is **Prompt sent**, not “window started” or
+“reset scheduled.” A rate-limited or failed attempt is a failed warm-up, not proof that a window
+was anchored.
+
+If the account has **extra usage** (or similar paid overflow) enabled, a warm-up at the limit may
+still bill. oc does not promise free requests. See [When usage runs out](#when-usage-runs-out) for
+auto-resume and context-limit behavior during normal chats.
+
 ## When usage runs out
 
 - **Auto-resume:** when every account hits its limit, oc can continue the session by itself after
-  the reset. Turn it on with **Enable auto-resume after usage reset** in `ctrl+o`. It stops after 5
-  automatic resumes in a row, or when you send a message yourself. Off by default.
+  the reset. Open **Claude auto-resume** under Third party harness management in `ctrl+o` to turn
+  it on using the **Auto-resume: on/off** toggle and to see or cancel scheduled resumes.
+  It stops after 5 automatic resumes in a row, or
+  when you send a message yourself. Off by default.
 - **Context limit:** see [Sessions](Sessions#context-limit).
+
+The footer (`resumes at 13:01` or `resumes at 1:01 PM`) and the scheduled resume list follow
+**Time** in the oc palette, like every other time oc shows.
 
 ## Claude provider options
 
@@ -49,7 +162,8 @@ Set these under `provider.claude-code.options` in `opencode.jsonc`.
 | `permissionPreset` | `read-only` | Unset | Applies a read-only bundle that overrides bypass, permission mode, proxy selection, and tool restrictions. |
 | `mcpConfig` | String or array of strings | Unset | Supplies additional MCP configuration to the Claude provider. |
 | `strictMcpConfig` | Boolean | Unset for ordinary turns; forced true for command and text-only turns | Restricts Claude to the supplied MCP configuration. |
-| `proxyTools` | Case-insensitive names: `task`, `task_batch`, `question`, `session_tail`, `run_after_turn`, `time` | `Task`, `run_after_turn`, `time` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch`. |
+| `proxyTools` | Case-insensitive names: `task`, `task_batch`, `question`, `session_tail`, `run_after_turn`, `time`, `schedule` | `Task`, `run_after_turn`, `time`, `schedule` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch`; `schedule` adds `schedule_prompt`, `schedule_list`, and `schedule_cancel`. |
+| `claudeSettings` | Object of Claude Code `settings.json` keys | Unset | Applies these settings to every Claude process, whichever pooled account runs it (for example `{ "autoCompactEnabled": true }`). Takes effect when Claude's process next starts. oc logs a warning at startup when pooled accounts disagree on a key this does not pin. |
 | `proxyOpencodeTools` | Array of oc registry tool names, matched case-insensitively | Empty/unset | Forwards additional named oc tools through the proxy using the calling agent's permissions. |
 | `stripContextReminders` | Boolean | `false` | Removes DCP reminder blocks when no reachable compress proxy needs them. |
 | `extraDisallowedTools` | Array of Claude built-in tool names | Empty/unset | Disables additional Claude tools by name. |

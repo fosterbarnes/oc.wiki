@@ -8,7 +8,7 @@ bottom size to their content, up to half the terminal height.
 Top to bottom:
 
 - **Session, model, and reasoning:** click to switch session, change model, or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`.
+- **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode).
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. (beta)
 - **Sub-agents:** the session's running and recently finished sub-agents. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
@@ -20,6 +20,18 @@ Top to bottom:
 
 Choices you make in the sidebar are saved for you; see [Sidebar settings](#sidebar-settings) to edit
 them by hand.
+
+## Usage calendar
+
+**Usage calendar** in the Usage menu (or **Show usage calendar** in `ctrl+o`) lists upcoming resets
+for every shown provider and Claude account, grouped by day, with a count per day for the next week
+at the top. Each window shows only its next known reset: a 5-hour window that has not started has
+none. Cursor's billing cycle end is listed as its renewal.
+
+Usage APIs do not report Claude or Codex subscription dates, so add them under **Subscription
+dates**: a name, then either a day of the month (renews monthly; short months use their last day)
+or an end date as `YYYY-MM-DD`. An ended subscription stays listed for a week. Select an entry to
+remove it.
 
 ## Script runner
 
@@ -46,6 +58,7 @@ settings in `.config/openSidebar.json`.
 | `visibility.showMcp` | Boolean | `true` | Controls MCP visibility. Legacy top-level `showMcp` is also read. |
 | `visibility.showLsp` | Boolean | `true` | Controls LSP visibility. Legacy top-level `showLsp` is also read. |
 | `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | `openai`, `cursor`, `opencode-go`, `openrouter` | Selects the provider usage meters shown. |
+| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }` | `[]` | Subscription dates shown in the usage calendar. |
 | `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
 | `scripts.shell.args` | Array of strings | `-NoLogo`, `-NoExit`, `-Command` | Sets shell arguments before a package-script command. |
 | `scripts.terminal` | `native`, `wezterm-tab`, `wezterm-window`, `wezterm-horizontal`, `wezterm-vertical` | `native` | Chooses where scripts open. |
@@ -70,3 +83,6 @@ The project file accepts the same settings over global defaults. Script and usag
 normally configured globally through the sidebar.
 Valid nested visibility flags take precedence over legacy top-level flags, independently for
 MCP and LSP. Saved visibility choices survive reopening the project.
+
+The project file records its owning folder in `configDirectory` automatically so saved paths
+follow a copied or moved checkout. You do not need to set it by hand.

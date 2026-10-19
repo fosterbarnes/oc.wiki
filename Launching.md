@@ -19,7 +19,7 @@ It keeps running after you close the last window.
 - `oc --restart-server` restarts it and keeps your windows open.
 - `oc --kill-server` stops it and closes this instance's oc windows.
 - `oc --shutdown-all` closes this instance's oc windows and terminal panes, then stops the server.
-  Other programs and the debug instance are left alone.
+  Other programs and native `opencode` windows are left alone.
 - Shut down and restart are also in `ctrl+o`.
 
 Change the port with `server.port` in `%USERPROFILE%\.config\opencode\oc.json`.
@@ -33,6 +33,10 @@ same sessions and every other oc feature, but no background server and no `oc` c
 window stops its running work. It shows a `⦿` instead of a square in the terminal tab, and server
 shut down and restart are hidden. `oc --shutdown-all` leaves `opencode` windows running. (beta)
 
+`oc` and `opencode` keep separate themes: `oc` starts on `drac`, `opencode` on stock `opencode`.
+**Switch theme** changes the window you are in; in `oc`, **Switch opencode theme** sets the one
+`opencode` uses. A `theme` in `tui.json` overrides both.
+
 A session can only run in one window at a time. Another window gets "Session is running in another
 oc process".
 
@@ -45,11 +49,30 @@ builds oc, swaps in the new files with rollback if anything fails, then restarts
 waits for a key and reopens the old oc. `/revive-no-install` only restarts. Progress goes to
 `revive.log`.
 
-In a WezTerm window with several tabs, `/revive` reopens every tab in order: oc tabs return to
-their session, and shell tabs return as shells in the same folder.
+In a WezTerm window with several tabs, `/revive` moves this instance's oc tabs, in order, to a new
+window, each back on its session, then closes only those tabs in the old window. Shells,
+native `opencode`, and other oc instances keep running in the old window, which stays open if
+anything is left in it.
 
-## ocdebug
+## Updating oc
 
-ocdebug runs as a separate debug instance on port 4097. It uses its own `opencode-debug` data,
-config, state, and cache folders. On first run, missing debug config, assets, and `auth.json` are
-seeded from production without overwriting existing files.
+When oc starts, it checks oc's [GitHub releases](https://github.com/fosterbarnes/oc/releases) once
+and shows a notice if a newer version exists. Run `/update` to install it: oc downloads the release
+first and checks each zip against the SHA-256 shown on the release page (a missing or mismatched
+hash cancels the update), then stops, swaps in `oc.exe` and `opencode.exe` with
+rollback if anything fails, and reopens like `/revive`. **Skip this version** in `/update` silences
+the notice until a newer release ships. Set `"autoupdate": false` in `opencode.jsonc` to turn the
+startup check off. `opencode upgrade` only reports whether an update exists. oc never installs
+updates on its own, and never installs stock OpenCode.
+
+## Native test builds (beta)
+
+`/revive-single` opens a new tab in WezTerm or Windows Terminal, or a new console window.
+It builds only native `opencode.exe` from your saved `revive.build.source`, installs that file,
+then opens the current directory and session. Run `/revive` once to save a source folder first.
+The current oc window, other windows, and resident server keep running. A failed build leaves
+the installed executable unchanged and waits for Enter. Terminal launch failures show an error.
+
+This replaces ocdebug. It shares production sessions and data, including database migrations;
+it is not an isolated profile. The old debug scripts report their retirement without running
+builds or installs. Old debug data folders and executables are not deleted automatically.

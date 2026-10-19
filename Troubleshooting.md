@@ -1,7 +1,29 @@
 Find your error message below. If it isn't listed, turn on [debug logging](#logs-and-debug-logging)
-and [open an issue](https://github.com/fosterbarnes/oc/issues/new) with the log.
+and [open an issue](https://github.com/fosterbarnes/oc/issues/new) with the log. Include your
+version: **About** in `ctrl+o` (or `/about`) shows it, and `enter` copies it.
+
+Toasts disappear after a few seconds. **Notices** in `ctrl+o` (or `/notices`) lists every toast
+since oc started, newest first; `enter` shows one in full with its time.
 
 ## Error messages
+
+**"Question waiting"** A question in the named session has gone unanswered for 5 minutes. It
+shows once per question, for every model, and only when you are viewing a different session.
+With `attention.enabled` in `tui.json`, a desktop notification and sound also fire when the
+terminal is not focused.
+
+**"Agent model not found"** or **"Agent effort not valid"** (Claude Code) An agent file names a
+model or reasoning effort Claude Code does not have. The message says what is used instead; fix
+the agent file.
+
+**"Config entry ignored"** (Claude Code) `proxyTools` or `proxyOpencodeTools` in your Claude Code
+provider options lists a name that does not exist. The message names it.
+
+**"Image not sent"** or **"Attachment not sent"** (Claude Code) Claude Code takes only attached
+JPEG, PNG, GIF, and WebP images, not image links or other file types.
+
+Other Claude Code warnings no longer toast. They are written to `opencode.log` with
+`channel=claude-code`.
 
 **"Resident port 127.0.0.1:4096 is occupied..."** Another program, or an oc server this launcher
 does not own, is using the port. Close it, or set a different `server.port` in `oc.json`.
@@ -21,6 +43,11 @@ running, and put `es.exe` on PATH.
 
 **"Session is running in another oc process"** Another oc process holds this session's lock.
 Use its window, or wait for its running work to finish.
+
+**"TUI ledger identity unavailable or changed" during `/revive`** Older builds can mistake a
+stale terminal record for a live oc terminal after Windows reuses its process ID. Updated builds
+skip records proven stale and still refuse to stop a process whose identity cannot be verified.
+If revive is blocked on an older build, use the manual [build and install scripts](Developing).
 
 ## Logs and debug logging
 

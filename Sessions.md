@@ -1,4 +1,4 @@
-Finding, marking, naming, and handing off sessions, and working in a copy of your repo.
+Finding, marking, naming, and handing off sessions.
 
 ## Session list and marks
 
@@ -23,36 +23,138 @@ Sessions opened with `oc <folder>`, the `ctrl+n` picker, or Home in an oc window
 `<folder> - <task>` after your first prompt, using `/rename`'s model. Names you set yourself are
 kept. `/rename` tries again at any time.
 
+Running an `agent-push` command renames the session to `<folder> - agent-push:` at any point. When
+the agent marks the session complete and the commit has reached its upstream branch, the 7-character
+hash is appended, for example `oc - agent-push:#b5e4f26`. A name without a hash means the push did
+not finish.
+
+`/agentPushAutoDelete` (off by default) deletes a session after a successful `agent-push` once you
+leave it. Only sessions whose first message was `agent-push` qualify; running it in the middle of
+other work keeps the session. The agent flags the session only when its commit reached the upstream
+branch. Pinned
+sessions, sessions open in another oc window, and sessions you prompted again after the push are
+kept. Sessions left by closing oc are deleted the next time oc starts with the setting on, or when
+you turn it on.
+
 ## Questions
 
 If an agent asks a question and you close the window or the server restarts, reopen the session and
 answer. The agent carries on. Stopping a session clears an open question.
 
+## Long tool blocks
+
+When an edit, write, patch, or other titled tool block is taller than the screen, its title (for
+example `← Patched src/app.ts`) stays pinned on the top row while you scroll through it. Click the
+pinned title to jump back to the top of the block.
+
 ## Context limit
 
 **Context limit** in `ctrl+o` sets a token count, for all providers or one provider, and what
 happens when a session reaches it: **Compact** (summarize in place), **Handoff** (start a follow-up
-session with a summary and the same permissions), or **Off**. **Hand off session** does a handoff
-right away. Changing the setting does not interrupt running agents.
+session with a summary and the same permissions), or **Off**. Changing the setting does not
+interrupt running agents.
 
-## `/work` and `/done`
+## Side questions
 
-`/work` copies the project into a git worktree next to it and moves the session there. The copy
-includes your staged, unstaged, and untracked changes; your own folder and git index are not
-touched. Ignored regular root `.env*` files are copied; other ignored files are not. If the
-project has a `package.json`, the copy gets a `bun install`. `/work` waits until the current turn
-is idle, and only you can run it. The agent is told it is in a copy: its changes merge back
-unstaged, it must not commit, and it should call `work_done` when finished (or you run `/done`).
+`/btw <question>` asks the current model one side question, using this session's history. The
+answer shows in a dialog. It is not added to the conversation or the prompt history. Type `/btw`
+alone to open an input box. It works while the session is busy, and Esc cancels it. Answers are
+text only and stop after 120 seconds.
 
-`/done` waits for the current turn to succeed, then brings the copy's changes back into the
-original folder as unstaged edits, leaves your own work there alone, moves the session back, and
-deletes the copy. It never commits. Differences in whitespace or line endings alone are ignored.
+Only API providers support `/btw`. Claude Code and Cursor show "/btw is not available on
+<provider> yet".
 
-If both sides changed the same lines, your folder is left untouched, the copy gets conflict markers
-(binaries, deletions, and renames have none), and the agent is asked to resolve every listed path
-and call `work_done` with those paths. The server retries after that turn, at most two rounds. A
-bare `/done` does not mark pending conflicts as resolved.
+## Queued prompts
 
-A copy made from a copy returns to the copy it came from; finish nested copies before their parent.
-If cleanup fails after a successful merge, run `/done` again from the parent. After a server
-restart, run `/done` again to resume.
+While the agent is busy, press `alt+return` to queue your next prompt. Plain Enter still steers
+the running turn. On Home, `alt+return` still inserts a newline.
+
+Queued prompts are saved in the database and send in order after each successful turn. An error
+or a confirmed Esc interrupt pauses the queue. So does a server restart or `/revive`: the queue
+stays paused until you resume it. The prompt footer shows how many prompts are queued and why the
+queue is paused.
+
+The queue manager edits, cancels, and resumes entries. `ctrl+d` cancels the selected entry. The
+manager has no key by default; see [Keybinds](Keybinds#keys). A due auto-resume waits while the
+queue has unscheduled entries.
+
+## Scheduled prompts
+
+In a session, type a prompt and press `alt+s` (or run **Schedule prompt** from the command
+palette). Pick where it goes, then when:
+
+- **This session**: sends here at that time, once the session is idle.
+- **Fork of this session**: forks the session when the time comes, so the fork has everything up
+  to then, and sends there.
+- **New session**: starts a new session in the same project when the time comes.
+
+Set the time with the segmented clock: `HH:MM:SS`, with AM/PM when **Time** in the oc palette
+uses a 12-hour clock. There are no time presets or relative-time inputs.
+
+- Left/right selects hours, minutes, seconds, or AM/PM.
+- Up/down changes hours by 1, or minutes and seconds by 10. Hold Shift for 1-minute or
+  1-second changes.
+- Type digits to replace a section. Every two digits moves to the next section: typing
+  `044530` from hours gives `04:45:30`.
+- Change AM/PM in its section, then press Enter to schedule.
+
+The time means its next occurrence: today, or tomorrow if it has passed. The picker shows the
+date and time before you confirm. The agent, model, and reasoning setting are the ones selected
+when you schedule.
+
+Scheduled prompts sit in the queue manager with their time. They do not hold up ordinary queued
+prompts, and a paused queue does not hold them. If a scheduled prompt fails to send, it becomes an
+ordinary queued prompt in its session and the queue pauses, so you can edit, resume, or cancel it.
+
+oc checks for due prompts every few seconds while it runs. A prompt that came due while oc was
+closed sends when oc next starts. Native `opencode.exe` has no resident server, so its schedules
+only fire while it is open. Deleting the session deletes its scheduled prompts, including ones
+meant for a fork or a new session.
+
+Agents can schedule prompts too, with the `schedule_prompt`, `schedule_list`, and
+`schedule_cancel` tools. Their prompts land in the same queue and use the agent and model of your
+last message. Each fires once; to repeat, the scheduled prompt schedules the next one. Deny
+`schedule_prompt` in your permissions to turn this off.
+
+## Steering a running turn
+
+A message sent with plain Enter while the agent is busy shows `QUEUED`. On Claude Code, a
+plain-text message goes into the running turn: Claude reads it after its current tool call and
+the badge changes to `SENT`. If an oc tool such as a subagent batch is running, the message is
+delivered when that tool returns. Some messages need their own step instead: messages with files
+or agent mentions, messages on other providers, a different model, agent, or reasoning setting,
+explicit tool, system, or output-format settings, commands with turn-specific permissions, and
+any message sent while such a command runs. For these, Claude's turn stops after its current
+tool call (or when the running oc tool returns), and the message runs next under its own
+settings.
+
+Click a `QUEUED` message for **Edit** (take it back and put it in the prompt) or **Delete**. During
+a running Claude turn, these work while an oc tool is holding the message. Once it has been
+written to Claude, taking it back is refused, even if its read receipt has not arrived yet.
+A message waiting to stop the turn can also be taken back until the turn stops; the turn then
+carries on.
+
+Stopping the turn preserves genuinely pending messages for the next prompt. If unread messages
+are already in Claude's input, oc stops that CLI process so they cannot start unattended work.
+The next send may ask to start a fresh Claude conversation. A failed delivery-receipt save ends
+the turn with an error instead of treating the message as successfully answered.
+
+For a delivered message, **Revert whole turn** undoes the original prompt, the shared reply,
+its file changes, and the messages sent into that reply. Revert while busy shows an error and
+leaves the prompt alone. After a successful revert, the original turn's prompt is restored.
+
+## Background shell
+
+`bash` takes `background: true`. The job starts, and the call returns a job id at once. stdout and
+stderr are logged under `shellJobs\<session>\<job>` in oc's state folder. The TUI shows each job's
+status and a live tail.
+
+- `bgStatus` lists jobs with their tails.
+- `bgKill` stops a job's whole process tree.
+- When a job ends, oc adds a notice to the session and wakes it, whether the session is busy or idle.
+- Closing the server kills running jobs and keeps their logs. Deleting a session removes its logs.
+  A restart marks running jobs as interrupted. Logs older than 7 days are removed.
+- **bgRun** in `ctrl+o` still shows or hides `bgRun`, `bgStatus`, and `bgKill` for agents.
+- Background runs ask for approval by default. `/bgRun on` allows them.
+
+Retired bgShell plugin users: see [Companion Tools](Companion-Tools#bgshell-retired).

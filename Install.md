@@ -7,7 +7,6 @@ What oc needs, how to install it, and how to remove it.
 | oc | Windows 10 or 11, x64; PowerShell 7 (`pwsh`) on PATH |
 | Claude Code models | Claude Code CLI (`claude`), installed and signed in |
 | Cursor models | Node.js on PATH and a Cursor account |
-| `/work` and `/done` | Git, and the project must be a git repository |
 | Sidebar file search | [Everything](https://www.voidtools.com/) running, with `es.exe` on PATH |
 | Scripts or sub-agents opening in a new tab | WezTerm or Windows Terminal |
 | Pasting images with `ctrl+v` | WezTerm |
