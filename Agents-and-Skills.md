@@ -8,7 +8,12 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
   `:(skill)`. A command wins over a skill with the same name.
 - **Favorites:** `ctrl+f` in the `/` menu pins an entry to the top of the empty search.
 - **Combining:** type several, like `/spit /think`, and they are sent as one turn with labeled
-  instructions. The first command decides the agent and model.
+  instructions. The first command decides the agent and model. Commands are read only from text
+  you type: a pasted block that mentions `/imp` never runs it. `alt+enter` will not queue a draft
+  that runs a command.
+- **Sent command messages:** show the command names in gray and your request below. Click a
+  command name to expand or collapse the full text sent to the model. Revert, edit, and fork put
+  the commands and request back in the prompt.
 - **Per-command permissions:** a `permission:` block in a command file's frontmatter (`allow` or
   `deny` per tool) applies only to that command's turn. For example, a planning command can allow
   writing plan files and nothing else, or a command can allow `session_complete`.
@@ -66,9 +71,21 @@ refused. The sidebar button shows how many are off. A change applies from the ne
 agent yourself with `@agent` still runs it. A Claude Code chat keeps its old list until its Claude
 process restarts, but calls to switched-off subagents are still refused.
 
+### Subagent usage in the prompt bar
+
+The bar under the prompt shows each subagent's context use next to the chat's own tokens and cost,
+for example `Explore 45% . General 12% +2`. Entries are the chat's direct subagents, newest first,
+three at most with `+N` for the rest. A subagent from an earlier run appears only after you open
+it once. **Hide subagent usage** / **Show subagent usage** (`/subagentUsage`) toggles this; it is on
+by default and the choice is kept.
+
 ## Tools
 
 - **Time:** the `time` tool gives agents the local date, time, and time zone in a few tokens.
+- **Jev:** `jev_classify`, `jev_check`, `jev_score`, `jev_rank`, and `jev_ask` call TypeSafe's Jev
+  classifier directly, with no MCP server. They appear only when `TYPESAFE_API_KEY` is set (restart oc after setting it). One
+  `jev` permission covers all five. For Claude models, add the five names to the Claude provider's
+  `proxyOpencodeTools`.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
   to `%LOCALAPPDATA%\oc\images` and the agent gets its path. **Clear saved images** in `ctrl+o`
   empties that folder.

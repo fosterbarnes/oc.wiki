@@ -47,6 +47,21 @@ When an edit, write, patch, or other titled tool block is taller than the screen
 example `← Patched src/app.ts`) stays pinned on the top row while you scroll through it. Click the
 pinned title to jump back to the top of the block.
 
+## Links
+
+Left click a link in a message (a bare URL or a `[label](url)` link) to open it. Dragging over a
+link still selects text. URLs inside code blocks and tool output are not clickable. **Disable click
+to open links** in `ctrl+o` (`/linkClick`) turns this off. **Link browser** (`/linkBrowser`) picks
+which installed browser opens links, including links in dialogs; the list is rescanned each time it
+opens, and **System default** resets it. If the picked browser is no longer installed, clicking a
+link shows an error; pick another browser or **System default**.
+
+## Pasting
+
+Long pastes go into the prompt as plain text. **Enable paste summary** in `ctrl+o`
+(`/pasteSummary`) collapses them to a `[Pasted ~N lines]` placeholder instead; the text is still
+sent in full. The upstream `experimental.disable_paste_summary` setting is ignored.
+
 ## Context limit
 
 **Context limit** in `ctrl+o` sets a token count, for all providers or one provider, and what
