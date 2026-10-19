@@ -10,6 +10,7 @@ What oc needs, how to install it, and how to remove it.
 | Sidebar file search | [Everything](https://www.voidtools.com/) running, with `es.exe` on PATH |
 | Scripts or sub-agents opening in a new tab | WezTerm or Windows Terminal |
 | Pasting images with `ctrl+v` | WezTerm |
+| Changing the terminal font (`/font`) | WezTerm with the `oc_font` handler from [docs/wezterm.md](https://github.com/fosterbarnes/oc/blob/main/docs/wezterm.md) |
 | `/revive` rebuilding oc | Bun (not 1.4.0) and a copy of oc's source |
 
 ## Install
@@ -35,6 +36,12 @@ pick a Cursor model in `/models` and sign in through your browser.
   through the tab-title snippet in
   [docs/wezterm.md](https://github.com/fosterbarnes/oc/blob/main/docs/wezterm.md).
 - **WezTerm and Windows Terminal:** scripts and sub-agents can open in a new tab, window, or split.
+- **WezTerm font:** palette **Font** (`/font`) sets a monospace family, weight, and size for the
+  whole WezTerm window. oc restores it on start; **Reset to terminal default** returns to your
+  WezTerm config. **Size** opens with the saved size ready to edit. Type a number (decimals are
+  accepted), or use Up/Down to add/subtract 1, within 4 to 48 pt. An arrow from a blank or invalid
+  value starts at 4. The footer shows **↑ +1** and **↓ -1** beside Enter. Enter applies the size;
+  Esc cancels without applying it.
 - **File search:** the sidebar uses [Everything](https://www.voidtools.com/) through `es.exe`.
 - **No flashing consoles:** the background server and its child processes run hidden.
 - **PowerShell 7:** the launcher uses `pwsh` to start the server.
