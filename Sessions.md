@@ -135,8 +135,10 @@ last message. Each fires once; to repeat, the scheduled prompt schedules the nex
 
 A message sent with plain Enter while the agent is busy shows `QUEUED`. On Claude Code, a
 plain-text message goes into the running turn: Claude reads it after its current tool call and
-the badge changes to `SENT`. If an oc tool such as a subagent batch is running, the message is
-delivered when that tool returns. Some messages need their own step instead: messages with files
+the badge changes to `SENT`. After the turn ends, the message keeps a `read mid-turn` label: it
+sits below the reply it went into, so the label shows it was delivered even when Claude's reply
+did not address it. To get a separate answer, queue the question with `alt+return` instead. If an
+oc tool such as a subagent batch is running, the message is delivered when that tool returns. Some messages need their own step instead: messages with files
 or agent mentions, messages on other providers, a different model, agent, or reasoning setting,
 explicit tool, system, or output-format settings, commands with turn-specific permissions, and
 any message sent while such a command runs. For these, Claude's turn stops after its current

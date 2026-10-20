@@ -70,8 +70,11 @@ updates on its own, and never installs stock OpenCode.
 `/revive-single` opens a new tab in WezTerm or Windows Terminal, or a new console window.
 It builds only native `opencode.exe` from your saved `revive.build.source`, installs that file,
 then opens the current directory and session. Run `/revive` once to save a source folder first.
-The current oc window, other windows, and resident server keep running. A failed build leaves
-the installed executable unchanged and waits for Enter. Terminal launch failures show an error.
+Other windows and tabs and the resident server keep running. In WezTerm, the pane you ran it
+from closes once the new opencode is up; elsewhere it stays open. Running it from a native
+opencode pane while a reply is in progress asks first, because closing that pane stops the reply.
+A failed build leaves the installed executable unchanged, keeps the original pane open, and waits
+for Enter. Terminal launch failures show an error.
 
 This replaces ocdebug. It shares production sessions and data, including database migrations;
 it is not an isolated profile. The old debug scripts report their retirement without running
