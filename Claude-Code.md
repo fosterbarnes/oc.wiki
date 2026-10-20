@@ -20,9 +20,11 @@ replies into the session, and the context % updates while a turn is still runnin
 - **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party
   updates**, alongside **Update all**, the other harness updaters, and **Update PowerShell**
   (Windows: updates the PowerShell 7 MSI install after a UAC prompt; open PowerShell windows
-  keep the old version until reopened, and Windows may ask for a restart). Account switching,
-  warm-up, and auto-resume stay under **Third party harness management**. Running chats keep
-  the old CLI until their process restarts.
+  keep the old version until reopened, and Windows may ask for a restart). A toast shows each
+  item's progress: download percent, verifying, and installing time. **Auto confirm updates**
+  installs without the confirm prompt, which can close Claude Desktop, Cursor, and ChatGPT
+  without asking. Account switching, warm-up, and auto-resume stay under **Third party harness
+  management**. Running chats keep the old CLI until their process restarts.
 
 If Claude says your account isn't logged in, run `claude auth login` and resend your message.
 

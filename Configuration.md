@@ -83,6 +83,7 @@ Claude Code provider options are on the [Claude Code](Claude-Code#claude-provide
 | `subagent_tabs.click` | `inline` or `tab` | `inline` | Opens a clicked sub-agent in this view or in a new terminal tab. |
 | `subagent_tabs.auto_open` | Boolean | `false` | Opens each new sub-agent in its own terminal tab. |
 | `smooth_streaming` **(beta)** | Boolean | `false` | Reveals streamed replies and reasoning at a steady pace instead of in bursts, about 130 ms behind arrival. A finished part shows its full text at once. Toggle it with **Smooth streaming** in `ctrl+o`. |
+| `auto_confirm_updates` | Boolean | `false` | Third party updates install without the confirm prompt, so updating can close Claude Desktop, Cursor, and ChatGPT without asking. PowerShell still shows its Windows admin prompt. Toggle it with **Auto confirm updates** in `ctrl+o`. |
 | `palette_keys` | Object mapping command names to key chords | `{}` | Hotkeys for palette commands, set with **Set hotkey** (`ctrl+k`) in the command list. |
 | `keybinds.selection_copy_mode` | Binding | `none` | Binds the toggle between mouse-release copying and Ctrl+C copying. |
 | `keybinds.oc_settings_palette` | Binding | `ctrl+o` | Opens the oc command palette. |
