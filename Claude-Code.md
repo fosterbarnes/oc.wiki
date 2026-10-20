@@ -41,6 +41,13 @@ the next login. Logins already at 100% are skipped. **Switch Claude account** in
 by hand, and the sidebar shows a usage row per account with `«` on the active one. Sign each folder
 in once with `$env:CLAUDE_CONFIG_DIR = '<folder>'; claude auth login`.
 
+An agent can prefer one login with the `claudeAccount` key, set to a folder from `accounts`
+(`claudeAccount: "~/.claude4"`). Each new chat or subagent for that agent starts on that login and
+stays there. If it is already at its limit, the chat starts on the usual login instead; if it hits
+the limit later, the chat moves on like any other. A folder not in `accounts` is ignored. When you
+add a Claude subagent from the **Subagents** dialog with two or more accounts, a **Claude account**
+step sets this key (**No preference** leaves it out).
+
 ## Schedule Claude warm-up (beta)
 
 oc can send a tiny scheduled Haiku greeting for each connected Claude subscription login so an
