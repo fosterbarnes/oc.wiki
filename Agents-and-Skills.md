@@ -86,6 +86,9 @@ by default and the choice is kept.
   classifier directly, with no MCP server. They appear only when `TYPESAFE_API_KEY` is set (restart oc after setting it). One
   `jev` permission covers all five. For Claude models, add the five names to the Claude provider's
   `proxyOpencodeTools`.
+- **Skill hint for subagents:** while `TYPESAFE_API_KEY` is set, Jev reads each new subagent's
+  task and adds one line naming the skill that fits it, or saying none does. The subagent decides
+  whether to load it. The task text is sent to TypeSafe; unset the key to turn this off.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
   to `%LOCALAPPDATA%\oc\images` and the agent gets its path. **Clear saved images** in `ctrl+o`
   empties that folder.
