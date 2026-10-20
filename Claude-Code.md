@@ -17,8 +17,10 @@ replies into the session, and the context % updates while a turn is still runnin
 - **Todos:** with todos on, Claude's task list fills oc's todo list at the end of each turn.
 - **Start fresh:** a new Claude conversation in an existing chat gets your last exchange, so it
   isn't starting blind.
-- **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party harness
-  updates**, alongside **Update all** and the other harness updaters. Account switching,
+- **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party
+  updates**, alongside **Update all**, the other harness updaters, and **Update PowerShell**
+  (Windows: updates the PowerShell 7 MSI install after a UAC prompt; open PowerShell windows
+  keep the old version until reopened, and Windows may ask for a restart). Account switching,
   warm-up, and auto-resume stay under **Third party harness management**. Running chats keep
   the old CLI until their process restarts.
 
