@@ -60,6 +60,10 @@ Schedule Claude warm-up: .claude2
 Labels come from the global account pool. If two folders share a basename, the parent path is
 shown so you can tell them apart. With no connected logins, there is no warm-up entry.
 
+Esc in the schedule editor returns to the menu that opened it. Esc from a times or preset
+screen returns to the schedule editor first. Returning restores the highlighted item and
+search text, so you land on the row that opened the screen you just left.
+
 Signing out hides that account's entry and leaves its saved schedule dormant. Signing back into
 the same configured account folder restores it. A temporary status-probe error keeps the last
 known account list and displays the error.
@@ -84,6 +88,23 @@ background warm-ups for that override.
 Shipped builds start with no enabled times. Switching between **Every day** and **By weekday**
 in the editor only applies when you **Save** (weekday mode starts with seven identical rows;
 daily mode takes Monday's times from weekday mode).
+
+### Schedule presets
+
+**Save preset…** saves the schedule currently shown under a name, including edits you have
+not applied yet. You can keep multiple presets for **Every day** or **By weekday** schedules,
+including days with no times. Reusing a name asks before replacing it; names ignore case and
+surrounding spaces.
+
+**Load preset…** opens a searchable list and copies the selected schedule into the editor.
+Review or adjust the times, then press **Save** to apply them to that account. Saving or loading
+a preset does not start or pause warm-ups. Esc returns from either preset dialog without
+discarding your schedule edits.
+
+Presets survive restarts and are shared across accounts and projects using the same local
+state directory, including oc and native opencode. Each preset is an independent copy of the
+times: it uses the current **Time** zone and clock format. Replacing a preset does not change
+accounts that previously loaded it.
 
 ### While you edit times
 

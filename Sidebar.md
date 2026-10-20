@@ -21,9 +21,12 @@ Top to bottom:
 Choices you make in the sidebar are saved for you; see [Sidebar settings](#sidebar-settings) to edit
 them by hand.
 
+In a session, open `ctrl+o` and choose **Show usage** under **Third party harness management**
+to open the same Usage menu without clicking the sidebar.
+
 ## Usage calendar
 
-**Usage calendar** in the Usage menu (or **Show usage calendar** in `ctrl+o`) lists upcoming resets
+**Usage calendar** in the Usage menu lists upcoming resets
 for every shown provider and Claude account, grouped by day, with a count per day for the next week
 at the top. Each window shows only its next known reset: a 5-hour window that has not started has
 none. Cursor's billing cycle end is listed as its renewal.

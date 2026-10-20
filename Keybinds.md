@@ -37,7 +37,7 @@ leader key: press it, then the next key.
 | `ctrl+d` | Prompt | Cycle the model variant |
 | `ctrl+shift+h` | Anywhere | Go to Home |
 | `ctrl+c` | Rename session | Copy the session's current name |
-| `esc` | Menu opened from another menu | Go back to the previous menu; menus opened from the palette close |
+| `esc` | Menu opened from another menu | Go back to the previous menu, on the item and search you left; menus without a back step close |
 
 The `ctrl+x` leader works in two steps: press and release `ctrl+x`, then press the next key. In the
 oc layout, `ctrl+c` clears the prompt and never quits. Quit with `ctrl+x q` or `/exit`. Switch to
