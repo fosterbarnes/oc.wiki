@@ -71,6 +71,10 @@ refused. The sidebar button shows how many are off. A change applies from the ne
 agent yourself with `@agent` still runs it. A Claude Code chat keeps its old list until its Claude
 process restarts, but calls to switched-off subagents are still refused.
 
+That switch does not stop subagents that are already running. **Stop session subagents** (`/stopSub`)
+aborts every child of the current chat and keeps the parent and its history. Esc on the parent chat
+also aborts its children. Neither deletes the session.
+
 ### Subagent usage in the prompt bar
 
 The bar under the prompt shows each subagent's context use next to the chat's own tokens and cost,

@@ -172,7 +172,8 @@ auto-resume and context-limit behavior during normal chats.
 - **Auto-resume:** when every account hits its limit, oc can continue the session by itself after
   the reset. Open **Claude auto-resume** under Third party harness management in `ctrl+o` to turn
   it on using the **Auto-resume: on/off** toggle and to see or cancel scheduled resumes.
-  It stops after 5 automatic resumes in a row, or
+  Turning it off also cancels every queued wake (parent and subagents). Esc on a session drops that
+  session's queued wake. It stops after 5 automatic resumes in a row, or
   when you send a message yourself. Off by default.
 - **Context limit:** see [Sessions](Sessions#context-limit).
 
