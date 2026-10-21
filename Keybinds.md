@@ -35,6 +35,8 @@ leader key: press it, then the next key.
 | `ctrl+shift+up` / `ctrl+shift+down` | Prompt | Move the cursor up or down a line |
 | `ctrl+m` / `ctrl+s` / `ctrl+b` | Anywhere | Model list / session list / first child session |
 | `ctrl+d` | Prompt | Cycle the model variant |
+| `tab` | Prompt | Type a tab, or switch agent, reasoning effort, or favorite model: pick with **Tab key** in `ctrl+o` (`/tabKey`). Completes the highlighted item while the `@` or `/` list is open |
+| `shift+tab` | Anywhere | Next agent |
 | `alt+up` / `alt+down` | Session | Jump to the previous / next message (some terminals use these keys first) |
 | `ctrl+shift+h` | Anywhere | Go to Home |
 | `ctrl+c` | Rename session | Copy the session's current name |

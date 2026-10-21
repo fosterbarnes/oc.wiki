@@ -69,9 +69,6 @@ These settings may be in global or project `opencode.jsonc`.
 | `permission.session_complete` | `allow`, `ask`, or `deny` | `deny` before user/agent overrides | Controls whether the session-complete tool may mark the current session complete. |
 | `permission.session_failed` | `allow`, `ask`, or `deny` | `deny` before user/agent overrides | Controls whether the session-failed tool may mark the current session failed. |
 | `permission.run_after_turn` | `allow`, `ask`, `deny`, or executable-path pattern rules | General wildcard `allow` before overrides | Controls permission to queue an executable or script after the agent finishes its turn. |
-| `permission.plan_execute` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that asks how to execute a completed plan. |
-| `permission.plan_next_phase` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that starts the next plan phase in a new Go session. |
-| `permission.plan_closeout` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that archives a completed plan. |
 
 Claude Code provider options are on the [Claude Code](Claude-Code#claude-provider-options) page.
 
