@@ -24,6 +24,10 @@ It keeps running after you close the last window.
 
 Change the port with `server.port` in `%USERPROFILE%\.config\opencode\oc.json`.
 
+`opencode attach <url>` checks that the server answers before opening the TUI. An unreachable
+server, a missing or wrong password, or an error status stops it with that message instead of
+reconnecting in a loop.
+
 To start the server when you sign in to Windows, turn on **Start at Windows sign-in** in `ctrl+o`.
 
 ## `opencode` (no background server)
@@ -69,8 +73,11 @@ first and checks each zip against the SHA-256 shown on the release page (a missi
 hash cancels the update), then stops, swaps in `oc.exe` and `opencode.exe` with
 rollback if anything fails, and reopens like `/revive`. **Skip this version** in `/update` silences
 the notice until a newer release ships. Set `"autoupdate": false` in `opencode.jsonc` to turn the
-startup check off. `opencode upgrade` only reports whether an update exists. oc never installs
+startup check off. `opencode upgrade` (or `opencode update`) only reports whether an update exists. oc never installs
 updates on its own, and never installs stock OpenCode.
+
+The first start after an update shows the new release's notes once (the text on its GitHub release
+page). A release without notes shows a one-line "Updated to oc vX" notice instead.
 
 ## Native test builds (beta)
 

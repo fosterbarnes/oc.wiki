@@ -11,8 +11,8 @@ Top to bottom:
 - **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
-- **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. (beta)
-- **Sub-agents:** the session's running and recently finished sub-agents. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
+- **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting). (beta)
+- **Sub-agents:** the session's running and recently finished sub-agents. Click `[all]` beside the heading to show only running or only idle (done or failed) ones. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
 - **Todos** (from stock OpenCode). Off by default; turn on with **Enable todos** in `ctrl+o`.
 - **Scripts:** see [Script runner](#script-runner).
 - **Files:** a tree of the project, or any folder you set as the file root. Click a file to put its path in your prompt; right-click to also copy it. Search uses [Everything](https://www.voidtools.com/) (needs `es.exe` on PATH and Everything running).

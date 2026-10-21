@@ -12,10 +12,17 @@ The session list shows sessions from every project. Picking one opens it in its 
 | `ctrl+f` | Pin to the top of the list, or unpin |
 | `ctrl+s` | Filter by unmarked, in progress, pinned, complete, or failed |
 
+**Delete this session** in the palette (or `/delete`) deletes the session you are in, with its
+subagent sessions, after a confirmation, and goes to Home.
+
 A session holds one mark at a time. Sending a prompt marks it in progress, including a session that
 was complete or failed. Agents cannot mark a session complete or failed unless you allow the
 `session_complete` or `session_failed` permission, for example for one command (see
 [Agents and Skills](Agents-and-Skills)).
+
+A `●` beside a session means its work finished while you were not looking at it. Opening the
+session, or returning to the oc window while it is open, clears the dot. Subagent sessions never
+show it; their parent does when its own work finishes.
 
 ## Names
 
@@ -52,6 +59,22 @@ When an edit, write, patch, or other titled tool block is taller than the screen
 example `← Patched src/app.ts`) stays pinned on the top row while you scroll through it. Click the
 pinned title to jump back to the top of the block.
 
+Read rows show the line range they read, for example `Read src/app.ts:10-60`. While the model is
+still writing a tool call, its row already shows the path or command as it arrives.
+
+## Transcript views
+
+Palette **Switch to … transcript view** (`transcript_view`, unbound) cycles three views. The choice
+is saved.
+
+- **full** (default): every thinking and tool row, as set by tool details and thinking mode.
+- **grouped**: each run of two or more thinking and tool rows becomes one row such as
+  `+ 3 commands, 1 edit, 2 thoughts`. Click it to expand or collapse the rows. Text, subagent and
+  question calls, and errors end a run.
+- **summary**: the same count rows, without expanding.
+
+A spinner on the row means work in that run is still going.
+
 ## Links
 
 Left click a link in a message (a bare URL or a `[label](url)` link) to open it. Dragging over a
@@ -65,7 +88,14 @@ link shows an error; pick another browser or **System default**.
 
 Long pastes go into the prompt as plain text. **Enable paste summary** in `ctrl+o`
 (`/pasteSummary`) collapses them to a `[Pasted ~N lines]` placeholder instead; the text is still
-sent in full. The upstream `experimental.disable_paste_summary` setting is ignored.
+sent in full. Backspace at the end of a placeholder turns it back into editable text. The upstream
+`experimental.disable_paste_summary` setting is ignored.
+
+## Copying
+
+`/copy` copies the last assistant reply. `/copy-all` copies the whole transcript. In a session,
+click the folder path in the prompt footer to copy it; right click it to open the folder in your
+file manager (Explorer on Windows).
 
 ## Context limit
 
@@ -98,6 +128,10 @@ queue is paused.
 The queue manager edits, cancels, and resumes entries. `ctrl+d` cancels the selected entry. The
 manager has no key by default; see [Keybinds](Keybinds#keys). A due auto-resume waits while the
 queue has unscheduled entries.
+
+**Edit last queued prompt** in the command palette takes the newest waiting prompt out of the queue
+and puts its text back in the input. Prompts with attachments stay queued; edit those in the
+manager. It has no key by default (`session_queued_prompt_undo`).
 
 ## Scheduled prompts
 
@@ -180,5 +214,13 @@ status and a live tail.
   A restart marks running jobs as interrupted. Logs older than 7 days are removed.
 - **bgRun** in `ctrl+o` still shows or hides `bgRun`, `bgStatus`, and `bgKill` for agents.
 - Background runs ask for approval by default. `/bgRun on` allows them.
+- `ctrl+shift+b` (`session_background`; `ctrl+b` in the opencode layout) moves a running `bash`
+  call to the background without restarting it. The agent gets the job id and log paths at once,
+  and the usual notice when the command ends. A moved command has no timeout; `bgKill` stops it.
+- **Full output** under a running or background shell row opens a dialog that follows the command.
+  Background jobs show the end of their log files; other calls show the output streamed so far (up
+  to the last 30,000 characters). `↑`/`↓`, `pageup`/`pagedown` scroll, `end` follows new output.
+  Palette **View shell output** (`session_shell_output`, unbound) opens it for the newest running
+  command.
 
 Retired bgShell plugin users: see [Companion Tools](Companion-Tools#bgshell-retired).

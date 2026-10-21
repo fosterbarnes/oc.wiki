@@ -2,8 +2,14 @@ Find your error message below. If it isn't listed, turn on [debug logging](#logs
 and [open an issue](https://github.com/fosterbarnes/oc/issues/new) with the log. Include your
 version: **About** in `ctrl+o` (or `/about`) shows it, and `enter` copies it.
 
-Toasts disappear after a few seconds. **Notices** in `ctrl+o` (or `/notices`) lists every toast
-since oc started, newest first; `enter` shows one in full with its time.
+Toasts disappear after a few seconds; hovering one keeps it open. **Notices** in `ctrl+o` (or
+`/notices`) lists every toast since oc started, newest first; `enter` shows one in full with its
+time. Some toasts end with an action (for example **› View details (click)**): click the toast to run
+it, or press `ctrl+r` on it in Notices.
+
+When a plugin or MCP server fails to load, oc shows an error toast once. Its details view shows the
+full error: `c` copies it, and `i` opens Home with a new-session prompt that asks the agent to
+investigate the failure. The sidebar **Plugins** section and `/mcps` still show the live state.
 
 ## Error messages
 
@@ -87,6 +93,21 @@ Logs are in `%USERPROFILE%\.local\share\opencode\log` by default:
 Turn on debug logging from `ctrl+o`. It can also be enabled with `OPENCODE_LOG_LEVEL=DEBUG`,
 `OPENCODE_LOG_CHANNELS`, or persisted state in `%USERPROFILE%\.local\state\opencode\debug-logging.json`.
 `OPENCODE_DEBUG_LOGGING_PATH` overrides that state file. Debug channels use `opencode.log`.
+
+`opencode debug paths` prints every folder plus the database path. `opencode debug paths <name>`
+prints only one (for example `log` or `db`), which suits scripts; an unknown name lists the valid
+ones.
+
+### CPU profile or heap snapshot of a running oc
+
+`opencode debug profile <pid>` asks a running oc or opencode process for a 10-second CPU profile
+(`--seconds` changes the length). `--heap` asks for a heap snapshot instead. Find the process id
+in Task Manager or with `Get-Process oc, opencode`. The file lands in the log folder as
+`cpu-<pid>-<time>.cpuprofile` or `heap-<pid>-<time>.heapsnapshot`; open it in Chrome DevTools. If
+the capture fails, an `.error.txt` with the same name is written instead. The command fails when
+the process does not pick the request up within 5 seconds: it is not oc, it runs an older build,
+or a capture of that kind is still running. `OPENCODE_AUTO_HEAP_SNAPSHOT=1` still writes a heap
+snapshot on its own when memory passes 2 GB.
 
 Cursor wire debugging is separate. Set `CURSOR_PROVIDER_DEBUG=1` or `true`; optionally set
 `CURSOR_PROVIDER_DEBUG_FILE` to choose its log file. Otherwise it writes to a temp-folder

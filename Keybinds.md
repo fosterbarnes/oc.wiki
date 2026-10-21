@@ -35,9 +35,12 @@ leader key: press it, then the next key.
 | `ctrl+shift+up` / `ctrl+shift+down` | Prompt | Move the cursor up or down a line |
 | `ctrl+m` / `ctrl+s` / `ctrl+b` | Anywhere | Model list / session list / first child session |
 | `ctrl+d` | Prompt | Cycle the model variant |
+| `alt+up` / `alt+down` | Session | Jump to the previous / next message (some terminals use these keys first) |
 | `ctrl+shift+h` | Anywhere | Go to Home |
 | `ctrl+c` | Rename session | Copy the session's current name |
 | `ctrl+r` | MCP servers dialog | Reconnect the highlighted server (`dialog.mcp.reconnect`); `space` still toggles it |
+| `ctrl+r` | Notices | Run the highlighted notice's action (`dialog.notices.action`) |
+| `i` / `c` | Error details | Investigate the error in a new session / copy the details |
 | `esc` | Menu opened from another menu | Go back to the previous menu, on the item and search you left; menus without a back step close |
 
 The `ctrl+x` leader works in two steps: press and release `ctrl+x`, then press the next key. In the
@@ -53,7 +56,7 @@ In `/models`, highlight a model and use **Favorite** to add or remove it. Catego
 optional: Favorites works with no categories, one category, or several. Uncategorized favorites
 appear first. Named category headings follow inside **Favorites**, flush with it, before Recent
 and providers. The **Favorites** heading itself shows only while at least one favorite has no
-category.
+category. Typing a search lists matching favorites first.
 
 Highlight a favorite and press `ctrl+g` (**Category…** in the footer). The picker is titled
 **Category for** the model and lists **None** and every category with its model count and heading

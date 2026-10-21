@@ -149,7 +149,9 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 | `keybinds.model_list` | Binding | oc: `ctrl+m`, `<leader>m`; opencode: `<leader>m` | Opens the model picker. |
 | `keybinds.session_list` | Binding | oc: `ctrl+s`, `<leader>l`; opencode: `<leader>l` | Opens the session picker. |
 | `keybinds.session_child_first` | Binding | oc: `ctrl+b`, `<leader>down`; opencode: `<leader>down` | Opens the first child session. |
-| `keybinds.session_background` | Binding | oc: `ctrl+shift+b`; opencode: `ctrl+b` | Backgrounds a synchronous subagent. |
+| `keybinds.session_background` | Binding | oc: `ctrl+shift+b`; opencode: `ctrl+b` | Moves running subagents and `bash` commands to the background. |
+| `keybinds.session_shell_output` | Binding | `none` | Opens the output dialog for the newest running shell command. |
+| `keybinds.transcript_view` | Binding | `none` | Cycles the transcript view: full, grouped, summary. |
 | `keybinds.variant_cycle` | Binding | oc: `ctrl+d`, `ctrl+t`; opencode: `ctrl+t` | Cycles the model's reasoning variant. |
 | `keybinds.stash_delete` | Binding | oc: `none`; opencode: `ctrl+d` | Binds deletion of a stashed prompt. |
 | `keybinds.input_delete` | Binding | oc: `delete`, `shift+delete`; opencode adds `ctrl+d` | Deletes the next input character. |
@@ -173,6 +175,30 @@ again. If the config is invalid, oc keeps the old settings and shows the error.
 
 `/reload` does not reload plugin module code, process environment variables, launcher settings in
 `oc.json`, or TUI plugins. Use **Revive** for those.
+
+`tui.json` (or `tui.jsonc`) needs no `/reload`: saving it applies the change while oc runs, including
+keybinds. `mouse` and the leader key still take effect only after a restart. While the file has a
+syntax error, its settings fall back to defaults until the next valid save.
+
+## Managing plugins
+
+`oc plug` (alias of `oc plugin`) manages npm plugins from the command line:
+
+- `oc plug <module>` installs a package and adds it to `opencode.jsonc` and/or `tui.json`
+  (`-g` for global config, `-f` to replace a configured version).
+- `oc plug list` lists every configured external plugin: spec, server and/or TUI, global or local
+  scope, and the installed version.
+- `oc plug remove <module>` removes it from every config file that lists it. Plugins loaded from a
+  `plugin/` folder are reported; delete their file to remove them.
+- `oc plug update [module] --check` reports plugins with a newer version on npm. Without `--check`
+  it reinstalls those plugins (all of them when no module is given). Restart oc to load them.
+
+Only plugins configured by name, tag (`pkg@next`), or range (`pkg@^1.2.0`) update. A range stays
+inside its range. Exact versions (`pkg@1.2.0`) and path plugins are never updated. The registry
+comes from your npm config, including `@scope:registry`.
+
+The `/plugins` dialog runs the same check when it opens and marks External plugins that have a
+newer version with "update X.Y.Z". It does not install anything; run `oc plug update`.
 
 ## Plugin permission hook
 

@@ -94,8 +94,9 @@ by default and the choice is kept.
   task and adds one line naming the skill that fits it, or saying none does. The subagent decides
   whether to load it. The task text is sent to TypeSafe; unset the key to turn this off.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
-  to `%LOCALAPPDATA%\oc\images` and the agent gets its path. **Clear saved images** in `ctrl+o`
-  empties that folder.
+  to `%LOCALAPPDATA%\oc\images` and the agent gets its path. A preview dialog opens with the
+  image's name, size, and dimensions, and the image itself in terminals that support Kitty
+  graphics or Sixel. **Clear saved images** in `ctrl+o` empties that folder.
 - **Background shell:** `bash` takes `background: true` to start a job that keeps running.
   `bgStatus` and `bgKill` manage it. **bgRun** in `ctrl+o` shows or hides these tools from agents.
   Details are on [Sessions](Sessions#background-shell).
