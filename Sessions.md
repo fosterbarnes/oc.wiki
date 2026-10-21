@@ -175,15 +175,21 @@ last message. Each fires once; to repeat, the scheduled prompt schedules the nex
 
 A message sent with plain Enter while the agent is busy shows `QUEUED`. On Claude Code, a
 plain-text message goes into the running turn: Claude reads it after its current tool call and
-the badge changes to `SENT`. After the turn ends, the message keeps a `read mid-turn` label: it
-sits below the reply it went into, so the label shows it was delivered even when Claude's reply
-did not address it. To get a separate answer, queue the question with `alt+return` instead. If an
-oc tool such as a subagent batch is running, the message is delivered when that tool returns. Some messages need their own step instead: messages with files
-or agent mentions, messages on other providers, a different model, agent, or reasoning setting,
-explicit tool, system, or output-format settings, commands with turn-specific permissions, and
-any message sent while such a command runs. For these, Claude's turn stops after its current
-tool call (or when the running oc tool returns), and the message runs next under its own
-settings.
+the badge changes to `SENT`. The reply then splits there: what Claude did before reading it stays
+above your message, and the rest of the turn continues in a new reply below it, as with other
+models. The message keeps a `read mid-turn` label to show it went into a running turn. To get a
+separate answer after the turn, queue the question with `alt+return` instead. If an
+oc tool such as a subagent batch is running, the message is delivered when that tool returns.
+Background subagent and shell results go into the running turn the same way, so Claude keeps
+working instead of being stopped.
+
+A plain message keeps the running turn's settings: sent during a command such as `/spit`, it
+stays under that command's rules until the turn ends. To leave those rules mid-turn, send a new
+command or press Esc first. Some messages need their own step instead: messages with files or
+agent mentions, messages on other providers, a different model, agent, or reasoning setting, and
+commands or messages with their own different permissions, tool, system, or output-format
+settings. For these, Claude's turn stops after its current tool call (or when the running oc
+tool returns), and the message runs next under its own settings.
 
 Click a `QUEUED` message for **Edit** (take it back and put it in the prompt) or **Delete**. During
 a running Claude turn, these work while an oc tool is holding the message. Once it has been
