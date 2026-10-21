@@ -130,7 +130,7 @@ Set these in `opencode.jsonc`:
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
-| `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in Tab cycling. The default agent stays first. |
+| `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in agent cycling (`shift+tab` in the oc layout, `tab` in opencode). The default agent stays first. |
 | `agent.<name>.display_name` | String | Title-cased agent name | Sets the readable agent label shown in the TUI. |
 | `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
 | `instructionsByModel` | Map of `provider/model` glob patterns to arrays of paths/URLs or `{ "base": "..." }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |

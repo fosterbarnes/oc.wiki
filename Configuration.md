@@ -62,7 +62,7 @@ These settings may be in global or project `opencode.jsonc`.
 | `time.timezone` | `auto` or an IANA zone such as `America/Chicago` | `auto` | Time zone for displayed times, the agent `time` tool, the date in the system prompt, and warm-up schedules. `auto` uses the system zone. Read from global `opencode.jsonc` only. |
 | `command.<name>.permission` | Permission action or tool rules using `allow`, `ask`, and `deny` | Unset | Applies permissions to this command's turn rather than changing the session permanently. |
 | `command.<name>.toolHost` | Map of tool names (or `*`) to `auto`, `oc`, or `harness` | `auto` for every tool | On Claude Code, chooses between Claude Code's own tool and oc's tool for this command's turn. See [Agents and Skills](Agents-and-Skills). |
-| `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in Tab cycling. The default agent stays first. |
+| `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in agent cycling (`shift+tab` in the oc layout, `tab` in opencode). The default agent stays first. |
 | `agent.<name>.display_name` | String | Title-cased agent name | Sets the readable agent label shown in the TUI. |
 | `agent.<name>.forceModel` or `agent.<name>.options.forceModel` | Claude model name | Unset | Overrides the Claude model for this agent unless it pins a full provider/model identifier. |
 | `agent.<name>.reasoningEffort` or `agent.<name>.options.reasoningEffort` | `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | Inherited effort | Gives a Claude agent its own reasoning effort instead of the caller's effort. |
