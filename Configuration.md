@@ -7,7 +7,7 @@ left out.
 | File | Holds |
 |---|---|
 | [`oc.json`](#ocjson) | Launcher, background server, revive, startup animation |
-| [`opencode.jsonc`](#opencodejsonc-oc-additions) | Todos, context limit, images, agents, permissions |
+| [`opencode.jsonc`](#opencodejsonc-oc-additions) | Todos, context limit, images, agents, permissions, [model compatibility](#model-output-and-compatibility) |
 | [`tui.json`](#tuijson-or-tuijsonc) | Editor, sidebar, sub-agent tabs, keys |
 | `provider.claude-code.options` | See [Claude Code](Claude-Code#claude-provider-options) |
 | `openSidebar\config.json` | See [Sidebar](Sidebar#sidebar-settings) |
@@ -55,6 +55,9 @@ These settings may be in global or project `opencode.jsonc`.
 | `command_palette.order` | Object mapping command names to finite numbers | `{}` | Moves numbered commands before unlisted commands within each category, with lower numbers first. |
 | `instructionsByModel` | Map of model glob patterns to path/URL arrays or `{ "base": string }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |
 | `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
+| `websearch.provider` | `exa`, `parallel`, `firecrawl`, `tavily`, or `random` | `random` | Web search backend for every session. `random` keeps one of Exa or Parallel per session. Setting a provider also turns the `websearch` tool on for every model. `OPENCODE_WEBSEARCH_PROVIDER` overrides it. |
+| `websearch.apiKey` | String (`{env:NAME}` works) | Unset | Key for the configured provider. Otherwise oc reads `EXA_API_KEY`, `PARALLEL_API_KEY`, `FIRECRAWL_API_KEY`, or `TAVILY_API_KEY`. Firecrawl and Tavily also work without a key. |
+| `websearch` | `false` | Unset | Hides the `websearch` tool. |
 | `time.clock` | `24h` or `12h` | `24h` | Clock format for every time oc shows. Set it from **Time** in the oc palette. |
 | `time.timezone` | `auto` or an IANA zone such as `America/Chicago` | `auto` | Time zone for displayed times, the agent `time` tool, the date in the system prompt, and warm-up schedules. `auto` uses the system zone. Read from global `opencode.jsonc` only. |
 | `command.<name>.permission` | Permission action or tool rules using `allow`, `ask`, and `deny` | Unset | Applies permissions to this command's turn rather than changing the session permanently. |
@@ -71,6 +74,38 @@ These settings may be in global or project `opencode.jsonc`.
 | `permission.plan_closeout` | `allow`, `ask`, `deny`, or pattern rules | `deny` before overrides | Controls availability of the tool that archives a completed plan. |
 
 Claude Code provider options are on the [Claude Code](Claude-Code#claude-provider-options) page.
+
+## Model output and compatibility
+
+oc asks for as much output as the model's `limit.output` allows, up to 256,000 tokens, but never
+more than what still fits in the context window after the prompt. Models with no output limit get
+32,000. When a reply stops because it hit the output limit, oc asks the model to continue, up to
+twice in a row. Claude Code and Cursor chats handle this themselves.
+
+OpenAI-compatible models (`npm: "@ai-sdk/openai-compatible"`) that differ from the usual Chat
+Completions shape can set `compatibility` on the model in `provider.<id>.models.<id>`:
+
+| Key | Values | Default | What it does |
+|---|---|---|---|
+| `compatibility.reasoningField` | Field name, such as `reasoning_content` or `reasoning_text` | Unset | Reads streamed reasoning from this assistant-message field and sends it back in the same field. Same as `interleaved: { "field": ... }`, and wins over it. |
+| `compatibility.maxTokensField` | `max_tokens` or `max_completion_tokens` | `max_tokens` | Request field that carries the output token limit. |
+| `compatibility.requireFinishReason` | Boolean | `false` | Treats a reply that ends without a `finish_reason` as a dropped stream and retries it, instead of accepting it as finished. |
+
+```jsonc
+{
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "http://localhost:8080/v1" },
+      "models": {
+        "reasoner": {
+          "compatibility": { "reasoningField": "reasoning_text", "maxTokensField": "max_completion_tokens" }
+        }
+      }
+    }
+  }
+}
+```
 
 ## `tui.json` or `tui.jsonc`
 
@@ -138,3 +173,25 @@ again. If the config is invalid, oc keeps the old settings and shows the error.
 
 `/reload` does not reload plugin module code, process environment variables, launcher settings in
 `oc.json`, or TUI plugins. Use **Revive** for those.
+
+## Plugin permission hook
+
+A server plugin can decide permission prompts with the `permission.ask` hook:
+
+```ts
+export const MyPlugin = async () => ({
+  "permission.ask": async (input, output) => {
+    if (input.type === "bash" && [input.pattern ?? []].flat().every((p) => p.startsWith("git status")))
+      output.status = "allow"
+  },
+})
+```
+
+- It runs only when your permission rules would show a prompt. An `allow` or `deny` rule in
+  `opencode.jsonc`, or an earlier "Allow always", decides first, and the hook is not called.
+- `output.status = "allow"` approves that one request with no prompt. `"deny"` refuses it like a
+  deny rule: the agent sees the error and continues. Leaving `"ask"` shows the prompt as usual.
+- `input.type` is the permission name (for example `bash` or `edit`), `input.pattern` the patterns
+  being asked about, and `input.title`, `input.sessionID`, `input.callID`, and `input.metadata`
+  describe the request.
+- If the hook throws, that tool call fails.

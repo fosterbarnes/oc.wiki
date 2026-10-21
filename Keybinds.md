@@ -37,6 +37,7 @@ leader key: press it, then the next key.
 | `ctrl+d` | Prompt | Cycle the model variant |
 | `ctrl+shift+h` | Anywhere | Go to Home |
 | `ctrl+c` | Rename session | Copy the session's current name |
+| `ctrl+r` | MCP servers dialog | Reconnect the highlighted server (`dialog.mcp.reconnect`); `space` still toggles it |
 | `esc` | Menu opened from another menu | Go back to the previous menu, on the item and search you left; menus without a back step close |
 
 The `ctrl+x` leader works in two steps: press and release `ctrl+x`, then press the next key. In the

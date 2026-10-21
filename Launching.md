@@ -40,6 +40,13 @@ shut down and restart are hidden. `oc --shutdown-all` leaves `opencode` windows 
 A session can only run in one window at a time. Another window gets "Session is running in another
 oc process".
 
+## `opencode run`
+
+`opencode run "<message>"` runs one prompt without the TUI. Nobody can answer a permission prompt
+there, so it rejects each one and tells the agent why; the agent continues without that action.
+`--dangerously-skip-permissions` approves them instead. Agent questions are turned off in these
+runs.
+
 ## Revive
 
 `/revive` restarts this oc instance and its terminal window, then reopens `occ` (your last session)

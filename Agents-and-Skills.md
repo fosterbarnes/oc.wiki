@@ -104,6 +104,22 @@ by default and the choice is kept.
   the child agent's permissions and prompt do not change, and the parent's reasoning effort is not
   passed down. On Claude, an explicit model overrides an agent's `forceModel` and
   `defaultSubagentModel` for that turn. The task row shows the `provider/model#variant` in use.
+- **Background subagents:** the `task` tool takes `background: true` to start a subagent and
+  return at once; the agent is told when it finishes. While a subagent runs in the foreground,
+  `session_background` (oc: `ctrl+shift+b`) moves it to the background. This is always on, in
+  both `oc` and `opencode`; no environment variable is needed.
+- **Models:** the `models` tool searches the models oc can use (by name, id, or provider) and
+  returns exact `provider/model` ids with their variants, so an agent can turn "use sonnet" into a
+  valid `task` `model`. Only the newest model in each family is listed unless it asks for all.
+- **Session rename:** the `session_rename` tool lets an agent rename the current session (or one
+  by id). It counts as a manual rename, so automatic names do not overwrite it. Deny the
+  `session_rename` permission to turn it off.
+- **Search and file paths:** `grep` takes `literal: true` to match the pattern as plain text and
+  `caseSensitive: false` to ignore case. `glob` takes `hidden: true` to include dot files and dot
+  folders. `edit`, `write`, and `apply_patch` expand `~` to your home folder.
+- **Shell environment:** commands run by `bash` see `AGENT=1`, `OPENCODE=1`, `AI_AGENT`
+  (`opencode` unless already set), and `OPENCODE_SESSION_ID`, so scripts can tell they run under
+  an agent.
 
 ## Agent settings
 

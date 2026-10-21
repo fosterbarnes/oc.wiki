@@ -21,7 +21,8 @@ was complete or failed. Agents cannot mark a session complete or failed unless y
 
 Sessions opened with `oc <folder>`, the `ctrl+n` picker, or Home in an oc window are named
 `<folder> - <task>` after your first prompt, using `/rename`'s model. Names you set yourself are
-kept. `/rename` tries again at any time.
+kept. `/rename` tries again at any time. Agents can rename a session with the `session_rename`
+tool; that counts as a name you set (see [Agents and Skills](Agents-and-Skills#tools)).
 
 Running an `agent-push` command renames the session to `<folder> - agent-push:` at any point. When
 the agent marks the session complete and the commit has reached its upstream branch, the 7-character
@@ -40,6 +41,10 @@ you turn it on.
 
 If an agent asks a question and you close the window or the server restarts, reopen the session and
 answer. The agent carries on. Stopping a session clears an open question.
+
+`esc` dismisses a question and stops the agent's turn. To dismiss it but tell the agent what to do
+instead, press `m`, type a message, and press Enter: the agent reads the message and keeps working.
+A question reopened after a restart has no `m` option; answer it or type in the prompt instead.
 
 ## Long tool blocks
 
@@ -170,6 +175,7 @@ status and a live tail.
 - `bgStatus` lists jobs with their tails.
 - `bgKill` stops a job's whole process tree.
 - When a job ends, oc adds a notice to the session and wakes it, whether the session is busy or idle.
+  The notice shows the end of the output and the log paths, so the agent can read the full log.
 - Closing the server kills running jobs and keeps their logs. Deleting a session removes its logs.
   A restart marks running jobs as interrupted. Logs older than 7 days are removed.
 - **bgRun** in `ctrl+o` still shows or hides `bgRun`, `bgStatus`, and `bgKill` for agents.

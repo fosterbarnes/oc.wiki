@@ -9,7 +9,8 @@ Top to bottom:
 
 - **Session, model, and reasoning:** click to switch session, change model, or cycle reasoning level. These follow the current session.
 - **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. See [Usage calendar](#usage-calendar).
-- **Context, MCP, and LSP** (from stock OpenCode).
+- **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
+  connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. (beta)
 - **Sub-agents:** the session's running and recently finished sub-agents. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
 - **Todos** (from stock OpenCode). Off by default; turn on with **Enable todos** in `ctrl+o`.
