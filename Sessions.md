@@ -82,7 +82,8 @@ Only API providers support `/btw`. Claude Code and Cursor show "/btw is not avai
 ## Queued prompts
 
 While the agent is busy, press `alt+return` to queue your next prompt. Plain Enter still steers
-the running turn. On Home, `alt+return` still inserts a newline.
+the running turn. `alt+return` only queues; for a newline use `shift+return`, `ctrl+return`, or
+`ctrl+j`.
 
 Queued prompts are saved in the database and send in order after each successful turn. An error
 or a confirmed Esc interrupt pauses the queue. So does a server restart or `/revive`: the queue
