@@ -65,6 +65,26 @@ window, each back on its session, then closes only those tabs in the old window.
 native `opencode`, and other oc instances keep running in the old window, which stays open if
 anything is left in it.
 
+### Revive between commands
+
+`/revive`, `/revive-no-install`, and `/revive-single` can sit anywhere in a message among other
+slash commands, and the message runs in order:
+
+- `/revive /pass` revives, then sends `/pass` in the reopened oc.
+- `/pass /revive /agent-push` runs `/pass`, waits for that reply to finish, revives, then sends
+  `/agent-push`. A message can hold more than one revive.
+
+Free text anywhere in the message is one request that every command step gets, so
+`/pass clean up then /revive and /agent-push` works as well. Each step's agent is told which step
+it is and that oc runs the later ones. Without any other slash command, each piece of text between
+revives is its own prompt (`say hi /revive say bye`). Pasted text never counts as a command.
+
+A revive waits for a running reply to finish. If a step fails or you interrupt it with Esc, the
+remaining steps are not sent: they go back into an empty prompt so you can send them again. The
+same happens when the revive build fails, or when nobody opens the session within 15 minutes of a
+revive. `revive.path` scripts report nothing back, so the steps after a `/revive-no-install` that
+uses one always send.
+
 ## Updating oc
 
 When oc starts, it checks oc's [GitHub releases](https://github.com/fosterbarnes/oc/releases) once
