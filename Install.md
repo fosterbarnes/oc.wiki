@@ -30,7 +30,9 @@ What oc needs, how to install it, and how to remove it.
    is required; Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude Code and Codex CLIs
    start checked (tagged **Default**); the Cursor CLI and the desktop apps are optional. Once WezTerm
    is installed, the oc shortcuts open oc inside it. Machine-wide installers (PowerShell, Git,
-   Node.js, Everything, WezTerm) each ask for admin approval.
+   Node.js, Everything, WezTerm) and Claude desktop each ask for admin approval. The **Desktop
+   shortcut** column adds a desktop icon for any installed or ticked item (none by default); CLI
+   shortcuts open the CLI in a terminal, and an existing icon with the same name is left alone.
 4. Open a new terminal so the PATH changes apply, then run `oc`.
 
 Reopen **oc dependencies** from the Start menu any time to check or add dependencies.
