@@ -27,12 +27,13 @@ What oc needs, how to install it, and how to remove it.
    to your PATH. Upgrading over a running oc closes its windows first.
 3. Leave **Set up dependencies** checked on the last page. The **oc dependencies** window lists
    what oc can use, shows what is already installed, and installs the checked items. PowerShell 7
-   is required; Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude Code and Codex CLIs
-   start checked (tagged **Default**); the Cursor CLI and the desktop apps are optional. Once WezTerm
-   is installed, the oc shortcuts open oc inside it. Machine-wide installers (PowerShell, Git,
-   Node.js, Everything, WezTerm) and Claude desktop each ask for admin approval. The **Desktop
-   shortcut** column adds a desktop icon for any installed or ticked item (none by default); CLI
-   shortcuts open the CLI in a terminal, and an existing icon with the same name is left alone.
+   is required (filled purple dot); Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude
+   Code and Codex CLIs start checked (purple ring, **Default**); the Cursor CLI and the desktop apps
+   are optional. Hover a header icon or dot for its meaning. Once WezTerm is installed, the oc
+   shortcuts open oc inside it. Machine-wide installers (PowerShell, Git, Node.js, Everything,
+   WezTerm) and Claude desktop each ask for admin approval. The second checkbox column (monitor
+   icon) adds a desktop shortcut for any installed or ticked item (none by default); CLI shortcuts
+   open the CLI in a terminal, and an existing icon with the same name is left alone.
 4. Open a new terminal so the PATH changes apply, then run `oc`.
 
 Reopen **oc dependencies** from the Start menu any time to check or add dependencies.
