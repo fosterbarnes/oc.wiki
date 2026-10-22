@@ -78,9 +78,8 @@ also aborts its children. Neither deletes the session.
 ### Subagent usage in the prompt bar
 
 The bar under the prompt shows each subagent's context use next to the chat's own tokens and cost,
-for example `Explore 45% . General 12% +2`. Entries are the chat's direct subagents, newest first,
-three at most with `+N` for the rest. A subagent from an earlier run appears only after you open
-it once. **Hide subagent usage** / **Show subagent usage** (`/subagentUsage`) toggles this; it is on
+for example `Explore 45% . General 12% +2`. Entries are the chat's running subagents, newest first,
+three at most with `+N` for the rest. A subagent leaves the bar when it finishes. **Hide subagent usage** / **Show subagent usage** (`/subagentUsage`) toggles this; it is on
 by default and the choice is kept.
 
 ## Tools
