@@ -7,7 +7,8 @@ bottom size to their content, up to half the terminal height.
 
 Top to bottom:
 
-- **Session, model, and reasoning:** click to switch session, change model, or cycle reasoning level. These follow the current session.
+- **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
+- **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
 - **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.

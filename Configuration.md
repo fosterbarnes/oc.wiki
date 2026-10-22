@@ -110,6 +110,7 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 |---|---|---|---|
 | `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`; no editor if both are unset | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. |
 | `sidebar_button_style` | `minimal` or `outlined` | `minimal` | Shows sidebar buttons as compact text or outlined buttons. |
+| `sidebar_buttons` | Array of palette command names | Switch Session, Command Palette, oc Palette, Subagents | Sidebar buttons in display order, set with `alt+p` in the command list. Remove the key to restore the defaults. |
 | `keybind_preset` | `oc` or `opencode` | `oc` | Chooses oc shortcuts or stock OpenCode shortcuts plus oc-only commands. |
 | `theme` | Theme name | Unset; `oc` uses `drac`, `opencode` uses `opencode` | Forces one theme in both `oc` and `opencode`, overriding the palette picks. See [Launching](Launching#opencode-no-background-server). |
 | `subagent_tabs.click` | `inline` or `tab` | `inline` | Opens a clicked sub-agent in this view or in a new terminal tab. |
