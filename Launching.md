@@ -77,7 +77,12 @@ slash commands, and the message runs in order:
 Free text anywhere in the message is one request that every command step gets, so
 `/pass clean up then /revive and /agent-push` works as well. Each step's agent is told which step
 it is and that oc runs the later ones. Without any other slash command, each piece of text between
-revives is its own prompt (`say hi /revive say bye`). Pasted text never counts as a command.
+revives is its own prompt (`say hi /revive say bye`). Pasted text never counts as a command, and
+neither does a command inside quotes or a code fence (`'/agent-push'`, `` `/revive` ``), so you can
+quote commands while writing about them. Apostrophes (`don't`) are not quotes.
+
+Each step's message shows a line such as `step 1 of 3 . next /revive, /agent-push`, and the revive
+divider names what is sent after it (`next /agent-push`).
 
 A revive waits for a running reply to finish. If a step fails or you interrupt it with Esc, the
 remaining steps are not sent: they go back into an empty prompt so you can send them again. The
