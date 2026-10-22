@@ -16,8 +16,26 @@ What oc needs, how to install it, and how to remove it.
 ## Install
 
 > [!WARNING]
-> There is no public installer yet. The release zip does not include `oc.exe` or `occ.exe`, so
-> these steps describe the intended flow. <!-- TODO(release): update when installers are portable. -->
+> No release has shipped the setup exe yet, and the release zip does not include `oc.exe` or
+> `occ.exe`. These steps describe the intended flow. <!-- TODO(release): update when the first setup exe is published. -->
+
+### Setup exe
+
+1. Download `oc_v<version>_windows-x64-setup.exe` from [Releases](https://github.com/fosterbarnes/oc/releases).
+   It needs nothing preinstalled.
+2. Run it. oc installs for your user only into `%LOCALAPPDATA%\Programs\oc` and adds that folder
+   to your PATH. Upgrading over a running oc closes its windows first.
+3. Leave **Set up dependencies** checked on the last page. The **oc dependencies** window lists
+   what oc can use, shows what is already installed, and installs the checked items. PowerShell 7
+   is required; Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude Code and Codex CLIs
+   start checked (tagged **Default**); the Cursor CLI and the desktop apps are optional. Once WezTerm
+   is installed, the oc shortcuts open oc inside it. Machine-wide installers (PowerShell, Git,
+   Node.js, Everything, WezTerm) each ask for admin approval.
+4. Open a new terminal so the PATH changes apply, then run `oc`.
+
+Reopen **oc dependencies** from the Start menu any time to check or add dependencies.
+
+### Zip
 
 1. Download the latest `windows-x64` zip from [Releases](https://github.com/fosterbarnes/oc/releases).
 2. Extract it to a folder you keep, for example `%LOCALAPPDATA%\oc`.
@@ -55,8 +73,10 @@ set to a shared path. If both resident servers run at the same time, use differe
 
 ## Uninstall
 
-Delete the install folder and remove it from PATH. To also remove oc's stored data, config, and
-state, optionally delete:
+Setup exe installs: uninstall **oc** from Windows **Apps & features**. It closes oc, removes the
+install folder and its PATH entry, and leaves the dependencies installed. Zip installs: delete the
+install folder and remove it from PATH. To also remove oc's stored data, config, and state,
+optionally delete:
 
 - `%USERPROFILE%\.local\share\opencode`
 - `%USERPROFILE%\.config\opencode`
