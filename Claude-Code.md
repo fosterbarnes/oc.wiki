@@ -37,7 +37,8 @@ List Claude config folders in `accounts` and oc treats them as one account:
 ```
 
 A chat stays on one login until Claude rejects a request for usage, then continues the same turn on
-the next login. Logins already at 100% are skipped. **Switch Claude account** in `ctrl+o` picks one
+the login with the most 5-hour usage left, as last read by the sidebar. Logins already at 100%
+(5-hour or weekly) are skipped. **Switch Claude account** in `ctrl+o` picks one
 by hand, and the sidebar shows a usage row per account with `«` on the active one. Sign each folder
 in once with `$env:CLAUDE_CONFIG_DIR = '<folder>'; claude auth login`.
 
