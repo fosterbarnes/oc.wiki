@@ -13,7 +13,7 @@ replies into the session, and the context % updates while a turn is still runnin
 - **Tools oc turns off:** `EnterWorktree` and `ExitWorktree` (they move Claude into another
   folder that oc does not track), and `Workflow` whenever oc runs Claude's subagents.
   Background Bash jobs and `Monitor` still work, but end when Claude's process restarts (oc
-  restart, account switch, `/reload`).
+  restart, a usage-limit account switch, `/reload`). A switch you make by hand waits for them.
 - **Todos:** with todos on, Claude's task list fills oc's todo list at the end of each turn.
 - **Start fresh:** a new Claude conversation in an existing chat gets your last exchange, so it
   isn't starting blind.
@@ -39,7 +39,10 @@ List Claude config folders in `accounts` and oc treats them as one account:
 A chat stays on one login until Claude rejects a request for usage, then continues the same turn on
 the login with the most 5-hour usage left, as last read by the sidebar. Logins already at 100%
 (5-hour or weekly) are skipped. **Switch Claude account** in `ctrl+o` picks one
-by hand, and the sidebar shows a usage row per account with `«` on the active one. Sign each folder
+by hand (globally, or for one chat). The choice applies at once to new chats and subagents; a chat
+that is mid-turn or has background jobs running finishes that work on its current login and moves
+on its next turn. The sidebar shows a usage row per account with `«` on the one the chat is using
+now. Sign each folder
 in once with `$env:CLAUDE_CONFIG_DIR = '<folder>'; claude auth login`.
 
 An agent can prefer one login with the `claudeAccount` key, set to a folder from `accounts`
