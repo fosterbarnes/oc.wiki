@@ -25,7 +25,7 @@ What oc needs, how to install it, and how to remove it.
    It needs nothing preinstalled.
 2. Run it. oc installs for your user only into `%LOCALAPPDATA%\Programs\oc` and adds that folder
    to your PATH. Upgrading over a running oc closes its windows first.
-3. Leave **Set up dependencies** checked on the last page. The **oc dependencies** window lists
+3. Leave **Set up dependencies** checked on the last page. The **oc Dependency Installer** window lists
    what oc can use, shows what is already installed, and installs the checked items. PowerShell 7
    is required (filled purple dot); Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude
    Code and Codex CLIs start checked (purple ring, **Default**); the Cursor CLI and the desktop apps
@@ -34,9 +34,14 @@ What oc needs, how to install it, and how to remove it.
    WezTerm) and Claude desktop each ask for admin approval. The second checkbox column (monitor
    icon) adds a desktop shortcut for any installed or ticked item (none by default); CLI shortcuts
    open the CLI in a terminal, and an existing icon with the same name is left alone.
+   The list has three sections, each with its own **Select all** box: **oc Runtime
+   Dependencies** (the items above), **oc Dev. Work Dependencies** (Bun, .NET 10 SDK, .NET 8 and
+   10 Desktop Runtimes, Inno Setup 6, GitHub CLI, scc: what building oc needs) and **Basic Coding Tools** (Notepad++, GitHub
+   Desktop, VS Code). Nothing in the last two is checked by default; click a section name to
+   collapse or expand it.
 4. Open a new terminal so the PATH changes apply, then run `oc`.
 
-Reopen **oc dependencies** from the Start menu any time to check or add dependencies.
+Reopen **oc Dependency Installer** from the Start menu any time to check or add dependencies.
 
 ### Zip
 
