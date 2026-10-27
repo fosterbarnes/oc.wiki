@@ -127,6 +127,11 @@ or a confirmed Esc interrupt pauses the queue. So does a server restart or `/rev
 stays paused until you resume it. The prompt footer shows how many prompts are queued and why the
 queue is paused.
 
+Slash commands queue too: `/spit fix it` waits in the queue and runs as that command when its turn
+comes, and a scheduled prompt can be a command as well. Revive chains (`/revive /pass`) and TUI
+commands such as `/btw` cannot be queued. An editor selection attached to the prompt stays with
+it.
+
 The queue manager edits, cancels, and resumes entries. `ctrl+d` cancels the selected entry. The
 manager has no key by default; see [Keybinds](Keybinds#keys). A due auto-resume waits while the
 queue has unscheduled entries.
