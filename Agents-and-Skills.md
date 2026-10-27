@@ -89,6 +89,15 @@ by default and the choice is kept.
   classifier directly, with no MCP server. They appear only when `TYPESAFE_API_KEY` is set (restart oc after setting it). One
   `jev` permission covers all five. For Claude models, add the five names to the Claude provider's
   `proxyOpencodeTools`.
+- **GUI apps (cua-driver):** when [cua-driver](https://cua.ai/docs/cua-driver) is installed, agents
+  get `cua_windows`, `cua_launch`, `cua_observe`, `cua_act`, `cua_verify`, `cua_close`,
+  `cua_takeover`, and `cua_raw`, with no MCP server entry. oc starts one driver process when an agent
+  first uses them and stops it after 10 idle minutes. Input goes to app windows in the background
+  without stealing focus. The `cua` permission asks before foreground input, closing an app oc did
+  not launch, file uploads and downloads, reading the clipboard, or capturing the whole screen.
+  `cua_takeover` asks once to allow foreground input for a set number of minutes, for when you step
+  away. Set `CUA_DRIVER_PATH` if the driver is not on PATH or in its default install folder. For
+  Claude models, add the eight names to `proxyOpencodeTools`.
 - **Skill hint for subagents:** while `TYPESAFE_API_KEY` is set, Jev reads each new subagent's
   task and adds one line naming the skill that fits it, or saying none does. The subagent decides
   whether to load it. The task text is sent to TypeSafe; unset the key to turn this off.
