@@ -116,9 +116,9 @@ Only API providers support `/btw`. Claude Code and Cursor show "/btw is not avai
 
 ## Queued prompts
 
-While the agent is busy, press `alt+return` to queue your next prompt. Plain Enter still steers
-the running turn. `alt+return` only queues; for a newline use `shift+return`, `ctrl+return`, or
-`ctrl+j`.
+While the agent is busy, press `alt+q` (or `alt+return`, which Windows terminals take for
+fullscreen) to queue your next prompt. Plain Enter still steers the running turn. These keys only
+queue; for a newline use `shift+return`, `ctrl+return`, or `ctrl+j`.
 
 Queued prompts are saved in the database and send in order after each successful turn. An error
 or a confirmed Esc interrupt pauses the queue. So does a server restart or `/revive`: the queue
@@ -178,7 +178,7 @@ plain-text message goes into the running turn: Claude reads it after its current
 the badge changes to `SENT`. The reply then splits there: what Claude did before reading it stays
 above your message, and the rest of the turn continues in a new reply below it, as with other
 models. The message keeps a `read mid-turn` label to show it went into a running turn. To get a
-separate answer after the turn, queue the question with `alt+return` instead. If an
+separate answer after the turn, queue the question with `alt+q` instead. If an
 oc tool such as a subagent batch is running, the message is delivered when that tool returns.
 Background subagent and shell results go into the running turn the same way, so Claude keeps
 working instead of being stopped.

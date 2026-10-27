@@ -34,9 +34,23 @@ Other Claude Code warnings no longer toast. They are written to `opencode.log` w
 **"Resident port 127.0.0.1:4096 is occupied..."** Another program, or an oc server this launcher
 does not own, is using the port. Close it, or set a different `server.port` in `oc.json`.
 
-**"Database was migrated by a different OpenCode build"** oc and stock OpenCode share the same
-data folder by default, and a newer stock OpenCode changed the database. Restore a backup of
-`opencode.db` and give the other build its own folders (see [Install](Install)).
+**"The background server is running from another oc install (...)"** A second oc install on
+this PC (for example a dev build next to the setup exe's install) owns the running background
+server. Run the `--shutdown-all` command the message prints, then start oc again (see
+[Install](Install#dev-and-stable-on-one-pc)).
+
+**"This database was changed by a newer or different OpenCode build (...)"** A newer oc build
+changed `oc.db`, or `OPENCODE_DB` points oc at a file another build uses. Update oc, or run the
+build that changed it. The ids in the message are the database changes this build does not know.
+
+**"... is sending some oc keys as other keys"** or keys do the wrong thing (`ctrl+m` sends the
+prompt, `ctrl+shift+h` deletes a character) The terminal does not send full key combos. See
+[Keybinds](Keybinds#terminals-that-send-the-wrong-key) for the fix per terminal. The notice shows
+once per terminal type.
+
+**"... is a batch script, which cannot open a path containing %"** Your editor (`openEditedWith`,
+`VISUAL`, or `EDITOR`) is a `.cmd` or `.bat` file, such as VS Code's `code`. Set `openEditedWith`
+to the editor's `.exe` ([Configuration](Configuration#tuijson-or-tuijsonc)).
 
 **"Cursor requires Node.js for its HTTP/2 transport"** Install Node.js and make sure `node` is on
 PATH. If the Cursor relay is missing, that can fail before the Node.js check.

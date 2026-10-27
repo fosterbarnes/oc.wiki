@@ -19,8 +19,8 @@ leader key: press it, then the next key.
 
 | Key | Where | Action |
 |---|---|---|
-| `ctrl+return` | Home | Send the prompt to a new session and stay on Home |
-| `alt+return` | Session prompt | Queue the prompt while the session is busy ([Sessions](Sessions#queued-prompts)) |
+| `ctrl+return` or `alt+q` | Home | Send the prompt to a new session and stay on Home |
+| `alt+q` or `alt+return` | Session prompt | Queue the prompt while the session is busy ([Sessions](Sessions#queued-prompts)). Windows terminals use `alt+return` for fullscreen, so use `alt+q` there |
 | `alt+s` | Session prompt | Schedule the prompt for later ([Sessions](Sessions#scheduled-prompts)) |
 | `ctrl+d` | Queue manager | Cancel the selected queued prompt |
 | `ctrl+n` | Anywhere | Pick a folder in your home directory and start a session there |
@@ -48,6 +48,18 @@ leader key: press it, then the next key.
 The `ctrl+x` leader works in two steps: press and release `ctrl+x`, then press the next key. In the
 oc layout, `ctrl+c` clears the prompt and never quits. Quit with `ctrl+x q` or `/exit`. Switch to
 stock OpenCode keys with **Keybind layout** in `ctrl+o`.
+
+## Terminals that send the wrong key
+
+Some combos need the terminal's kitty keyboard protocol. Without it, `ctrl+m` arrives as `return`
+(sends the prompt), `ctrl+shift+h` as `backspace`, `ctrl+shift+b` as `ctrl+b`, and `shift+return`
+as `return`. oc shows a one-time **Keyboard** notice when this happens.
+
+- **WezTerm:** add `config.enable_kitty_keyboard = true` to `wezterm.lua` and restart WezTerm
+  ([docs/wezterm.md](https://github.com/fosterbarnes/oc/blob/main/docs/wezterm.md)).
+- **Windows Terminal:** update to 1.25 or newer.
+- **Classic console (conhost):** not supported; use `ctrl+x m` for models and `ctrl+j` for a
+  newline.
 
 For **every key**, including the full oc and stock OpenCode layouts, see
 [docs/keybinds.md](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md).

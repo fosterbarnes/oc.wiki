@@ -75,9 +75,26 @@ pick a Cursor model in `/models` and sign in through your browser.
 ## Running next to stock OpenCode
 
 oc and stock OpenCode use the same data and config folders by default: `%USERPROFILE%\.local\share\opencode`
-and `%USERPROFILE%\.config\opencode`. To keep them apart, start one with different
-`XDG_DATA_HOME`, `XDG_CONFIG_HOME`, and `XDG_STATE_HOME` values, and make sure `OPENCODE_DB` is not
-set to a shared path. If both resident servers run at the same time, use different server ports.
+and `%USERPROFILE%\.config\opencode`. Logins and config are shared, so a provider you sign in to in
+one works in the other. Sessions are not: oc keeps them in `oc.db` and stock OpenCode in
+`opencode.db`, both in the data folder, so neither can change the other's database. Leave
+`OPENCODE_DB` unset; it overrides the file name for both. `oc debug paths db` prints the file oc
+uses. If both resident servers run at the same time, use different server ports.
+
+## Dev and stable on one PC
+
+For oc development you can keep a dev install (built from source with `install.ps1` or `/revive`)
+next to the setup exe's stable install in `%LOCALAPPDATA%\Programs\oc`.
+
+- On a first install the setup exe picks the folder of the first `occ.exe` on PATH. If that is
+  your dev folder, change the folder to `%LOCALAPPDATA%\Programs\oc` on the wizard's folder page.
+  Setup adds its folder to the end of PATH, so `oc` in a terminal still runs the dev install.
+- Use `/update` in stable and `/revive` in dev. `/revive` rebuilds into the install it runs from.
+- Both share sessions (`oc.db`) and `oc.json`. If a dev build adds a database change, stable
+  refuses to open the database until you update it.
+- Only one install's background server runs at a time. Starting the other one stops with
+  "The background server is running from another oc install" and the command that closes it.
+  Run that command, then start oc again.
 
 ## Uninstall
 

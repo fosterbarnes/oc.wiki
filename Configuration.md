@@ -108,7 +108,7 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
-| `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`; no editor if both are unset | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. |
+| `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`, then Notepad on Windows | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. Put a path with spaces in double quotes: `"\"C:\\Program Files\\Notepad++\\notepad++.exe\" -multiInst"`. A batch-script editor such as VS Code's `code` cannot open a path containing `%`; point it at the editor's `.exe` instead. |
 | `sidebar_button_style` | `minimal` or `outlined` | `minimal` | Shows sidebar buttons as compact text or outlined buttons. |
 | `sidebar_buttons` | Array of palette command names | Switch Session, Command Palette, oc Palette, Subagents | Sidebar buttons in display order, set with `alt+p` in the command list. Remove the key to restore the defaults. |
 | `keybind_preset` | `oc` or `opencode` | `oc` | Chooses oc shortcuts or stock OpenCode shortcuts plus oc-only commands. |
@@ -138,7 +138,8 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 | `keybinds.model_favorite_move_up` | Binding | `shift+up` | Moves a favorite model upward; at the top of its category it joins the category above. |
 | `keybinds.model_favorite_move_down` | Binding | `shift+down` | Moves a favorite model downward; at the bottom of its category it joins the category below. |
 | `keybinds.model_hidden_toggle` | Binding | `ctrl+h` | Toggles a model's hidden status. |
-| `keybinds.prompt_submit_background` | Binding | `ctrl+return` | Sends a Home prompt to a new session while staying on Home. |
+| `keybinds.prompt_submit_background` | Binding | `ctrl+return,alt+q` | Sends a Home prompt to a new session while staying on Home. |
+| `keybinds.prompt_queue` | Binding | `alt+q,alt+return` | Queues the prompt while the session is busy. |
 | `keybinds["dialog.session.status.cycle"]` | Binding | `ctrl+s` | Cycles the session picker's status filter. |
 | `keybinds["dialog.session_rename.copy"]` | Binding | `ctrl+c` | Copies the session's current name from the rename dialog. |
 | `keybinds["dialog.close"]` | Binding | oc: none; opencode: `ctrl+c` | Closes the open dialog. Set to `ctrl+c` to restore stock behavior in the oc layout. `esc` always closes. |
