@@ -2,6 +2,9 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 
 ## Commands and skills
 
+- **Your own commands:** oc ships no workflow commands. Add Markdown files to
+  `~/.config/opencode/commands` (or a project's `.opencode/commands`). `/spit`, `/think`, `/imp`,
+  `/pass`, and `/agent-push` in these pages are the author's own commands.
 - **Hot reload:** edit a command or skill file and the next `/` menu has the change. If a file
   breaks, oc keeps the last version that worked and shows a toast.
 - **Labels:** the `/` menu marks where each entry comes from: `:(oc)`, `:(command)`, `:(mcp)`,

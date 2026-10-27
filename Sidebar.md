@@ -55,7 +55,8 @@ split; elsewhere they open in their own window.
 ## Sidebar settings
 
 Global settings are in `%USERPROFILE%\.config\openSidebar\config.json`. A project can override
-settings in `.config/openSidebar.json`.
+settings in `.config/openSidebar.json`, which oc only reads. Pins, favorites, and file roots are
+saved per project in `%USERPROFILE%\.local\state\opencode\sidebar`, never in the project.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
