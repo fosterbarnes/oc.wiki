@@ -122,6 +122,10 @@ While the agent is busy, press `alt+q` (or `alt+return`, which Windows terminals
 fullscreen) to queue your next prompt. Plain Enter still steers the running turn. These keys only
 queue; for a newline use `shift+return`, `ctrl+return`, or `ctrl+j`.
 
+Each waiting prompt shows above the prompt box with a `QUEUED` badge, up to three rows and then
+`+N more`, until it is sent. The prompt border flashes when a prompt is queued (not when animations
+are off). Click the rows to open Queued prompts. Scheduled prompts are not listed there.
+
 Queued prompts are saved in the database and send in order after each successful turn. An error
 or a confirmed Esc interrupt pauses the queue. So does a server restart or `/revive`: the queue
 stays paused until you resume it. The prompt footer shows how many prompts are queued and why the
