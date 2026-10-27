@@ -9,7 +9,7 @@ Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
 - **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. See [Usage calendar](#usage-calendar).
+- **Usage:** hour and week usage for Codex, Cursor, Go, and OpenRouter, plus Claude if you turn it on, with one row per Claude account (it reads each account's saved login token, `.credentials.json` in its Claude config folder, to fetch the numbers; it never refreshes or stores the token). Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting). (beta)
@@ -26,17 +26,35 @@ them by hand.
 In a session, open `ctrl+o` and choose **Show usage** under **Third party harness management**
 to open the same Usage menu without clicking the sidebar.
 
+## Plan renewal lines
+
+Under its usage rows, Codex, each Claude account, and Cursor show when the plan renews, such as
+`Pro renews ~11/14 (18d)`. Click the line to open that provider's billing page. The line turns
+yellow at 3 days or less, and when a plan has ended.
+
+Where the date comes from:
+
+- **Codex:** your ChatGPT login. oc saves the plan dates when you sign in with `/connect` or when the
+  login refreshes, so an older login reads `Renewal date unknown` until then.
+- **Claude:** the subscription start date in that account's Claude Code profile (`.claude.json`),
+  assumed monthly. It is marked `~` because an annual plan or a plan change makes it wrong.
+- **Cursor:** the end of the billing cycle Cursor reports.
+
+To fix a wrong or missing date, select the provider's **Plan** row in the Usage menu, then **Set
+renewal date**: a day of the month, or an end date as `YYYY-MM-DD` for a cancelled plan. Your date
+replaces the automatic one until you choose **Clear renewal date** there.
+
 ## Usage calendar
 
 **Usage calendar** in the Usage menu lists upcoming resets
 for every shown provider and Claude account, grouped by day, with a count per day for the next week
 at the top. Each window shows only its next known reset: a 5-hour window that has not started has
-none. Cursor's billing cycle end is listed as its renewal.
+none. Cursor's billing cycle end is listed as its renewal, and Codex and Claude plan renewals are
+listed too.
 
-Usage APIs do not report Claude or Codex subscription dates, so add them under **Subscription
-dates**: a name, then either a day of the month (renews monthly; short months use their last day)
-or an end date as `YYYY-MM-DD`. An ended subscription stays listed for a week. Select an entry to
-remove it.
+For any other subscription, add it under **Subscription dates**: a name, then either a day of the
+month (renews monthly; short months use their last day) or an end date as `YYYY-MM-DD`. An ended
+subscription stays listed for a week. Select an entry to remove it.
 
 ## Script runner
 
@@ -64,7 +82,7 @@ saved per project in `%USERPROFILE%\.local\state\opencode\sidebar`, never in the
 | `visibility.showMcp` | Boolean | `true` | Controls MCP visibility. Legacy top-level `showMcp` is also read. |
 | `visibility.showLsp` | Boolean | `true` | Controls LSP visibility. Legacy top-level `showLsp` is also read. |
 | `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | `openai`, `cursor`, `opencode-go`, `openrouter` | Selects the provider usage meters shown. |
-| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }` | `[]` | Subscription dates shown in the usage calendar. |
+| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`, `cursor`) and `"account"` (Claude config folder) | `[]` | Subscription dates shown in the usage calendar. With `provider`, the date overrides that plan line. |
 | `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
 | `scripts.shell.args` | Array of strings | `-NoLogo`, `-NoExit`, `-Command` | Sets shell arguments before a package-script command. |
 | `scripts.terminal` | `native`, `wezterm-tab`, `wezterm-window`, `wezterm-horizontal`, `wezterm-vertical` | `native` | Chooses where scripts open. |
