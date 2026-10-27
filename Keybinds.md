@@ -23,7 +23,7 @@ leader key: press it, then the next key.
 | `alt+q` or `alt+return` | Session prompt | Queue the prompt while the session is busy ([Sessions](Sessions#queued-prompts)). Windows terminals use `alt+return` for fullscreen, so use `alt+q` there |
 | `alt+s` | Session prompt | Schedule the prompt for later ([Sessions](Sessions#scheduled-prompts)) |
 | `ctrl+d` | Queue manager | Cancel the selected queued prompt |
-| `ctrl+n` | Anywhere | Pick a folder in your home directory and start a session there |
+| `ctrl+n` | Anywhere | Pick a folder in your home directory and start a session there; from a session, the list starts on that session's folder |
 | `ctrl+o` | Anywhere | List oc commands |
 | `ctrl+x d` / `v` / `w` | Anywhere | Set the default model / reasoning effort / agent |
 | `ctrl+x j` / `k` | Anywhere | Set the default sub-agent / sub-agent model |
