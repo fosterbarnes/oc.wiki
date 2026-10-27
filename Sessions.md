@@ -93,7 +93,9 @@ sent in full. Backspace at the end of a placeholder turns it back into editable 
 
 ## Copying
 
-`/copy` copies the last assistant reply. `/copy-all` copies the whole transcript. In a session,
+`/copy` copies the last assistant reply. `/copy-all` copies the whole transcript. Messages sent with
+slash commands copy as you typed them (`/spit fix it`), both from a message's Copy action and in
+`/copy-all` and `/export`; the expanded command text is left out. In a session,
 click the folder path in the prompt footer to copy it; right click it to open the folder in your
 file manager (Explorer on Windows).
 
