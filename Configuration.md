@@ -52,7 +52,7 @@ These settings may be in global or project `opencode.jsonc`.
 | `compaction.limit.action` | `compact`, `handoff`, or `off` | `compact` once a limit is set | Compacts the session, hands off to a new session, or does nothing at the limit. |
 | `compaction.limit.providers.<id>` | `{ "tokens": number, "action": ... }` | Unset | Overrides the limit for one provider. All Claude accounts share `claude-code`. |
 | `attachment.image.save_dir` | Directory path | `%LOCALAPPDATA%\oc\images` | Folder where pasted images are saved. |
-| `command_palette.order` | Object mapping command names to finite numbers | `{}` | Moves numbered commands before unlisted commands within each category, with lower numbers first. |
+| `command_palette.order` | Object mapping command names to finite numbers | `{}` | Moves numbered commands before unlisted commands within each category, with lower numbers first. Unlisted commands are sorted A-Z, and categories always appear in a fixed order. |
 | `instructionsByModel` | Map of model glob patterns to path/URL arrays or `{ "base": string }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |
 | `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
 | `websearch.provider` | `exa`, `parallel`, `firecrawl`, `tavily`, or `random` | `random` | Web search backend for every session. `random` keeps one of Exa or Parallel per session. Setting a provider also turns the `websearch` tool on for every model. `OPENCODE_WEBSEARCH_PROVIDER` overrides it. |

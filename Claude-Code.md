@@ -42,8 +42,25 @@ the login with the most 5-hour usage left, as last read by the sidebar. Logins a
 by hand (globally, or for one chat). The choice applies at once to new chats and subagents; a chat
 that is mid-turn or has background jobs running finishes that work on its current login and moves
 on its next turn. The sidebar shows a usage row per account with `«` on the one the chat is using
-now. Sign each folder
-in once with `$env:CLAUDE_CONFIG_DIR = '<folder>'; claude auth login`.
+now.
+
+**Claude accounts** in `ctrl+o` manages the list. It shows each account with its signed-in email,
+plan, and any usage limit, and lets you:
+
+- **Add account**: creates the next free folder (`~/.claude`, then `~/.claude2`, `~/.claude3`, ...),
+  links its `CLAUDE.md`, `settings.json`, `commands`, `skills`, and `plans` to `~/.claude`, adds it
+  to `accounts`, then signs it in. File links need Windows Developer Mode.
+- **Sign in** / **Sign in again**: runs `claude auth login` for that folder in this terminal. Use it to
+  put a different login in the same slot; oc then forgets that slot's old usage limit.
+- **Rename**: sets the name shown everywhere (sidebar, switch dialogs, failover). Without a name an
+  account shows as `claude1` (`~/.claude`) or `claudeN` (`~/.claudeN`). Names are saved in `oc.json`
+  as `claudeAccountNames`, keyed by the `accounts` entry, for example
+  `"claudeAccountNames": { "~/.claude2": "Pro" }`.
+- **Sign out**: runs `claude auth logout` for that folder.
+- **Remove from pool**: takes it out of `accounts`. The folder and its login stay on disk.
+
+Adding or removing an account saves `opencode.jsonc`, which reloads oc's config the same way
+changing an agent's model does.
 
 An agent can prefer one login with the `claudeAccount` key, set to a folder from `accounts`
 (`claudeAccount: "~/.claude4"`). Each new chat or subagent for that agent starts on that login and
