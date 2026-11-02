@@ -5,6 +5,15 @@ The panel next to the chat: usage, plugins, sub-agents, scripts, files, and chan
 **Sidebar position** in `ctrl+o` puts the sidebar on the left, right, top, or bottom. Top and
 bottom size to their content, up to half the terminal height.
 
+**Sidebar visibility** in `ctrl+o` (`/sidebarVisibility`): `auto` docks the sidebar only on
+terminals wider than 120 columns and otherwise opens it as an overlay; `always` keeps it docked at
+any width.
+
+**Sidebar width** in `ctrl+o` (`/sidebarWidth`) opens a `- 42 +` control. Arrow to `-` or `+` and
+press `enter` to shrink or grow the sidebar by one column (hold to repeat), or arrow to the number,
+type a width, and press `enter`. The range is 30 to 80 columns; on narrow terminals it shrinks so
+the chat keeps at least 60 columns. Width does not apply at the top or bottom position.
+
 Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
