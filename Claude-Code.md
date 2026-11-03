@@ -42,13 +42,24 @@ the login with the most 5-hour usage left, as last read by the sidebar. Logins a
 by hand (globally, or for one chat). The choice applies at once to new chats and subagents; a chat
 that is mid-turn or has background jobs running finishes that work on its current login and moves
 on its next turn. The sidebar shows a usage row per account with `«` on the one the chat is using
-now.
+now. Your pick survives `/revive` and restarts: only a usage rejection or another pick changes it.
+
+When every login shares `~/.claude`'s `projects` folder, a chat that moves to another login keeps
+its Claude Code conversation: Claude resumes the same transcript there with its full memory of the
+chat, also when it later moves back. Without sharing, the new login starts a new Claude
+conversation that gets the last exchange and can read earlier turns. To share the folders of
+logins you already have, close oc and every `claude` window, then run
+`.scripts\shareClaudeProjects.ps1` from the oc repo (a dry run that lists what would move), and
+again with `-Apply`. It merges each `~/.claudeN\projects` and `tasks` into `~/.claude` without
+overwriting anything and links them back. The first reply after a move rebuilds Claude's prompt
+cache on the new login, so it uses a bit more of that login's usage than a normal turn.
 
 **Claude accounts** in `ctrl+o` manages the list. It shows each account with its signed-in email,
 plan, and any usage limit, and lets you:
 
 - **Add account**: creates the next free folder (`~/.claude`, then `~/.claude2`, `~/.claude3`, ...),
-  links its `CLAUDE.md`, `settings.json`, `commands`, `skills`, and `plans` to `~/.claude`, adds it
+  links its `CLAUDE.md`, `settings.json`, `commands`, `skills`, `plans`, `projects`, and `tasks` to
+  `~/.claude` (each one that exists there), adds it
   to `accounts`, then signs it in. File links need Windows Developer Mode.
 - **Sign in** / **Sign in again**: runs `claude auth login` for that folder in this terminal. Use it to
   put a different login in the same slot; oc then forgets that slot's old usage limit.
