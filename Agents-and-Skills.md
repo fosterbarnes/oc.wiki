@@ -2,9 +2,16 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 
 ## Commands and skills
 
-- **Your own commands:** oc ships no workflow commands. Add Markdown files to
-  `~/.config/opencode/commands` (or a project's `.opencode/commands`). `/spit`, `/think`, `/imp`,
-  `/pass`, and `/agent-push` in these pages are the author's own commands.
+- **Your own commands:** add Markdown files to `~/.config/opencode/commands` (or a project's
+  `.opencode/commands`). `/spit`, `/think`, `/imp`, `/pass`, and `/agent-push` in these pages are
+  the author's own commands. A file with a built-in command's name replaces the built-in.
+- **Handoff prompt (`/prompt`):** the agent writes a prompt you can paste into a new session to
+  carry on this session's work: goal, files, decisions, what is done, remaining steps, and how to
+  check the result. `/prompt <focus>` limits it to part of the session. The turn cannot edit files.
+  When it finishes, oc copies the prompt (only the text inside its code block) to the clipboard and
+  shows "Prompt copied to clipboard". The copy happens when the run ends while the tab shows that
+  session, even with the terminal in the background, or the first time you open the session after.
+  If the reply has no prompt block, a toast says so; `/copy` then copies the whole reply.
 - **Hot reload:** edit a command or skill file and the next `/` menu has the change. If a file
   breaks, oc keeps the last version that worked and shows a toast.
 - **Labels:** the `/` menu marks where each entry comes from: `:(oc)`, `:(command)`, `:(mcp)`,
