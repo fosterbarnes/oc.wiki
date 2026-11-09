@@ -96,8 +96,9 @@ by default and the choice is kept.
 
 - **Time:** the `time` tool gives agents the local date, time, and time zone in a few tokens.
 - **Jev:** `jev_classify`, `jev_check`, `jev_score`, `jev_rank`, and `jev_ask` call TypeSafe's Jev
-  classifier directly, with no MCP server. They appear only when `TYPESAFE_API_KEY` is set (restart oc after setting it). One
-  `jev` permission covers all five. For Claude models, add the five names to the Claude provider's
+  classifier directly, with no MCP server. They appear only once a Jev key is set: ctrl+o, **Jev key**
+  (or `/jevKey`) saves one, no restart needed. `TYPESAFE_API_KEY`, if set where oc runs, takes
+  precedence. Without a key oc stays quiet; no warning appears. One `jev` permission covers all five. For Claude models, add the five names to the Claude provider's
   `proxyOpencodeTools`.
 - **GUI apps (cua-driver):** when [cua-driver](https://cua.ai/docs/cua-driver) is installed, agents
   get `cua_windows`, `cua_launch`, `cua_observe`, `cua_act`, `cua_verify`, `cua_close`,
@@ -108,9 +109,9 @@ by default and the choice is kept.
   `cua_takeover` asks once to allow foreground input for a set number of minutes, for when you step
   away. Set `CUA_DRIVER_PATH` if the driver is not on PATH or in its default install folder. For
   Claude models, add the eight names to `proxyOpencodeTools`.
-- **Skill hint for subagents:** while `TYPESAFE_API_KEY` is set, Jev reads each new subagent's
+- **Skill hint for subagents:** while a Jev key is set, Jev reads each new subagent's
   task and adds one line naming the skill that fits it, or saying none does. The subagent decides
-  whether to load it. The task text is sent to TypeSafe; unset the key to turn this off.
+  whether to load it. The task text is sent to TypeSafe; clear the key to turn this off.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
   to `%LOCALAPPDATA%\oc\images` and the agent gets its path. Clicking an `[Image N]` chip in the
   prompt opens a preview dialog with the image's name, size, and dimensions, and the image itself

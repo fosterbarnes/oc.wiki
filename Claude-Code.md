@@ -20,7 +20,10 @@ replies into the session, and the context % updates while a turn is still runnin
 - **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party
   updates**, alongside **Update all**, the other harness updaters, and **Update PowerShell**
   (Windows: updates the PowerShell 7 MSI install after a UAC prompt; open PowerShell windows
-  keep the old version until reopened, and Windows may ask for a restart). A toast shows each
+  keep the old version until reopened, and Windows may ask for a restart; macOS: updates
+  PowerShell the way it was installed, so Microsoft's installer asks for your Mac password,
+  Homebrew runs `brew upgrade powershell`, and the .NET tool runs `dotnet tool update`, while a
+  tar.gz or unknown install is only checked and listed under "Update by hand"). A toast shows each
   item's progress: download percent, verifying, and installing time. **Auto confirm updates**
   installs without the confirm prompt, which can close Claude Desktop, Cursor, and ChatGPT
   without asking. Account switching, warm-up, and auto-resume stay under **Third party harness
