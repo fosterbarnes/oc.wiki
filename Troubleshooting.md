@@ -61,6 +61,12 @@ running, and put `es.exe` on PATH.
 
 **Claude account "is not logged in"** Run `claude auth login`, then resend your message.
 
+**Claude account "cannot use Claude Mythos 5.1 (access is invite-only)"** or **"There's an issue
+with the selected model"** (Claude Code) The account the chat runs on has no access to that
+model. Mythos is listed for every Claude account but only works on accounts Anthropic invited.
+Pick Claude Fable 5.1 (the same model with Anthropic's standard safety checks), then resend your
+message.
+
 **"Session is running in another oc process"** Another oc process holds this session's lock.
 Use its window, or wait for its running work to finish.
 

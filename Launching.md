@@ -66,6 +66,20 @@ window, each back on its session, then closes only those tabs in the old window.
 native `opencode`, and other oc instances keep running in the old window, which stays open if
 anything is left in it.
 
+On macOS in WezTerm, the reopened window comes to the front at the old window's position and size
+(size rounds to whole terminal cells). A full-screen window comes back full screen only if your
+`wezterm.lua` handles it: oc sets `OC_REVIVE_FULLSCREEN` to `1` or `0` for the new WezTerm process,
+so add this to your `gui-startup` handler:
+
+```lua
+wezterm.on('gui-startup', function(cmd)
+  local _, _, window = wezterm.mux.spawn_window(cmd or {})
+  if os.getenv('OC_REVIVE_FULLSCREEN') == '1' then
+    window:gui_window():toggle_fullscreen()
+  end
+end)
+```
+
 ### Revive between commands
 
 `/revive`, `/revive-no-install`, and `/revive-single` can sit anywhere in a message among other
