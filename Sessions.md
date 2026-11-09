@@ -119,7 +119,7 @@ Only API providers support `/btw`. Claude Code and Cursor show "/btw is not avai
 ## Queued prompts
 
 While the agent is busy, press `alt+q` (or `alt+return`, which Windows terminals take for
-fullscreen) to queue your next prompt. Plain Enter still steers the running turn. These keys only
+fullscreen; `cmd+alt+q` on a Mac) to queue your next prompt. Plain Enter still steers the running turn. These keys only
 queue; for a newline use `shift+return`, `ctrl+return`, or `ctrl+j`.
 
 Each waiting prompt shows above the prompt box with a `QUEUED` badge, up to three rows and then
