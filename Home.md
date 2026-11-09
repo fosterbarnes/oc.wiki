@@ -3,7 +3,8 @@ Cursor models, one session list for every project, a background server for fast 
 sidebar with usage, files, scripts, and sub-agents.
 
 > [!NOTE]
-> oc is Windows only for now. Features marked **(beta)** work but are still being polished.
+> oc runs on Windows. macOS (Apple Silicon) support is new and not yet tested as an installed
+> build (see the [FAQ](FAQ)). Features marked **(beta)** work but are still being polished.
 
 ## Quick start
 

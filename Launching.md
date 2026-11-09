@@ -28,7 +28,8 @@ Change the port with `server.port` in `%USERPROFILE%\.config\opencode\oc.json`.
 server, a missing or wrong password, or an error status stops it with that message instead of
 reconnecting in a loop.
 
-To start the server when you sign in to Windows, turn on **Start at Windows sign-in** in `ctrl+o`.
+To start the server when you sign in, turn on **Start server at sign-in** in `ctrl+o`. Windows
+registers it as a sign-in Run entry, macOS as a LaunchAgent in `~/Library/LaunchAgents`.
 
 ## `opencode` (no background server)
 

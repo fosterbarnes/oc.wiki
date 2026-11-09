@@ -33,4 +33,7 @@ run `opencode` instead if you'd rather not have it. See [Launching](Launching).
 
 ## Is there a macOS or Linux version?
 
-Not currently. oc is built and tested on Windows only.
+macOS on Apple Silicon is supported from the same source, but it is new: it has passed tests and
+probes on a Mac and has not yet been used as an installed build. Build and install it with the
+scripts in [Developing](Developing) under PowerShell 7 (`brew install powershell`). It installs to
+`~/.local/bin`. Linux is not supported yet.

@@ -69,10 +69,11 @@ stale terminal record for a live oc terminal after Windows reuses its process ID
 skip records proven stale and still refuse to stop a process whose identity cannot be verified.
 If revive is blocked on an older build, use the manual [build and install scripts](Developing).
 
-## High memory or leftover processes (Windows)
+## High memory or leftover processes
 
 **Log AI process report** in `ctrl+o` (or `/procReport`) writes a report without stopping
-anything: memory in use (split into programs, Windows kernel, and the rest), uptime, the 15
+anything: memory in use (on Windows split into programs, Windows kernel, and the rest; on macOS
+total and free memory), uptime, the 15
 processes using the most memory and the 10 using the most CPU, every oc, opencode, Claude,
 ChatGPT, Codex, and Cursor process with everything it started, which oc owns each `claude.exe`,
 and flagged problems such as processes left behind by an oc that exited. Run it when memory is
@@ -83,10 +84,10 @@ of those processes, this oc and its terminal windows included. Unsaved work in C
 Claude, ChatGPT, and Codex apps is lost. Its window lists anything that failed to stop or started
 again.
 
-Both write `killall-<time>.log` and a `.json` copy to `%LOCALAPPDATA%\oc\killall`. When oc is
-frozen, run the same script from PowerShell:
-`src\packages\tui\src\killall.ps1` in the oc source (add `-ReportOnly` to only log). Services
-such as the Codex sandbox service need an elevated PowerShell to stop.
+Both write `killall-<time>.log` and a `.json` copy to `%LOCALAPPDATA%\oc\killall` (macOS:
+`~/.local/share/opencode/killall`). When oc is frozen, run the same thing from a terminal:
+`oc oc killall` (add `--report` to only log, or `--dry-run` to list what it would stop). Services
+such as the Codex sandbox service on Windows need an elevated terminal to stop.
 
 Each Claude chat keeps its own `claude.exe` (about 500 MB) running after its turn ends, up to 16
 per oc server. To close idle ones, set `idleProcessTimeoutMs` in the Claude Code provider options.

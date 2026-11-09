@@ -28,7 +28,7 @@ may require editing the file directly.
 | `executable` | Executable path | Unset | Supplies the executable used by palette setting writes and project bootstrap actions. |
 | `server.hostname` | `127.0.0.1`, `localhost`, or `::1` | `127.0.0.1` | Selects the resident server's loopback address. |
 | `server.port` | Number | `4096` production; `4097` debug | Selects the resident server's port. |
-| `server.startOnWindowsUserStart` | Boolean | `false` | Stores Windows sign-in startup preference. Use the palette or `oc config set serverStartOnWindowsUserStart true/false` to register or remove startup, rather than editing this field alone. |
+| `server.startAtLogin` | Boolean | `false` | Stores the sign-in startup preference (Windows Run entry or macOS LaunchAgent). Use the palette or `oc config set serverStartAtLogin true/false` to register or remove startup, rather than editing this field alone. The old `server.startOnWindowsUserStart` is still read and is replaced on the next save. |
 | `revive.path` | Executable or `.ps1` path | Unset | Replaces the built-in `/revive-no-install` action with the configured program. |
 | `revive.launcher` | `oc` or `occ` | `occ` | Reopens Home with `oc` or the most recent session with `occ` after a resident revive. |
 | `revive.build` | `false` or `{ "source": "<folder>", "debug": false }` | Unset; first `/revive` asks for a source choice | Saves whether revive builds and installs from a source folder or only restarts. |
