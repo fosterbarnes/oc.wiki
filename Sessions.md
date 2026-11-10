@@ -207,8 +207,9 @@ settings. For these, Claude's turn stops after its current tool call (or when th
 tool returns), and the message runs next under its own settings.
 
 Click a `QUEUED` message for **Edit** (take it back and put it in the prompt) or **Delete**. During
-a running Claude turn, these work while an oc tool is holding the message. Once it has been
-written to Claude, taking it back is refused, even if its read receipt has not arrived yet.
+a running Claude turn, oc holds the message until Claude's next tool call (or until a running oc
+tool returns), so these work while Claude is thinking. Once it has been written to Claude, taking
+it back is refused ("Too late to take back"), even if its read receipt has not arrived yet.
 A message waiting to stop the turn can also be taken back until the turn stops; the turn then
 carries on.
 

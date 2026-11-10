@@ -83,6 +83,34 @@ the limit later, the chat moves on like any other. A folder not in `accounts` is
 add a Claude subagent from the **Subagents** dialog with two or more accounts, a **Claude account**
 step sets this key (**No preference** leaves it out).
 
+### API credit rollover
+
+A Claude Console API key, such as the monthly API credit that comes with Max, Ultra, and Team
+plans, can be a last resort for when every login is at its limit. Save the key in a file of its
+own (never in the config file itself), for example `~/.config/opencode/secrets/claudeCredit.key`,
+then add `apiAccount` to the `claude-code` provider options and run `/revive`:
+
+```jsonc
+"apiAccount": { "apiKey": "{file:~/.config/opencode/secrets/claudeCredit.key}" }
+```
+
+`{env:NAME}` works too, but oc only sees an environment variable set after it started once every oc
+process and terminal has been closed: `/revive` and the background server keep the old
+environment.
+
+The key gets its own folder, `~/.claudeApi` (`dir` sets another), linked to `~/.claude` like an
+added account. It runs the same Claude Code with the same tools, settings, and skills; only the
+billing differs. When a turn hits the limit and every login is limited, oc asks
+**Continue on API credits?** in that turn. **Use API credits** keeps that chat on the key until any
+login resets, then the chat goes back to it on its next turn. **Stop** waits for the reset as usual.
+Other chats ask for themselves. Subagents never use the key on their own.
+
+**Claude API credit rollover** in `ctrl+o` (shown only with `apiAccount` set) changes this: **Ask**
+(the default), **Always** (no question), or **Off**. It is saved in `oc.json` as
+`claudeApiRollover`. When the credit runs out, the turn ends with **API credits used up** and the
+chat waits for a login to reset. Credits expire monthly. Turn off auto-reload, or set a spend
+limit, in the Console if you never want to pay past the included credit.
+
 ## Schedule Claude warm-up (beta)
 
 oc can send a tiny scheduled Haiku greeting for each connected Claude subscription login so an
