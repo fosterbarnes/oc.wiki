@@ -89,7 +89,8 @@ next to the setup exe's stable install in `%LOCALAPPDATA%\Programs\oc`.
 - On a first install the setup exe picks the folder of the first `occ.exe` on PATH. If that is
   your dev folder, change the folder to `%LOCALAPPDATA%\Programs\oc` on the wizard's folder page.
   Setup adds its folder to the end of PATH, so `oc` in a terminal still runs the dev install.
-- Use `/update` in stable and `/revive` in dev. `/revive` rebuilds into the install it runs from.
+- `/revive` rebuilds into the install it runs from. `/update` does the same after resetting the
+  saved source folder to GitHub `main`, so do not point a stable install at your dev folder.
 - Both share sessions (`oc.db`) and `oc.json`. If a dev build adds a database change, stable
   refuses to open the database until you update it.
 - Only one install's background server runs at a time. Starting the other one stops with
