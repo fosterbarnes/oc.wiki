@@ -18,7 +18,7 @@ Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
 - **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one row per Claude account (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token). Until you pick providers, the sidebar shows only the ones you are signed in to. Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
+- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one row per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token). Until you pick providers, the sidebar shows only the ones you are signed in to. Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting). (beta)
@@ -39,7 +39,7 @@ to open the same Usage menu without clicking the sidebar.
 
 Under its usage rows, Codex, each Claude account, and Cursor show when the plan renews, such as
 `Pro renews ~11/14 (18d)`. Click the line to open that provider's billing page. The line turns
-yellow at 3 days or less, and when a plan has ended.
+yellow once a plan has ended.
 
 Where the date comes from:
 
