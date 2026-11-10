@@ -17,8 +17,8 @@ replies into the session, and the context % updates while a turn is still runnin
 - **Todos:** with todos on, Claude's task list fills oc's todo list at the end of each turn.
 - **Start fresh:** a new Claude conversation in an existing chat gets your last exchange, so it
   isn't starting blind.
-- **Update:** `ctrl+o` has an **Update Claude Code** entry under **Third party
-  updates**, alongside **Update all**, the other harness updaters, and **Update PowerShell**
+- **Update:** `ctrl+o` has an **Update Claude Code** entry under **Updates**,
+  alongside **Update all**, the other harness updaters, and **Update PowerShell**
   (Windows: updates the PowerShell 7 MSI install after a UAC prompt; open PowerShell windows
   keep the old version until reopened, and Windows may ask for a restart; macOS: updates
   PowerShell the way it was installed, so Microsoft's installer asks for your Mac password,
@@ -130,7 +130,7 @@ If the CLI is missing, no connected-account warm-up entries appear.
 
 ### Palette entries
 
-With at least one connected subscription login, `ctrl+o` under **Third party harness management**
+With at least one connected subscription login, `ctrl+o` under **Claude**
 lists one entry per login:
 
 ```text
@@ -240,7 +240,7 @@ auto-resume and context-limit behavior during normal chats.
 ## When usage runs out
 
 - **Auto-resume:** when every account hits its limit, oc can continue the session by itself after
-  the reset. Open **Claude auto-resume** under Third party harness management in `ctrl+o` to turn
+  the reset. Open **Claude auto-resume** under **Claude** in `ctrl+o` to turn
   it on using the **Auto-resume: on/off** toggle and to see or cancel scheduled resumes.
   Turning it off also cancels every queued wake (parent and subagents). Esc on a session drops that
   session's queued wake. It stops after 5 automatic resumes in a row, or

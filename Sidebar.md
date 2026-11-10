@@ -32,7 +32,7 @@ Top to bottom:
 Choices you make in the sidebar are saved for you; see [Sidebar settings](#sidebar-settings) to edit
 them by hand.
 
-In a session, open `ctrl+o` and choose **Show usage** under **Third party harness management**
+In a session, open `ctrl+o` and choose **Show usage** under **Claude**
 to open the same Usage menu without clicking the sidebar.
 
 ## Plan renewal lines
