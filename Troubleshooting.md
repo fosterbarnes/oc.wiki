@@ -7,6 +7,12 @@ Toasts disappear after a few seconds; hovering one keeps it open. **Notices** in
 time. Some toasts end with an action (for example **› View details (click)**): click the toast to run
 it, or press `ctrl+r` on it in Notices.
 
+Toasts show right above the prompt box, with a colored bar on the left (green success, red error,
+yellow warning or info); the chat moves up while one shows. Long messages are cut after six lines;
+Notices keeps the full text. While a dialog is open, toasts float at the top right instead.
+**Notice display** in `ctrl+o` (`/noticeDisplay`) switches between `prompt` (default) and
+`floating` (always the floating box).
+
 When a plugin or MCP server fails to load, oc shows an error toast once. Its details view shows the
 full error: `c` copies it, and `i` opens Home with a new-session prompt that asks the agent to
 investigate the failure. The sidebar **Plugins** section and `/mcps` still show the live state.

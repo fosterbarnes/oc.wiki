@@ -23,7 +23,14 @@ replies into the session, and the context % updates while a turn is still runnin
   keep the old version until reopened, and Windows may ask for a restart; macOS: updates
   PowerShell the way it was installed, so Microsoft's installer asks for your Mac password,
   Homebrew runs `brew upgrade powershell`, and the .NET tool runs `dotnet tool update`, while a
-  tar.gz or unknown install is only checked and listed under "Update by hand"). A toast shows each
+  tar.gz or unknown install is only checked and listed under "Update by hand"), and **Update
+  WezTerm** (the nightly build, since WezTerm's last stable release is from 2024: macOS
+  reinstalls the Homebrew `wezterm@nightly` cask, Windows runs the nightly installer into
+  `Program Files\WezTerm` after a UAC prompt; open WezTerm windows, including the one oc runs in,
+  keep working on the old version until WezTerm restarts; other WezTerm installs are only
+  checked and listed under "Update by hand"). Only programs found on your machine get an entry
+  and a row in **Update all**; one installed later appears the next time you open the palette.
+  A toast shows each
   item's progress: download percent, verifying, and installing time. **Auto confirm updates**
   installs without the confirm prompt, which can close Claude Desktop, Cursor, and ChatGPT
   without asking. Account switching, warm-up, and auto-resume stay under **Third party harness

@@ -111,9 +111,9 @@ Temporary until oc ships releases: `/update` updates the oc source folder that `
 from (`revive.build.source`, chosen on your first `/revive`) to the latest `main` on
 [GitHub](https://github.com/fosterbarnes/oc), then builds, installs, and reopens like `/revive`.
 
-- If that folder has changed files or commits that are not on GitHub `main`, `/update` lists them
-  and asks first. Confirming discards them (dropped commits stay in `git reflog`). Files git does
-  not track are kept.
+- If that folder has changed tracked files or commits that are not on GitHub `main`, `/update`
+  stops and lists them; nothing is changed. Commit and push, or stash, then run it again. Files
+  git does not track are never touched.
 - If the folder is on another branch, `/update` stops and says so.
 - If the folder and the installed oc already match `main`, it says "oc is up to date" and does not
   restart.
