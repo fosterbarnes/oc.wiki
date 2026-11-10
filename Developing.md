@@ -9,7 +9,6 @@ The Bun workspace lives in `src/`; run `bun` from `src` or a package under it. Y
 
 - Bun, but not 1.4.0: it crashes the Windows TUI. The build scripts upgrade Bun to a canary
   release automatically if they find 1.4.0.
-- scc, for the line counts `prePush.ps1` writes into the README.
 - GitHub CLI, for the release scripts.
 
 The version is in `src/.version/version`, the next commit message in `buildNotes.txt`, and the

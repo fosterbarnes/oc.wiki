@@ -36,7 +36,7 @@ What oc needs, how to install it, and how to remove it.
    open the CLI in a terminal, and an existing icon with the same name is left alone.
    The list has three sections, each with its own **Select all** box: **oc Runtime
    Dependencies** (the items above), **oc Dev. Work Dependencies** (Bun, .NET 10 SDK, .NET 8 and
-   10 Desktop Runtimes, Inno Setup 6, GitHub CLI, scc: what building oc needs) and **Basic Coding Tools** (Notepad++, GitHub
+   10 Desktop Runtimes, Inno Setup 6, GitHub CLI: what building oc needs) and **Basic Coding Tools** (Notepad++, GitHub
    Desktop, VS Code). Nothing in the last two is checked by default; click a section name to
    collapse or expand it.
 4. Open a new terminal so the PATH changes apply, then run `oc`.
