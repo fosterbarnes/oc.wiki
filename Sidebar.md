@@ -38,7 +38,7 @@ to open the same Usage menu without clicking the sidebar.
 ## Plan renewal lines
 
 Under its usage rows, Codex, each Claude account, and Cursor show when the plan renews, such as
-`Pro renews ~11/14 (18d)`. Click the line to open that provider's billing page. The line turns
+`Renews ~11/14 (18d)`. Click the line to open that provider's billing page. The line turns
 yellow once a plan has ended.
 
 Where the date comes from:

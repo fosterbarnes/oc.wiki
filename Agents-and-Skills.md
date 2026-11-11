@@ -136,6 +136,14 @@ by default and the choice is kept.
 - **Session rename:** the `session_rename` tool lets an agent rename the current session (or one
   by id). It counts as a manual rename, so automatic names do not overwrite it. Deny the
   `session_rename` permission to turn it off.
+- **Clipboard:** the `clipboard` tool lets an agent put text on your clipboard ("copy that for
+  me") instead of asking you to copy it. It can only write, never read. oc copies the text itself,
+  even with no oc window open, and the agent is told if the copy failed. A code fence around the
+  whole text and trailing newlines are dropped, so a pasted command does not run on its own. The oc
+  window showing the session shows a "Copied to clipboard" toast and, over SSH, also copies to your
+  local terminal (if it supports OSC 52). The `⧉ Copied ...` row stays visible even with tool
+  details hidden; click it to copy the text again. Limit 64 KB. Set the `clipboard` permission to `ask` or `deny` to confirm or block it. Claude
+  Code sessions see it only when `clipboard` is in the provider's `proxyOpencodeTools` list.
 - **Search and file paths:** `grep` takes `literal: true` to match the pattern as plain text and
   `caseSensitive: false` to ignore case. `glob` takes `hidden: true` to include dot files and dot
   folders. `edit`, `write`, and `apply_patch` expand `~` to your home folder.

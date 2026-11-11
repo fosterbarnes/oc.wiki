@@ -35,6 +35,7 @@ may require editing the file directly.
 | `revive.build.source` | Absolute source directory | No default inside the object | Selects the oc checkout whose `src` workspace revive installs dependencies and builds. |
 | `revive.build.debug` | Boolean | `false` | Also builds and installs the debug executable during a source-build revive. |
 | `intro.background` | `terminal` or `black` | `terminal` | Uses the terminal background or a black background for the startup animation. |
+| `allowImport` | Boolean | `false` | Lets your other machines on Tailscale [import](#importing-from-another-machine-beta) this machine's config. |
 
 Sign-in startup opens no TUI and has separate production/debug entries. Select on again if
 you enabled the old inactive preference. Legacy `initModel`, `initAgent`, `initReasoningEffort`,
@@ -163,6 +164,40 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 A binding may be a shortcut string, keystroke object, binding object, or array of these. Use `false`
 or `none` to disable it. User overrides take precedence over the selected preset. For the full key
 list, see [Keybinds](Keybinds).
+
+## Importing from another machine (beta)
+
+Copy skills, commands, agents, themes, and settings from oc on another of your machines, over
+[Tailscale](https://tailscale.com). Both machines must be signed in to the same Tailscale account.
+
+1. On the machine you copy **from**: palette (`ctrl+o`) **Allow import from this machine** > on
+   (`oc.json` `allowImport`). oc then answers on port `4097` on that machine's Tailscale address
+   only, and only to your own Tailscale account.
+2. On the machine you copy **to**: palette **Import from another oc** (`/import`). It lists the oc
+   instances it finds on your tailnet; `ctrl+r` scans again.
+3. Pick a machine. Items that differ from yours are listed by type, marked `new` or `changed`.
+   `enter` selects an item, `ctrl+a` selects all, `ctrl+u` clears, `ctrl+s` imports.
+
+What gets copied:
+
+- Files in `~/.config/opencode` (and `~/.opencode`): skills, `commands`, `agents`, `themes`,
+  `prompts`, top-level `.md` instructions, and code in `tool`, `plugins`, and `scripts`.
+- Settings, one key at a time: each `opencode.jsonc` key (each agent, command, MCP server, and
+  provider separately), `tui.json` keys, and `oc.json` preferences. Comments in your files are kept.
+- Paths under the other machine's home folder are rewritten to yours (`C:\Users\you\...` becomes
+  `/Users/you/...`). Rows show how many rewritten paths do not exist here.
+
+What never leaves the other machine: sign-ins (`auth.json`), sessions, machine settings in
+`oc.json` (`homeDir`, `ocDir`, `server`, `revive`, `executable`), `.env`, `.pem`, and `.key` files,
+and inline API keys or tokens in settings. Your own value for a hidden key is kept. `{env:...}`
+and `{file:...}` references are copied as written.
+
+Import never deletes anything. Every file it changes is backed up first: the toast's **Undo** or
+palette **Undo last import** restores the newest import. Open projects reload after an import.
+
+> [!WARNING]
+> Rows marked `runs code` (tools, plugins, scripts, local MCP servers, skills with scripts) run on
+> this machine once imported.
 
 ## Reloading without a restart
 
