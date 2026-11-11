@@ -35,7 +35,8 @@ may require editing the file directly.
 | `revive.build.source` | Absolute source directory | No default inside the object | Selects the oc checkout whose `src` workspace revive installs dependencies and builds. |
 | `revive.build.debug` | Boolean | `false` | Also builds and installs the debug executable during a source-build revive. |
 | `intro.background` | `terminal` or `black` | `terminal` | Uses the terminal background or a black background for the startup animation. |
-| `allowImport` | Boolean | `false` | Lets your other machines on Tailscale [import](#importing-from-another-machine-beta) this machine's config. |
+| `sync.enabled` | Boolean | `false` | [Syncs](#sync-over-tailscale-beta) settings with your other machines on Tailscale. Set by **Sync settings**. |
+| `sync.exclude` | Array of tree keys | `[]` | Items this machine leaves out of sync: a type or folder prefix (`skill:`, `opencode:mcp.`), one item id, or `tag:windows`, `tag:posix`, `tag:localMcp`. Set by **Sync settings**. |
 
 Sign-in startup opens no TUI and has separate production/debug entries. Select on again if
 you enabled the old inactive preference. Legacy `initModel`, `initAgent`, `initReasoningEffort`,
@@ -165,39 +166,75 @@ A binding may be a shortcut string, keystroke object, binding object, or array o
 or `none` to disable it. User overrides take precedence over the selected preset. For the full key
 list, see [Keybinds](Keybinds).
 
-## Importing from another machine (beta)
+## Moving settings between machines
 
-Copy skills, commands, agents, themes, and settings from oc on another of your machines, over
-[Tailscale](https://tailscale.com). Both machines must be signed in to the same Tailscale account.
-
-1. On the machine you copy **from**: palette (`ctrl+o`) **Allow import from this machine** > on
-   (`oc.json` `allowImport`). oc then answers on port `4097` on that machine's Tailscale address
-   only, and only to your own Tailscale account.
-2. On the machine you copy **to**: palette **Import from another oc** (`/import`). It lists the oc
-   instances it finds on your tailnet; `ctrl+r` scans again.
-3. Pick a machine. Items that differ from yours are listed by type, marked `new` or `changed`.
-   `enter` selects an item, `ctrl+a` selects all, `ctrl+u` clears, `ctrl+s` imports.
-
-What gets copied:
+oc treats these as items you can export, import, and sync:
 
 - Files in `~/.config/opencode` (and `~/.opencode`): skills, `commands`, `agents`, `themes`,
   `prompts`, top-level `.md` instructions, and code in `tool`, `plugins`, and `scripts`.
 - Settings, one key at a time: each `opencode.jsonc` key (each agent, command, MCP server, and
   provider separately), `tui.json` keys, and `oc.json` preferences. Comments in your files are kept.
-- Paths under the other machine's home folder are rewritten to yours (`C:\Users\you\...` becomes
-  `/Users/you/...`). Rows show how many rewritten paths do not exist here.
+- Paths under one machine's home folder become the other machine's (`C:\Users\you\...` becomes
+  `/Users/you/...`).
 
-What never leaves the other machine: sign-ins (`auth.json`), sessions, machine settings in
-`oc.json` (`homeDir`, `ocDir`, `server`, `revive`, `executable`), `.env`, `.pem`, and `.key` files,
-and inline API keys or tokens in settings. Your own value for a hidden key is kept. `{env:...}`
-and `{file:...}` references are copied as written.
+Never included: sign-ins (`auth.json`), sessions, machine settings in `oc.json` (`homeDir`,
+`ocDir`, `server`, `revive`, `executable`, `sync`), `.env`, `.pem`, and `.key` files, and inline
+API keys or tokens in settings. Each machine keeps its own value for a hidden key. `{env:...}` and
+`{file:...}` references are copied as written.
 
-Import never deletes anything. Every file it changes is backed up first: the toast's **Undo** or
-palette **Undo last import** restores the newest import. Open projects reload after an import.
+Pickers show items as a tree: type, then folder (or settings key), then item. `enter` toggles a
+row and everything under it (`[x]` all, `[-]` some, `[ ]` none). **Tag** rows at the bottom group
+items across types: **Windows-only** (`.ps1`, `.bat`, `.cmd`, `.exe`, Windows paths),
+**Mac/Linux-only** (`.sh`, `.bash`, `.zsh`), and **Local MCP servers**. Tags come from file
+extensions and paths, so a script that only runs on one OS without such a sign is not tagged.
+
+### Export and import (beta)
+
+1. Palette (`ctrl+o`) **Export oc settings** (`/exportSettings`): everything starts selected;
+   `enter` toggles, `ctrl+a` all, `ctrl+u` none, `ctrl+s` asks where to save. The default is
+   `~/Downloads/oc-<machine>-<date>.ocpack`.
+2. Move the file to the other machine.
+3. There, palette **Import oc settings** (`/import`) asks for the file (the newest `.ocpack` in
+   Downloads is filled in; a pasted or dragged path works). Items that differ from yours are
+   listed, marked `new` or `changed`; nothing starts selected. `ctrl+s` imports.
+
+An `.ocpack` is a gzip tar: `manifest.json` plus the files, readable with any archive tool. Import
+never deletes anything. Every file it changes is backed up first: the toast's **Undo** or palette
+**Undo last import** restores the newest import. Open projects reload after an import.
 
 > [!WARNING]
 > Rows marked `runs code` (tools, plugins, scripts, local MCP servers, skills with scripts) run on
 > this machine once imported.
+
+### Sync over Tailscale (beta)
+
+Keeps every item the same on all your machines that run oc, over
+[Tailscale](https://tailscale.com). All machines must be signed in to the same Tailscale account.
+
+1. On each machine: palette **Sync settings** (`/sync`) > **Sync with my other machines: on**
+   (`oc.json` `sync.enabled`).
+2. Everything syncs, code included. To leave something out **on this machine**, toggle its row
+   (or a whole type, folder, or Tag row) to `[ ]` in the same dialog. Excluding a folder also
+   excludes items added to it later. Each machine has its own exclusions.
+
+How it works: every 20 seconds the oc server asks each of your other machines for its item list
+and copies the items that changed there more recently. Both directions use port `4097` on the
+Tailscale address only, and only answer your own Tailscale account. A change reaches the other
+machines within about 20 seconds. Deleting an item deletes it on the other machines too. Open
+projects reload once no session is busy.
+
+When two machines changed the same item, the later change wins. The overwritten version is
+backed up and listed in **Sync settings** under **Overwritten local edits**; `enter` restores it
+(and the restored version then syncs as a new change). Every file sync changes or deletes is
+backed up (newest 200 changes, in `sync/backups` in the oc state folder).
+
+If a settings file cannot be read (for example a half-saved `opencode.jsonc`), sync leaves its
+items alone instead of treating them as deleted. All machines need the same sync format; the
+dialog names a machine that runs an incompatible oc.
+
+> [!WARNING]
+> With sync on, code (tools, plugins, scripts, local MCP servers) from your other machines runs
+> here too. Exclude the Windows-only or Mac/Linux-only tag on machines that cannot run it.
 
 ## Reloading without a restart
 
