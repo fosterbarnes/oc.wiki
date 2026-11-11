@@ -180,7 +180,8 @@ oc treats these as items you can export, import, and sync:
 Never included: sign-ins (`auth.json`), sessions, machine settings in `oc.json` (`homeDir`,
 `ocDir`, `server`, `revive`, `executable`, `sync`), `.env`, `.pem`, and `.key` files, and inline
 API keys or tokens in settings. Each machine keeps its own value for a hidden key. `{env:...}` and
-`{file:...}` references are copied as written.
+`{file:...}` references are copied as written. Backup copies are skipped: files ending in `.bak`,
+`.bak-<anything>`, `.orig`, or `~`.
 
 Pickers show items as a tree: type, then folder (or settings key), then item. `enter` toggles a
 row and everything under it (`[x]` all, `[-]` some, `[ ]` none). **Tag** rows at the bottom group
@@ -213,20 +214,25 @@ Keeps every item the same on all your machines that run oc, over
 
 1. On each machine: palette **Sync settings** (`/sync`) > **Sync with my other machines: on**
    (`oc.json` `sync.enabled`).
-2. Everything syncs, code included. To leave something out **on this machine**, toggle its row
-   (or a whole type, folder, or Tag row) to `[ ]` in the same dialog. Excluding a folder also
-   excludes items added to it later. Each machine has its own exclusions.
+2. Everything syncs, code included. To keep something to **this machine**, toggle its row (or a
+   whole type, folder, or Tag row) to `[ ]` in the same dialog. An excluded item is neither
+   taken from your other machines nor sent to them, even when you edit it here. Excluding a
+   folder also excludes items added to it later. Each machine has its own exclusions.
 
 How it works: every 20 seconds the oc server asks each of your other machines for its item list
 and copies the items that changed there more recently. Both directions use port `4097` on the
 Tailscale address only, and only answer your own Tailscale account. A change reaches the other
-machines within about 20 seconds. Deleting an item deletes it on the other machines too. Open
-projects reload once no session is busy.
+machines within about 20 seconds. Deleting an item deletes it on the other machines too, and
+oc remembers the delete, so a machine that was offline for a long time cannot bring the item back
+(recreating it here does). Open projects reload once no session is busy.
 
 When two machines changed the same item, the later change wins. The overwritten version is
 backed up and listed in **Sync settings** under **Overwritten local edits**; `enter` restores it
 (and the restored version then syncs as a new change). Every file sync changes or deletes is
-backed up (newest 200 changes, in `sync/backups` in the oc state folder).
+backed up (newest 200 changes, in `sync/backups` in the oc state folder). A change is applied
+whole or not at all: if a file cannot be written (for example Windows reports it busy after a
+few short retries), the files already changed are put back and that machine is retried 5
+minutes later.
 
 If a settings file cannot be read (for example a half-saved `opencode.jsonc`), sync leaves its
 items alone instead of treating them as deleted. All machines need the same sync format; the
