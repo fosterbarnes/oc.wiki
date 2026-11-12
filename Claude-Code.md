@@ -134,8 +134,8 @@ With at least one connected subscription login, `ctrl+o` under **Claude**
 lists one entry per login:
 
 ```text
-Schedule Claude warm-up: .claude
-Schedule Claude warm-up: .claude2
+Schedule Claude warm-up: claude1
+Schedule Claude warm-up: claude2
 ```
 
 Labels come from the global account pool. If two folders share a basename, the parent path is
@@ -200,6 +200,14 @@ Incomplete tokens such as `07:` have no preview yet.
 
 The saved view also shows the next scheduled attempt (with the server time zone) and the **latest**
 attempt only: time plus outcome, or **No attempts yet**. There is no run history.
+
+### If the schedule file is damaged
+
+Schedules are stored in `~/.local/share/opencode/claude-code/warmup.json`. If one account's
+entry cannot be read, that account shows as not configured, the editor names it, and the other
+accounts keep running; saving that account's schedule replaces the entry. If the whole file
+cannot be read, warm-ups stop and the editor shows the error; saving any schedule starts a new
+file and keeps the old one beside it as `warmup.json.bad`.
 
 ### When greetings run and what they skip
 
