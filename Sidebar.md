@@ -77,7 +77,9 @@ sort first.
 
 `Configure project scripts` sets the shell, which languages and extensions count (add your own), and
 where scripts open. In WezTerm or Windows Terminal they can open in a new tab, a new window, or a
-split; elsewhere they open in their own window.
+split; elsewhere they open in their own window. A new WezTerm pane runs WezTerm's default shell; on
+macOS and Linux oc waits for its prompt and types the command in that shell's syntax (PowerShell or
+zsh/bash), so either default works.
 
 ## Sidebar settings
 
