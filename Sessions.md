@@ -211,7 +211,9 @@ a running Claude turn, oc holds the message until Claude's next tool call (or un
 tool returns), so these work while Claude is thinking. Once it has been written to Claude, taking
 it back is refused ("Too late to take back"), even if its read receipt has not arrived yet.
 A message waiting to stop the turn can also be taken back until the turn stops; the turn then
-carries on.
+carries on. On other models, the message waits until the model's current call (and any tools it
+runs) finishes; Edit and Delete work until the next call starts and reads it, then they are
+refused the same way.
 
 Stopping the turn preserves genuinely pending messages for the next prompt. If unread messages
 are already in Claude's input, oc stops that CLI process so they cannot start unattended work.
