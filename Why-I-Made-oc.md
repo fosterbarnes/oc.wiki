@@ -36,7 +36,7 @@ That's also why, to get the full experience, oc assumes the user has:
 - Claude Code $20 monthly plan
 - Cursor AI $20 monthly plan
 
-You may have one, two, all three, or none and oc will still work, but oc was designed for this model access environment. Many of its tools were built to make efficient use of three separate $20 desktop app plans under one simple coding harness.
+These are my own subscriptions and habits, not requirements (see the [FAQ](FAQ#do-i-need-claude-code-or-cursor-subscriptions)). You may have one, two, all three, or none and oc will still work, but oc was designed for this model access environment. Many of its tools were built to make efficient use of three separate $20 desktop app plans under one simple coding harness.
 
 Day to day, I find my usage goes like this (written while Opus 5.5 is leading):
 

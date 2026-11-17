@@ -4,16 +4,17 @@ Finding, marking, naming, and handing off sessions.
 
 The session list shows sessions from every project. Picking one opens it in its own project folder.
 
-| Key in the session list | Action |
-|---|---|
-| `ctrl+shift+return` | Mark complete or clear the mark |
-| `ctrl+shift+backspace` | Mark failed or clear the mark |
-| `ctrl+shift+i` | Mark in progress or clear the mark |
-| `ctrl+f` | Pin to the top of the list, or unpin |
-| `ctrl+s` | Filter by unmarked, in progress, pinned, complete, or failed |
+In the session list, keys mark a session complete, failed, or in progress (the same key clears the
+mark), pin it to the top of the list or unpin it, and filter the list by unmarked, in progress,
+pinned, complete, or failed. The keys are in the
+[keybind list](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md).
 
 **Delete this session** in the palette (or `/delete`) deletes the session you are in, with its
 subagent sessions, after a confirmation, and goes to Home.
+
+**Clean up completed sessions** in the oc palette archives or deletes completed sessions in the
+current folder, another folder you pick, or all folders. It skips the session you are in, busy and
+pinned sessions, and sessions on a workspace that is not connected. Deleting asks first.
 
 A session holds one mark at a time. Sending a prompt marks it in progress, including a session that
 was complete or failed. Agents cannot mark a session complete or failed unless you allow the
@@ -29,16 +30,19 @@ show it; their parent does when its own work finishes.
 Sessions opened with `oc <folder>`, the `ctrl+n` picker, or Home in an oc window are named
 `<folder> - <task>` after your first prompt, using `/rename`'s model. Names you set yourself are
 kept. `/rename` tries again at any time. Agents can rename a session with the `session_rename`
-tool; that counts as a name you set (see [Agents and Skills](Agents-and-Skills#tools)).
+tool; that counts as a name you set (see [Agents and Skills](Agents-and-Skills#tools)). While a
+folder starts up, the `ctrl+n` picker shows `Creating session in <folder>` and ignores input.
 
-Running an `agent-push` command renames the session to `<folder> - agent-push:` at any point. When
-the agent marks the session complete and the commit has reached its upstream branch, the 7-character
-hash is appended, for example `oc - agent-push:#b5e4f26`. A name without a hash means the push did
-not finish.
+A command you define for committing and pushing can set `pushSession: true` in its frontmatter
+([Agents and Skills](Agents-and-Skills#commands-and-skills)). When such a command, say `/ship`, is
+the session's first message, oc renames the session to `<folder> - ship:`; run later in a session,
+it keeps the name. When the agent marks the session complete and the commit has reached its
+upstream branch, the 7-character hash is appended, for example `oc - ship:#b5e4f26`. A name without
+a hash means the push did not finish.
 
-`/agentPushAutoDelete` (off by default) deletes a session after a successful `agent-push` once you
-leave it. Only sessions whose first message was `agent-push` qualify; running it in the middle of
-other work keeps the session. The agent flags the session only when its commit reached the upstream
+**Push session auto-delete** in `ctrl+o` (`/pushAutoDelete`, off by default) deletes a session after
+a successful push once you leave it. Only sessions whose first message was a push command qualify;
+running one in the middle of other work keeps the session. The agent flags the session only when its commit reached the upstream
 branch. Pinned
 sessions, sessions open in another oc window, and sessions you prompted again after the push are
 kept. Sessions left by closing oc are deleted the next time oc starts with the setting on, or when
@@ -94,7 +98,7 @@ sent in full. Backspace at the end of a placeholder turns it back into editable 
 ## Copying
 
 `/copy` copies the last assistant reply. `/copy-all` copies the whole transcript. Messages sent with
-slash commands copy as you typed them (`/spit fix it`), both from a message's Copy action and in
+slash commands copy as you typed them (`/review main`), both from a message's Copy action and in
 `/copy-all` and `/export`; the expanded command text is left out. In a session,
 click the folder path in the prompt footer to copy it; right click it to open the folder in your
 file manager (Explorer on Windows).
@@ -124,18 +128,21 @@ queue; for a newline use `shift+return`, `ctrl+return`, or `ctrl+j`.
 
 Each waiting prompt shows above the prompt box with a `QUEUED` badge, up to three rows and then
 `+N more`, until it is sent. The prompt border flashes when a prompt is queued (not when animations
-are off). Click the rows to open Queued prompts. Scheduled prompts are not listed there.
+are off). Click the rows to open Queued prompts. Scheduled prompts are not shown in these rows.
 
 Queued prompts are saved in the database and send in order after each successful turn. An error
 or a confirmed Esc interrupt pauses the queue. So does a server restart or `/revive`: the queue
 stays paused until you resume it. The prompt footer shows how many prompts are queued and why the
 queue is paused.
 
-Slash commands queue too: `/spit fix it` waits in the queue and runs as that command when its turn
+Slash commands queue too: `/review main` waits in the queue and runs as that command when its turn
 comes, and a scheduled prompt can be a command as well. TUI commands such as `/btw` cannot be
-queued. An editor selection attached to the prompt stays with it.
+queued. An editor selection attached to the prompt stays with it. A message with several commands
+becomes one queued step per command ([Agents and Skills](Agents-and-Skills)); a later step with no
+text asks for a prompt when its turn comes, and the queue waits for your answer.
 
-Revive chains (`/verify /revive /pass /agent-push`) queue as well, but cannot be scheduled. When a
+Revive chains queue as well (`/revive` with commands around it, such as `/test /revive /ship`,
+where `/test` and `/ship` are commands you define), but cannot be scheduled. When a
 chain reaches the front, the oc window that has the session open runs it, and the queue reads
 "Paused by a revive chain" until the chain finishes. Prompts queued behind it then run, even after
 its revive. If no oc window has the session open, the chain and everything behind it wait.
@@ -176,8 +183,9 @@ Scheduled prompts sit in the queue manager with their time. They do not hold up 
 prompts, and a paused queue does not hold them. If a scheduled prompt fails to send, it becomes an
 ordinary queued prompt in its session and the queue pauses, so you can edit, resume, or cancel it.
 
-oc checks for due prompts every few seconds while it runs. A prompt that came due while oc was
-closed sends when oc next starts. Native `opencode.exe` has no resident server, so its schedules
+While oc runs, its server waits until the next due time and wakes early when the queue changes;
+changes made by another oc server are picked up within a minute. A prompt that came due while oc
+was closed sends when oc next starts. Native `opencode` has no resident server, so its schedules
 only fire while it is open. Deleting the session deletes its scheduled prompts, including ones
 meant for a fork or a new session.
 
@@ -198,7 +206,7 @@ oc tool such as a subagent batch is running, the message is delivered when that 
 Background subagent and shell results go into the running turn the same way, so Claude keeps
 working instead of being stopped.
 
-A plain message keeps the running turn's settings: sent during a command such as `/spit`, it
+A plain message keeps the running turn's settings: sent during a command's turn, it
 stays under that command's rules until the turn ends. To leave those rules mid-turn, send a new
 command or press Esc first. Some messages need their own step instead: messages with files or
 agent mentions, messages on other providers, a different model, agent, or reasoning setting, and
@@ -236,8 +244,7 @@ status and a live tail.
   The notice shows the end of the output and the log paths, so the agent can read the full log.
 - Closing the server kills running jobs and keeps their logs. Deleting a session removes its logs.
   A restart marks running jobs as interrupted. Logs older than 7 days are removed.
-- **bgRun** in `ctrl+o` still shows or hides `bgRun`, `bgStatus`, and `bgKill` for agents.
-- Background runs ask for approval by default. `/bgRun on` allows them.
+- Background runs use the normal `bash` approval; there is no separate switch.
 - `ctrl+shift+b` (`session_background`; `ctrl+b` in the opencode layout) moves a running `bash`
   call to the background without restarting it. The agent gets the job id and log paths at once,
   and the usual notice when the command ends. A moved command has no timeout; `bgKill` stops it.

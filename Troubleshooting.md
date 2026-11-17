@@ -109,7 +109,8 @@ per oc server. To close idle ones, set `idleProcessTimeoutMs` in the Claude Code
 Default Windows paths use `%USERPROFILE%\.local\share\opencode` for data,
 `%USERPROFILE%\.config\opencode` for config, `%USERPROFILE%\.local\state\opencode` for state, and
 `%USERPROFILE%\.cache\opencode` for cache. `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME`,
-and `XDG_CACHE_HOME` change those base folders. oc appends `opencode` to each base.
+and `XDG_CACHE_HOME` change those base folders. oc appends `opencode` to each base. macOS uses the
+same folders under `~` (for example `~/.local/share/opencode/log`).
 
 Logs are in `%USERPROFILE%\.local\share\opencode\log` by default:
 

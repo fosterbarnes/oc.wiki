@@ -2,10 +2,17 @@ oc runs the Claude Code CLI installed on your machine, signed in with your own a
 Code keeps its own system prompt, built-in tools, transcript, and `/compact`. oc streams the
 replies into the session, and the context % updates while a turn is still running.
 
-- **Skills:** oc's skills load as native Claude Code skills.
+- **Skills:** oc's skills load as native Claude Code skills. An agent or command that denies
+  `skill` turns Claude's `Skill` off too.
 - **oc tools:** oc offers some of its own tools to Claude through the `proxyTools` setting. The
   default is subagents (`Task`), `run_after_turn`, `time`, and `schedule`; add `Question` for
-  oc's question prompts. Subagents started this way show up in oc's sidebar.
+  oc's question prompts. Subagents started this way show up in oc's sidebar. A command or skill
+  can pick Claude's own tool or oc's for its turn with `toolHost` (see
+  [Agents and Skills](Agents-and-Skills)).
+- **Messages during a turn:** a message sent while Claude works goes into the running turn after
+  its current tool call. See [Steering a running turn](Sessions#steering-a-running-turn).
+- **Forks:** forking a Claude chat keeps its Claude conversation; a fork from an earlier message
+  rewinds it to that point.
 - **Scheduling:** `schedule` lets Claude queue a prompt for later (`schedule_prompt`,
   `schedule_list`, `schedule_cancel`). It lands in the session's queue like a prompt you
   scheduled yourself, survives restarts, and fires once. Claude Code's own `CronCreate` and
@@ -14,6 +21,7 @@ replies into the session, and the context % updates while a turn is still runnin
   folder that oc does not track), and `Workflow` whenever oc runs Claude's subagents.
   Background Bash jobs and `Monitor` still work, but end when Claude's process restarts (oc
   restart, a usage-limit account switch, `/reload`). A switch you make by hand waits for them.
+  `Monitor` and `TaskStop` follow Bash: an agent or command that denies `bash` turns them off.
 - **Todos:** with todos on, Claude's task list fills oc's todo list at the end of each turn.
 - **Start fresh:** a new Claude conversation in an existing chat gets your last exchange, so it
   isn't starting blind.
@@ -38,6 +46,14 @@ replies into the session, and the context % updates while a turn is still runnin
 
 If Claude says your account isn't logged in, run `claude auth login` and resend your message.
 
+## Models
+
+Claude models come from the models.dev catalog, with effort levels as variants and a **Fast** twin
+for each model the catalog prices a fast mode for. Claude Mythos models are added next to their
+Claude Fable twins. Mythos only works on accounts Anthropic invited: on any other account the turn
+fails with a note naming the account and the Fable model to pick instead. **Update model list**
+under **Updates** in `ctrl+o` refreshes the catalog when no session is running.
+
 ## Several Claude accounts
 
 List Claude config folders in `accounts` and oc treats them as one account:
@@ -48,8 +64,15 @@ List Claude config folders in `accounts` and oc treats them as one account:
 
 A chat stays on one login until Claude rejects a request for usage, then continues the same turn on
 the login with the most 5-hour usage left, as last read by the sidebar. Logins already at 100%
-(5-hour or weekly) are skipped. **Switch Claude account** in `ctrl+o` picks one
-by hand (globally, or for one chat). The choice applies at once to new chats and subagents; a chat
+(5-hour or weekly) are skipped. **Claude account failover** in `ctrl+o` changes this: **Auto**
+(the default) switches as above, **Ask** asks in the running turn which login to continue on, or
+**Stop** to end the turn so auto-resume can wake it after the reset. It is saved in `oc.json` as
+`claudeFailover`. Subagents, and agents without the question tool, always switch automatically.
+
+**Switch Claude account** in `ctrl+o` picks a login by hand for every chat, and **Switch Claude
+account (this session)** for the open chat only. These, and **Claude account failover**, show only
+with two or more `accounts`. When `accounts` is unset, the login is `CLAUDE_CONFIG_DIR` when set,
+else `~/.claude`. The choice applies at once to new chats and subagents; a chat
 that is mid-turn or has background jobs running finishes that work on its current login and moves
 on its next turn. The sidebar shows a usage row per account with `«` on the one the chat is using
 now. Your pick survives `/revive` and restarts: only a usage rejection or another pick changes it.
@@ -70,7 +93,7 @@ plan, and any usage limit, and lets you:
 - **Add account**: creates the next free folder (`~/.claude`, then `~/.claude2`, `~/.claude3`, ...),
   links its `CLAUDE.md`, `settings.json`, `commands`, `skills`, `plans`, `projects`, and `tasks` to
   `~/.claude` (each one that exists there), adds it
-  to `accounts`, then signs it in. File links need Windows Developer Mode.
+  to `accounts`, then signs it in. On Windows, file links need Developer Mode.
 - **Sign in** / **Sign in again**: runs `claude auth login` for that folder in this terminal. Use it to
   put a different login in the same slot; oc then forgets that slot's old usage limit.
 - **Rename**: sets the name shown everywhere (sidebar, switch dialogs, failover). Without a name an
@@ -158,7 +181,7 @@ background warm-ups for that override.
 | Setting | Default |
 |---|---|
 | Enabled | Off until you save a nonempty schedule |
-| Times per day | Up to four distinct `HH:mm` values |
+| Times per day | Up to 24 distinct `HH:mm` values |
 | Time format | Typed as 24-hour `HH:mm` (for example `07:00`, `12:00`, `22:00`); shown in the **Time** clock format |
 | Time zone | The **Time** zone in the oc palette (shown on the dialog) |
 | Modes | **Every day** (one list) or **By weekday** (seven day rows) |
@@ -273,9 +296,10 @@ Set these under `provider.claude-code.options` in `opencode.jsonc`.
 | `permissionPreset` | `read-only` | Unset | Applies a read-only bundle that overrides bypass, permission mode, proxy selection, and tool restrictions. |
 | `mcpConfig` | String or array of strings | Unset | Supplies additional MCP configuration to the Claude provider. |
 | `strictMcpConfig` | Boolean | Unset for ordinary turns; forced true for command and text-only turns | Restricts Claude to the supplied MCP configuration. |
-| `proxyTools` | Case-insensitive names: `task`, `task_batch`, `question`, `session_tail`, `run_after_turn`, `time`, `schedule` | `Task`, `run_after_turn`, `time`, `schedule` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch`; `schedule` adds `schedule_prompt`, `schedule_list`, and `schedule_cancel`. |
+| `proxyTools` | Case-insensitive names: `task`, `task_batch`, `task_cancel`, `question`, `session_tail`, `run_after_turn`, `time`, `schedule_prompt`, `schedule_list`, `schedule_cancel`, `schedule` | `Task`, `run_after_turn`, `time`, `schedule` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch` and `task_cancel`; `schedule` adds `schedule_prompt`, `schedule_list`, and `schedule_cancel`. |
+| `apiAccount` | Object: `apiKey` (required), `dir` | Unset; `dir` defaults to `~/.claudeApi` | Adds a Claude Console API key as a last-resort account. See [API credit rollover](#api-credit-rollover). |
 | `claudeSettings` | Object of Claude Code `settings.json` keys | Unset | Applies these settings to every Claude process, whichever pooled account runs it (for example `{ "autoCompactEnabled": true }`). Takes effect when Claude's process next starts. oc logs a warning at startup when pooled accounts disagree on a key this does not pin. |
-| `proxyOpencodeTools` | Array of oc registry tool names, matched case-insensitively | Empty/unset | Forwards additional named oc tools through the proxy using the calling agent's permissions. |
+| `proxyOpencodeTools` | Array of oc registry tool names, matched case-insensitively | Empty/unset | Forwards additional named oc tools (for example `clipboard`) through the proxy using the calling agent's permissions. `jev_*` entries are skipped quietly while no Jev key is set, and `cua_*` entries while cua-driver is not installed. |
 | `stripContextReminders` | Boolean | `false` | Removes DCP reminder blocks when no reachable compress proxy needs them. |
 | `extraDisallowedTools` | Array of Claude built-in tool names | Empty/unset | Disables additional Claude tools by name. |
 | `proxyToolTimeoutMs` | Object mapping tool names to nonnegative milliseconds; `0` removes a deadline | Task, task_batch, and question have no deadline; other tools: `600000` | Overrides proxy tool deadlines. Values are capped at `2147483647`. |

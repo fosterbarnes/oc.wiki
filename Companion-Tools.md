@@ -4,7 +4,6 @@ These are separate projects that work with oc. They are not bundled with it.
 
 - **octray:** Windows tray app to open oc, open the project picker, and start, restart, or stop
   the background server.
-- **Debug agents:** evidence-driven debugging agent profiles.
 - **Crow:** keeps each Crow tab on one oc session.
 - **Everything search MCP:** MCP server for fast file search through Everything.
 

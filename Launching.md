@@ -13,7 +13,7 @@ How to open oc, what keeps running in the background, and how to restart or upda
 
 The first `oc` starts one background OpenCode server on port 4096. It listens on loopback only and
 uses HTTP Basic authentication with username `opencode`. Its secret is stored in
-`%USERPROFILE%\.local\state\opencode\oc-server.secret`. Other oc windows connect to this server.
+`~/.local/state/opencode/oc-server.secret` (`~` is `%USERPROFILE%` on Windows). Other oc windows connect to this server.
 It keeps running after you close the last window.
 
 - `oc --restart-server` restarts it and keeps your windows open.
@@ -22,7 +22,7 @@ It keeps running after you close the last window.
   Other programs and native `opencode` windows are left alone.
 - Shut down and restart are also in `ctrl+o`.
 
-Change the port with `server.port` in `%USERPROFILE%\.config\opencode\oc.json`.
+Change the port with `server.port` in `~/.config/opencode/oc.json`.
 
 `opencode attach <url>` checks that the server answers before opening the TUI. An unreachable
 server, a missing or wrong password, or an error status stops it with that message instead of
@@ -39,8 +39,8 @@ window stops its running work. It shows a `⦿` instead of a square in the termi
 shut down and restart are hidden. `oc --shutdown-all` leaves `opencode` windows running. (beta)
 
 `oc` and `opencode` keep separate themes: `oc` starts on `drac`, `opencode` on stock `opencode`.
-**Switch theme** changes the window you are in; in `oc`, **Switch opencode theme** sets the one
-`opencode` uses. A `theme` in `tui.json` overrides both.
+**Switch theme** (the **Themes** dialog) changes the window you are in; in `oc`, **Switch opencode
+theme** (the **opencode theme** dialog) sets the one `opencode` uses. A `theme` in `tui.json` overrides both.
 
 A session can only run in one window at a time. Another window gets "Session is running in another
 oc process".
@@ -57,9 +57,12 @@ runs.
 `/revive` restarts this oc instance and its terminal window, then reopens `occ` (your last session)
 or `oc` (set `revive.launcher`). The first time, it asks where oc's source is: an existing folder,
 a fresh download of this repo, or no source (restart only). With a source, it runs `bun install` and
-builds oc, swaps in the new files with rollback if anything fails, then restarts. A failed build
-waits for a key and reopens the old oc. `/revive-no-install` only restarts. Progress goes to
-`revive.log`.
+builds oc in the background while you keep working; if the source has not changed since the
+installed build, it skips the build and only restarts. The window closes only for the swap, which
+installs the new files with rollback if anything fails, then restarts. A reply started during the
+build finishes first. A failed build shows the last lines of its log in an error notice and leaves
+the window open. `/revive-no-install` only restarts. Build output goes to `revive-build.log`, the
+restart to `revive.log`.
 
 In a WezTerm window with several tabs, `/revive` moves this instance's oc tabs, in order, to a new
 window, each back on its session, then closes only those tabs in the old window. Shells,
@@ -83,7 +86,8 @@ end)
 ### Revive between commands
 
 `/revive`, `/revive-no-install`, and `/revive-single` can sit anywhere in a message among other
-slash commands, and the message runs in order:
+slash commands, and the message runs in order. In these examples, `/pass` and `/agent-push` stand
+for commands you define yourself; the revive commands are the only built-ins:
 
 - `/revive /pass` revives, then sends `/pass` in the reopened oc.
 - `/pass /revive /agent-push` runs `/pass`, waits for that reply to finish, revives, then sends

@@ -1,10 +1,11 @@
-**oc** is a Windows build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code and
+**oc** is a build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code and
 Cursor models, one session list for every project, a background server for fast launches, and a
 sidebar with usage, files, scripts, and sub-agents.
 
 > [!NOTE]
-> oc runs on Windows. macOS (Apple Silicon) support is new and not yet tested as an installed
-> build (see the [FAQ](FAQ)). Features marked **(beta)** work but are still being polished.
+> oc works on Windows 10/11 and macOS (Apple Silicon; newer and less tested, no installer yet).
+> Linux is not supported yet. Full Windows, macOS, and Linux support ships on or before 0.3.0.
+> Features marked **(beta)** work but are still being polished.
 
 ## Quick start
 
@@ -26,9 +27,11 @@ sidebar with usage, files, scripts, and sub-agents.
 | Use the sidebar: usage, files, scripts, sub-agents | [Sidebar](Sidebar) |
 | Learn or change the keys | [Keybinds](Keybinds) |
 | Use my Claude subscription, or several Claude accounts | [Claude Code](Claude-Code) |
+| Use OpenCode's Claude Agent provider with my Claude Code login | [Claude Agent](Claude-Agent) |
 | Use my Cursor subscription | [Cursor](Cursor) |
 | Write agents, commands, and skills | [Agents and Skills](Agents-and-Skills) |
 | Look up a setting | [Configuration](Configuration) |
+| Find separate projects that work with oc | [Companion Tools](Companion-Tools) |
 | Fix an error or find the logs | [Troubleshooting](Troubleshooting) |
 
 ## Help

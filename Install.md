@@ -4,7 +4,7 @@ What oc needs, how to install it, and how to remove it.
 
 | Feature | Needs |
 |---|---|
-| oc | Windows 10 or 11, x64; PowerShell 7 (`pwsh`) on PATH |
+| oc | Windows 10 or 11, x64; PowerShell 7 (`pwsh`) on PATH. macOS (Apple Silicon) is newer and less tested, with no installer yet: see [macOS](#macos). Linux is not supported yet. Full Windows, macOS, and Linux support ships on or before 0.3.0. |
 | Claude Code models | Claude Code CLI (`claude`), installed and signed in |
 | Cursor models | Node.js on PATH and a Cursor account |
 | Sidebar file search | [Everything](https://www.voidtools.com/) running, with `es.exe` on PATH |
@@ -16,8 +16,8 @@ What oc needs, how to install it, and how to remove it.
 ## Install
 
 > [!WARNING]
-> No release has shipped the setup exe yet, and the release zip does not include `oc.exe` or
-> `occ.exe`. These steps describe the intended flow. <!-- TODO(release): update when the first setup exe is published. -->
+> No release has been published yet, so neither the setup exe nor the zip is on Releases. The
+> zip will include `oc.exe` but not `occ.exe`. These steps describe the intended flow. <!-- TODO(release): update when the first setup exe is published. -->
 
 ### Setup exe
 
@@ -31,7 +31,7 @@ What oc needs, how to install it, and how to remove it.
    Code and Codex CLIs start checked (purple ring, **Default**); the Cursor CLI and the desktop apps
    are optional. Hover a header icon or dot for its meaning. Once WezTerm is installed, the oc
    shortcuts open oc inside it. Machine-wide installers (PowerShell, Git, Node.js, Everything,
-   WezTerm) and Claude desktop each ask for admin approval. The second checkbox column (monitor
+   WezTerm) and the Claude and Codex desktop apps each ask for admin approval. The second checkbox column (monitor
    icon) adds a desktop shortcut for any installed or ticked item (none by default); CLI shortcuts
    open the CLI in a terminal, and an existing icon with the same name is left alone.
    The list has three sections, each with its own **Select all** box: **oc Runtime
@@ -45,7 +45,8 @@ Reopen **oc Dependency Installer** from the Start menu any time to check or add 
 
 ### Zip
 
-1. Download the latest `windows-x64` zip from [Releases](https://github.com/fosterbarnes/oc/releases).
+1. Download `opencode-v<version>-<tag>-windows-x64.zip` from [Releases](https://github.com/fosterbarnes/oc/releases).
+   (The `-native-windows-x64` zip holds stock `opencode.exe` only.)
 2. Extract it to a folder you keep, for example `%LOCALAPPDATA%\oc`.
 3. Add that folder to your PATH.
 4. Open a new PowerShell 7 window and run `oc`.
@@ -54,6 +55,19 @@ The first launch starts the background server. Later launches connect to it, so 
 
 To use Claude Code models, install and sign in to the Claude Code CLI first. To use Cursor models,
 pick a Cursor model in `/models` and sign in through your browser.
+
+### macOS
+
+macOS (Apple Silicon) has no installer or dependency window yet. Build and install from a clone of
+the source with Bun (not 1.4.0), git, and PowerShell 7 (`brew install powershell`):
+
+```sh
+pwsh -NoProfile -File ./.scripts/build.ps1
+pwsh -NoProfile -File ./.scripts/install.ps1 -NoBuild
+```
+
+`oc` and `occ` install to `~/.local/bin`; keep that folder on PATH. See
+[docs/dev/macos.md](https://github.com/fosterbarnes/oc/blob/main/docs/dev/macos.md).
 
 ## Windows integration
 
@@ -64,7 +78,8 @@ pick a Cursor model in `/models` and sign in through your browser.
 - **WezTerm and Windows Terminal:** scripts and sub-agents can open in a new tab, window, or split.
 - **WezTerm font:** palette **Font** (`/font`) sets a monospace family, weight, and size for the
   whole WezTerm window. oc restores it on start; **Reset to terminal default** returns to your
-  WezTerm config. **Size** opens with the saved size ready to edit. Type a number (decimals are
+  WezTerm config. Once a size is saved, **Size +0.5** and **Size -0.5** step it within 4 to 48 pt.
+  **Size** opens with the saved size ready to edit. Type a number (decimals are
   accepted), or use Up/Down to add/subtract 1, within 4 to 48 pt. An arrow from a blank or invalid
   value starts at 4. The footer shows **↑ +1** and **↓ -1** beside Enter. Enter applies the size;
   Esc cancels without applying it.

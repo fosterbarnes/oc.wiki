@@ -1,8 +1,8 @@
 Every setting oc adds on top of [OpenCode's own settings](https://opencode.ai/docs/config/). Most
 of these can also be changed from `ctrl+o`; you only need this page to edit files by hand.
 
-Global files live in `%USERPROFILE%\.config\opencode\`. A default is what happens when the key is
-left out.
+Global files live in `%USERPROFILE%\.config\opencode\` (macOS: `~/.config/opencode/`). A default is
+what happens when the key is left out.
 
 | File | Holds |
 |---|---|
@@ -10,7 +10,7 @@ left out.
 | [`opencode.jsonc`](#opencodejsonc-oc-additions) | Todos, context limit, images, agents, permissions, [model compatibility](#model-output-and-compatibility) |
 | [`tui.json`](#tuijson-or-tuijsonc) | Editor, sidebar, sub-agent tabs, keys |
 | `provider.claude-code.options` | See [Claude Code](Claude-Code#claude-provider-options) |
-| `openSidebar\config.json` | See [Sidebar](Sidebar#sidebar-settings) |
+| `sidebar.json` | See [Sidebar](Sidebar#sidebar-settings) |
 
 ## `oc.json`
 
@@ -27,18 +27,20 @@ may require editing the file directly.
 | `sessionAgent` | Agent name string | Unset | Passes the selected agent to the launched or attached TUI. |
 | `executable` | Executable path | Unset | Supplies the executable used by palette setting writes and project bootstrap actions. |
 | `server.hostname` | `127.0.0.1`, `localhost`, or `::1` | `127.0.0.1` | Selects the resident server's loopback address. |
-| `server.port` | Number | `4096` production; `4097` debug | Selects the resident server's port. |
+| `server.port` | Number | `4096` | Selects the resident server's port. |
 | `server.startAtLogin` | Boolean | `false` | Stores the sign-in startup preference (Windows Run entry or macOS LaunchAgent). Use the palette or `oc config set serverStartAtLogin true/false` to register or remove startup, rather than editing this field alone. The old `server.startOnWindowsUserStart` is still read and is replaced on the next save. |
 | `revive.path` | Executable or `.ps1` path | Unset | Replaces the built-in `/revive-no-install` action with the configured program. |
 | `revive.launcher` | `oc` or `occ` | `occ` | Reopens Home with `oc` or the most recent session with `occ` after a resident revive. |
-| `revive.build` | `false` or `{ "source": "<folder>", "debug": false }` | Unset; first `/revive` asks for a source choice | Saves whether revive builds and installs from a source folder or only restarts. |
+| `revive.build` | `false` or `{ "source": "<absolute-folder>" }` | Unset; first `/revive` asks for a source choice | Saves whether revive builds and installs from a source folder or only restarts. |
 | `revive.build.source` | Absolute source directory | No default inside the object | Selects the oc checkout whose `src` workspace revive installs dependencies and builds. |
-| `revive.build.debug` | Boolean | `false` | Also builds and installs the debug executable during a source-build revive. |
 | `intro.background` | `terminal` or `black` | `terminal` | Uses the terminal background or a black background for the startup animation. |
+| `claudeFailover` | `auto` or `ask` | `auto` | When a Claude turn hits a usage limit, `auto` continues on the account with the most 5-hour usage left; `ask` lets you choose the account each time. Set by **Claude account failover** in `ctrl+o`. |
+| `claudeApiRollover` | `ask`, `always`, or `off` | `ask` | See [API credit rollover](Claude-Code#api-credit-rollover). |
+| `claudeAccountNames` | Object mapping `accounts` entries to names | Unset | See [Claude Code](Claude-Code) (**Claude accounts** > **Rename**). |
 | `sync.enabled` | Boolean | `false` | [Syncs](#sync-over-tailscale-beta) settings with your other machines on Tailscale. Set by **Sync settings**. |
 | `sync.exclude` | Array of tree keys | `[]` | Items this machine leaves out of sync: a type or folder prefix (`skill:`, `opencode:mcp.`), one item id, or `tag:windows`, `tag:posix`, `tag:localMcp`. Set by **Sync settings**. |
 
-Sign-in startup opens no TUI and has separate production/debug entries. Select on again if
+Sign-in startup opens no TUI. Select on again if
 you enabled the old inactive preference. Legacy `initModel`, `initAgent`, `initReasoningEffort`,
 `defaultSubagent`, and `defaultSubagentModel` are no longer accepted CLI setting keys. Old saved
 fields are preserved; sub-agent controls use native configuration below.
@@ -53,16 +55,20 @@ These settings may be in global or project `opencode.jsonc`.
 | `compaction.limit.tokens` | Number | `200000` once a limit is set | Token count that triggers the context-limit action. |
 | `compaction.limit.action` | `compact`, `handoff`, or `off` | `compact` once a limit is set | Compacts the session, hands off to a new session, or does nothing at the limit. |
 | `compaction.limit.providers.<id>` | `{ "tokens": number, "action": ... }` | Unset | Overrides the limit for one provider. All Claude accounts share `claude-code`. |
-| `attachment.image.save_dir` | Directory path | `%LOCALAPPDATA%\oc\images` | Folder where pasted images are saved. |
+| `attachment.image.save_dir` | Directory path | `%LOCALAPPDATA%\oc\images` on Windows; `~/.local/share/opencode/images` on macOS | Folder where pasted images are saved. |
 | `command_palette.order` | Object mapping command names to finite numbers | `{}` | Moves numbered commands before unlisted commands within each category, with lower numbers first. Unlisted commands are sorted A-Z, and categories always appear in a fixed order. |
 | `instructionsByModel` | Map of model glob patterns to path/URL arrays or `{ "base": string }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |
 | `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
+| `subagent_depth` | Non-negative integer | `1` | How deep sub-agents may nest. `1` stops sub-agents from starting their own sub-agents. |
 | `websearch.provider` | `exa`, `parallel`, `firecrawl`, `tavily`, or `random` | `random` | Web search backend for every session. `random` keeps one of Exa or Parallel per session. Setting a provider also turns the `websearch` tool on for every model. `OPENCODE_WEBSEARCH_PROVIDER` overrides it. |
 | `websearch.apiKey` | String (`{env:NAME}` works) | Unset | Key for the configured provider. Otherwise oc reads `EXA_API_KEY`, `PARALLEL_API_KEY`, `FIRECRAWL_API_KEY`, or `TAVILY_API_KEY`. Firecrawl and Tavily also work without a key. |
 | `websearch` | `false` | Unset | Hides the `websearch` tool. |
 | `time.clock` | `24h` or `12h` | `24h` | Clock format for every time oc shows. Set it from **Time** in the oc palette. |
 | `time.timezone` | `auto` or an IANA zone such as `America/Chicago` | `auto` | Time zone for displayed times, the agent `time` tool, the date in the system prompt, and warm-up schedules. `auto` uses the system zone. Read from global `opencode.jsonc` only. |
-| `command.<name>.permission` | Permission action or tool rules using `allow`, `ask`, and `deny` | Unset | Applies permissions to this command's turn rather than changing the session permanently. |
+| `command.<name>.permission` | Permission action or tool rules using `allow`, `ask`, and `deny` | Unset | Applies permissions to this command's turn, and to plain messages while it is the active command, rather than changing the session permanently. |
+| `command.<name>.whenBlank` | `ask` or `send` | `ask` | When this command runs as a later step of a multi-command message with no text: ask for a prompt, or send it blank. See [Agents and Skills](Agents-and-Skills). |
+| `command.<name>.suggest` | Boolean | `false` | Lets the model propose switching to this command with `mode_switch` (you still approve). See [Agents and Skills](Agents-and-Skills). |
+| `command.<name>.pushSession` | Boolean | `false` | Marks a commit-and-push command: as a session's first message it names the session after the command and the pushed commit and allows auto-delete. See [Sessions](Sessions#names). |
 | `command.<name>.toolHost` | Map of tool names (or `*`) to `auto`, `oc`, or `harness` | `auto` for every tool | On Claude Code, chooses between Claude Code's own tool and oc's tool for this command's turn. See [Agents and Skills](Agents-and-Skills). |
 | `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in agent cycling (`shift+tab` in the oc layout, `tab` in opencode). The default agent stays first. |
 | `agent.<name>.display_name` | String | Title-cased agent name | Sets the readable agent label shown in the TUI. |
@@ -110,61 +116,26 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
-| `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`, then Notepad on Windows | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. Put a path with spaces in double quotes: `"\"C:\\Program Files\\Notepad++\\notepad++.exe\" -multiInst"`. A batch-script editor such as VS Code's `code` cannot open a path containing `%`; point it at the editor's `.exe` instead. |
+| `openEditedWith` | Editor command or extension-to-command object with optional `default` | `VISUAL`, then `EDITOR`, then Notepad on Windows or `open -t` (the default text editor) on macOS | Selects the editor for file-path clicks, optionally by lowercase extension such as `.md`. Put a path with spaces in double quotes: `"\"C:\\Program Files\\Notepad++\\notepad++.exe\" -multiInst"`. A batch-script editor such as VS Code's `code` cannot open a path containing `%`; point it at the editor's `.exe` instead. |
 | `sidebar_button_style` | `minimal` or `outlined` | `minimal` | Shows sidebar buttons as compact text or outlined buttons. |
 | `sidebar_buttons` | Array of palette command names | Switch Session, Command Palette, oc Palette, Subagents | Sidebar buttons in display order, set with `alt+p` in the command list. Remove the key to restore the defaults. |
 | `keybind_preset` | `oc` or `opencode` | `oc` | Chooses oc shortcuts or stock OpenCode shortcuts plus oc-only commands. |
 | `theme` | Theme name | Unset; `oc` uses `drac`, `opencode` uses `opencode` | Forces one theme in both `oc` and `opencode`, overriding the palette picks. See [Launching](Launching#opencode-no-background-server). |
 | `subagent_tabs.click` | `inline` or `tab` | `inline` | Opens a clicked sub-agent in this view or in a new terminal tab. |
 | `subagent_tabs.auto_open` | Boolean | `false` | Opens each new sub-agent in its own terminal tab. |
+| `subagent_tabs.return_to_parent` | Boolean | `true` | Returns to the parent session when a sub-agent you are viewing finishes. |
+| `prompt.max_width` | Positive integer or `auto` | `75` | Maximum width of the Home prompt. `auto` uses 70% of the terminal width, at least 75. |
 | `smooth_streaming` **(beta)** | Boolean | `false` | Reveals streamed replies and reasoning at a steady pace instead of in bursts, about 130 ms behind arrival. A finished part shows its full text at once. Toggle it with **Smooth streaming** in `ctrl+o`. |
 | `daily_theme` **(beta)** | Boolean | `false` | Uses a different built-in theme each day, changing at local midnight. Every oc user on the same version gets the same theme on the same date. While on, it overrides `theme` and your saved pick, which comes back when you turn it off. Picking a theme in **Themes** turns it off. Toggle it with **Daily theme** in `ctrl+o`. |
 | `auto_confirm_updates` | Boolean | `false` | Third party updates install without the confirm prompt, so updating can close Claude Desktop, Cursor, and ChatGPT without asking. PowerShell and WezTerm still show their Windows admin prompt, and PowerShell the macOS password prompt for Microsoft's installer. Toggle it with **Auto confirm updates** in `ctrl+o`. |
 | `palette_keys` | Object mapping command names to key chords | `{}` | Hotkeys for palette commands, set with **Set hotkey** (`ctrl+k`) in the command list. |
-| `keybinds.selection_copy_mode` | Binding | `none` | Binds the toggle between mouse-release copying and Ctrl+C copying. |
-| `keybinds.oc_settings_palette` | Binding | `ctrl+o` | Opens the oc command palette. |
-| `keybinds.debug_logging` | Binding | `none` | Toggles persistent debug logging. |
-| `keybinds.session_new` | Binding | `ctrl+shift+h` | Goes to Home instead of using the upstream new-session shortcut. |
-| `keybinds.oc_new_session` | Binding | `ctrl+n` | Starts the oc project-session picker. |
-| `keybinds.model_default` | Binding | `<leader>d` | Opens the default-model setting. |
-| `keybinds.oc_reasoning_effort` | Binding | `<leader>v` | Opens the stored default-reasoning preference. |
-| `keybinds.agent_session` | Binding | `<leader>w` | Opens the default-agent setting. |
-| `keybinds.agent_default_subagent` | Binding | `<leader>j` | Opens the default-child-agent setting. |
-| `keybinds.agent_default_subagent_model` | Binding | `<leader>k` | Opens the default-child-model setting. |
-| `keybinds.oc_home_dir` | Binding | `<leader>o` | Opens the home-directory setting. |
-| `keybinds.oc_home_dir_sort` | Binding | `<leader>i` | Opens the picker sort-order setting. |
-| `keybinds.session_complete_toggle` | Binding | `ctrl+shift+return` | Toggles the session's complete mark. |
-| `keybinds.session_failed_toggle` | Binding | `ctrl+shift+backspace` | Toggles the session's failed mark. |
-| `keybinds.session_in_progress_toggle` | Binding | `ctrl+shift+i` | Toggles the session's in-progress mark. |
-| `keybinds.model_favorite_category` | Binding | `ctrl+g` | Opens the selected favorite's [category picker](Keybinds#favorite-model-categories). |
-| `keybinds.model_favorite_move_up` | Binding | `shift+up` | Moves a favorite model upward; at the top of its category it joins the category above. |
-| `keybinds.model_favorite_move_down` | Binding | `shift+down` | Moves a favorite model downward; at the bottom of its category it joins the category below. |
-| `keybinds.model_hidden_toggle` | Binding | `ctrl+h` | Toggles a model's hidden status. |
-| `keybinds.prompt_submit_background` | Binding | `ctrl+return,alt+q` | Sends a Home prompt to a new session while staying on Home. |
-| `keybinds.prompt_queue` | Binding | `alt+q,alt+return` | Queues the prompt while the session is busy. |
-| `keybinds["dialog.session.status.cycle"]` | Binding | `ctrl+s` | Cycles the session picker's status filter. |
-| `keybinds["dialog.session_rename.copy"]` | Binding | `ctrl+c` | Copies the session's current name from the rename dialog. |
-| `keybinds["dialog.close"]` | Binding | oc: none; opencode: `ctrl+c` | Closes the open dialog. Set to `ctrl+c` to restore stock behavior in the oc layout. `esc` always closes. |
-| `keybinds["prompt.autocomplete.favorite"]` | Binding | `ctrl+f` | Toggles a slash-menu entry's favorite status. |
-| `keybinds.app_exit` | Binding | oc: `<leader>q`; opencode: `ctrl+c`, `ctrl+d`, `<leader>q` | Changes the exit shortcut so Ctrl+C does not quit in the oc layout. |
-| `keybinds.model_list` | Binding | oc: `ctrl+m`, `<leader>m`; opencode: `<leader>m` | Opens the model picker. |
-| `keybinds.session_list` | Binding | oc: `ctrl+s`, `<leader>l`; opencode: `<leader>l` | Opens the session picker. |
-| `keybinds.session_child_first` | Binding | oc: `ctrl+b`, `<leader>down`; opencode: `<leader>down` | Opens the first child session. |
-| `keybinds.session_background` | Binding | oc: `ctrl+shift+b`; opencode: `ctrl+b` | Moves running subagents and `bash` commands to the background. |
-| `keybinds.session_shell_output` | Binding | `none` | Opens the output dialog for the newest running shell command. |
-| `keybinds.transcript_view` | Binding | `none` | Cycles the transcript view: full, grouped, summary. |
-| `keybinds.variant_cycle` | Binding | oc: `ctrl+d`, `ctrl+t`; opencode: `ctrl+t` | Cycles the model's reasoning variant. |
-| `keybinds.stash_delete` | Binding | oc: `none`; opencode: `ctrl+d` | Binds deletion of a stashed prompt. |
-| `keybinds.input_delete` | Binding | oc: `delete`, `shift+delete`; opencode adds `ctrl+d` | Deletes the next input character. |
-| `keybinds.input_line_home` | Binding | oc: `none`; opencode: `ctrl+a` | Binds movement to the start of the input line. |
-| `keybinds.input_select_all` | Binding | oc: `ctrl+a`, `super+a`; opencode: `super+a` | Selects all prompt text. |
-| `keybinds.input_move_left` | Binding | oc: `left`; opencode: `left`, `ctrl+b` | Moves the input cursor left. |
-| `keybinds.input_move_up` | Binding | oc: `up`, `ctrl+shift+up`; opencode: `up` | Moves the input cursor up. |
-| `keybinds.input_move_down` | Binding | oc: `down`, `ctrl+shift+down`; opencode: `down` | Moves the input cursor down. |
+| `keybinds.<name>` | Binding | Depends on `keybind_preset` | Rebinds one command. Names and defaults for both layouts are in [docs/keybinds.md](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md). |
 
 A binding may be a shortcut string, keystroke object, binding object, or array of these. Use `false`
-or `none` to disable it. User overrides take precedence over the selected preset. For the full key
-list, see [Keybinds](Keybinds).
+or `none` to disable it. User overrides take precedence over the selected preset. Some oc commands
+have no default key (for example `selection_copy_mode`, `session_shell_output`, `transcript_view`,
+`model_default`); bind them here. Key behavior that differs from OpenCode is on
+[Keybinds](Keybinds).
 
 ## Moving settings between machines
 

@@ -5,7 +5,7 @@ for people who already pay for those plans.
 
 ## Does this replace OpenCode?
 
-No. oc is a fork of OpenCode 1.18.29 with extra features. Stock OpenCode is still the stable,
+No. oc is a fork of OpenCode 1.19.3 with extra features. Stock OpenCode is still the stable,
 general option.
 
 ## Is using my Claude subscription this way allowed?
@@ -33,7 +33,7 @@ run `opencode` instead if you'd rather not have it. See [Launching](Launching).
 
 ## Is there a macOS or Linux version?
 
-macOS on Apple Silicon is supported from the same source, but it is new: it has passed tests and
-probes on a Mac and has not yet been used as an installed build. Build and install it with the
-scripts in [Developing](Developing) under PowerShell 7 (`brew install powershell`). It installs to
-`~/.local/bin`. Linux is not supported yet.
+oc works on Windows 10/11 and macOS (Apple Silicon). macOS is newer and less tested, and has no
+installer yet: build and install it from source with PowerShell 7 (`brew install powershell`), as
+described in [Install](Install#macos). It installs to `~/.local/bin`. Linux is not supported yet.
+Full Windows, macOS, and Linux support ships on or before 0.3.0.

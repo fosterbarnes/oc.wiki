@@ -14,16 +14,19 @@ press `enter` to shrink or grow the sidebar by one column (hold to repeat), or a
 type a width, and press `enter`. The range is 30 to 80 columns; on narrow terminals it shrinks so
 the chat keeps at least 60 columns. Width does not apply at the top or bottom position.
 
+**Sidebar buttons** in `ctrl+o` (`/sidebarButtonStyle`) sets the button style: Outline or Minimal
+(default Minimal).
+
 Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
 - **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one row per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token). Until you pick providers, the sidebar shows only the ones you are signed in to. Stale numbers are dimmed; hover for their age. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
+- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one entry per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token); `«` marks the account this session runs on. Two layouts, switched with **Layout: grouped / table** in the Usage menu: **grouped** (default) puts each account's renewal on its name line, then one line per window (`5h`, `wk`, `mo`) with a bar and a short reset time (the clock today, the weekday this week, else the date); **table** gives each Claude account and Codex one line under shared `5h` / `week` / `renew` columns, drops the renew and reset columns when the sidebar is too narrow, and shows other providers below it in the grouped style. Usage turns yellow at 80% and red at 95%. Stale numbers are dimmed; the Usage menu shows how old each reading is. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
-- **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting). (beta)
-- **Sub-agents:** the session's running and recently finished sub-agents. Click `[all]` beside the heading to show only running or only idle (done or failed) ones. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
-- **Todos** (from stock OpenCode). Off by default; turn on with **Enable todos** in `ctrl+o`.
+- **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting).
+- **Sub-agents:** the session's running and recently finished sub-agents. Click `[all]` beside the heading to show only running or only idle (done, failed, or stopped) ones. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
+- **Todos** (from stock OpenCode). Off by default; turn on with **Todos** in `ctrl+o`.
 - **Scripts:** see [Script runner](#script-runner).
 - **Files:** a tree of the project, or any folder you set as the file root. Click a file to put its path in your prompt; right-click to also copy it. Search uses [Everything](https://www.voidtools.com/) (needs `es.exe` on PATH and Everything running).
 - **Changed files:** click to open in your editor (`openEditedWith`, set per file extension).
@@ -37,9 +40,9 @@ to open the same Usage menu without clicking the sidebar.
 
 ## Plan renewal lines
 
-Under its usage rows, Codex, each Claude account, and Cursor show when the plan renews, such as
-`Renews ~11/14 (18d)`. Click the line to open that provider's billing page. The line turns
-yellow once a plan has ended.
+Codex, each Claude account, and Cursor show when the plan renews: `Renews ~11/14 (18d)` on the name
+line in the grouped layout, `18d` in the table's `renew` column. Click it to open that provider's
+billing page. It turns yellow within 3 days of the date and once a plan has ended.
 
 Where the date comes from:
 
@@ -83,16 +86,20 @@ zsh/bash), so either default works.
 
 ## Sidebar settings
 
-Global settings are in `%USERPROFILE%\.config\openSidebar\config.json`. A project can override
-settings in `.config/openSidebar.json`, which oc only reads. Pins, favorites, and file roots are
-saved per project in `%USERPROFILE%\.local\state\opencode\sidebar`, never in the project.
+Settings are in `sidebar.json` in oc's config folder (`%USERPROFILE%\.config\opencode\sidebar.json`;
+macOS `~/.config/opencode/sidebar.json`). The script and usage menus write it for you; the MCP
+and LSP switches are set only here. Pins, favorites, and file roots are saved per project in
+`.local\state\opencode\sidebar` under your user folder, never in the project. A Cursor usage token
+you paste is kept in its own owner-only `cursor-session` file in oc's data folder
+(`.local\share\opencode`), next to `auth.json`.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
-| `projectDirectory` | Existing directory path | Current project/config root | Selects the directory shown in the sidebar. |
-| `visibility.showMcp` | Boolean | `true` | Controls MCP visibility. Legacy top-level `showMcp` is also read. |
-| `visibility.showLsp` | Boolean | `true` | Controls LSP visibility. Legacy top-level `showLsp` is also read. |
+| `visibility.showMcp` | Boolean | `true` | Shows the MCP section. |
+| `visibility.showLsp` | Boolean | `true` | Shows the LSP section. |
 | `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | Unset: every provider with a login | Selects the provider usage meters shown. |
+| `usageSpacing` | Boolean | `false` | Adds a blank line between usage provider groups. |
+| `usageLayout` | `grouped`, `table` | `grouped` | Sidebar Usage layout; also set with **Layout** in the Usage menu. |
 | `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`, `cursor`) and `"account"` (Claude config folder) | `[]` | Subscription dates shown in the usage calendar. With `provider`, the date overrides that plan line. |
 | `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
 | `scripts.shell.args` | Array of strings | `-NoLogo`, `-NoExit`, `-Command` | Sets shell arguments before a package-script command. |
@@ -106,18 +113,8 @@ saved per project in `%USERPROFILE%\.local\state\opencode\sidebar`, never in the
 | `scripts.languages[].launcher.executable` | Nonempty command or path | Existing launcher; new language uses `pwsh` | Selects the executable used for matching script files. |
 | `scripts.languages[].launcher.args` | Array of strings | Existing arguments; new language uses `[]` | Sets launcher arguments before the script file. |
 | `scripts.languages[].extensions` | Array of extensions | Existing extensions; new language uses `[]` | Selects file extensions recognized as runnable scripts. Extensions are normalized to lowercase with a leading dot. |
-| `scriptPins` | Array of strings | `[]` | Stores pinned script identifiers. |
-| `favoriteFileRoots` | Array of existing directories | `[]` | Stores favorite file-browser roots. |
-| `fileRootPins` | Legacy array of existing directories | Unset | Supplies favorites only when `favoriteFileRoots` is not an array. |
-| `recentFileRoots` | Array of existing directories | `[]` | Stores recently used file-browser roots. |
-| `fileRoots.<sessionID>.customRoots` | Array of existing directories | `[]` per session | Stores additional file-browser roots for a session. |
-| `fileRoots.<sessionID>.activeRoot` | Existing directory path | Unset; project directory is used | Chooses the active file-browser root for a session. |
-| `cursorSessionToken` | Nonempty token string; legacy migration input | Unset | Migrates an old Cursor usage token to a separate file and removes this JSON key. |
 
-The project file accepts the same settings over global defaults. Script and usage settings are
-normally configured globally through the sidebar.
-Valid nested visibility flags take precedence over legacy top-level flags, independently for
-MCP and LSP. Saved visibility choices survive reopening the project.
-
-The project file records its owning folder in `configDirectory` automatically so saved paths
-follow a copied or moved checkout. You do not need to set it by hand.
+Older oc builds kept these settings in `.config\openSidebar\config.json` under your user folder and
+in each project's `.config/openSidebar.json`. The first time a sidebar opens, oc copies them (and an
+old Cursor token) into the files above. It never changes or deletes the old files and stops reading
+them after the copy; delete them once you no longer run an older build.

@@ -2,9 +2,12 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 
 ## Commands and skills
 
+- **Built-in commands:** `/init` (guided `AGENTS.md` setup), `/review` (review changes), and
+  `/prompt` (below).
 - **Your own commands:** add Markdown files to `~/.config/opencode/commands` (or a project's
-  `.opencode/commands`). `/spit`, `/think`, `/imp`, `/pass`, and `/agent-push` in these pages are
-  the author's own commands. A file with a built-in command's name replaces the built-in.
+  `.opencode/commands`; a `command` folder also loads). Command names such as `/test` or `/ship` in
+  these pages are examples of commands you define. A file with a built-in command's name replaces
+  the built-in.
 - **Handoff prompt (`/prompt`):** the agent writes a prompt you can paste into a new session to
   carry on this session's work: goal, files, decisions, what is done, remaining steps, and how to
   check the result. `/prompt <focus>` limits it to part of the session. The turn cannot edit files.
@@ -12,23 +15,42 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
   shows "Prompt copied to clipboard". The copy happens when the run ends while the tab shows that
   session, even with the terminal in the background, or the first time you open the session after.
   If the reply has no prompt block, a toast says so; `/copy` then copies the whole reply.
-- **Hot reload:** edit a command or skill file and the next `/` menu has the change. If a file
-  breaks, oc keeps the last version that worked and shows a toast.
+- **Hot reload:** add or edit a command or skill file, including in a new `.opencode` folder,
+  and the next `/` menu has the change. If a file breaks, oc keeps the last version that worked
+  and shows a toast.
 - **Labels:** the `/` menu marks where each entry comes from: `:(oc)`, `:(command)`, `:(mcp)`,
   `:(skill)`. A command wins over a skill with the same name.
 - **Favorites:** `ctrl+f` in the `/` menu pins an entry to the top of the empty search.
-- **Combining:** type several, like `/spit /think`, and they are sent as one turn with labeled
-  instructions. The first command decides the agent and model. Commands are read only from text
-  you type: a pasted block that mentions `/imp` never runs it. `alt+enter` will not queue a draft
-  that runs a command.
+- **One command:** put it anywhere in the message; all your text is its request.
+- **Several commands run in order:** a message with two or more commands is split into steps that
+  go through the queue, one turn each, each under its own rules only (rules never merge). Text
+  before the first command is its own plain message; each command gets the text after it. Back to
+  back commands give the following text to the first one: `fix the typo /imp in app.tsx /verify`
+  runs "fix the typo", then `/imp in app.tsx`, then `/verify`; `/spit /think plan X` runs
+  `/spit plan X`, then `/think`. When a later command reaches its turn with no text, oc asks: type a
+  prompt, **Send blank**, or **Skip**. `whenBlank: send` in a command file's frontmatter sends it
+  blank without asking. Several commands cannot be scheduled. Commands are read only from text
+  you type: a pasted block that mentions `/test` never runs it. Drafts with commands can be queued
+  (see [Sessions](Sessions#queued-prompts)); shell drafts and TUI-only commands such as `/btw`
+  cannot.
+- **The last command stays active:** after a command, your plain messages keep running under its
+  rules and role until you send another command, and the prompt bar shows it (`/spit` beside the
+  agent). The model sees one line saying which command is active and that a plain message is not a
+  new run of it. While a command is active the model can ask to switch with the `mode_switch` tool:
+  oc shows a form, and nothing switches unless you pick **Switch**. It can only propose commands
+  with `suggest: true` in their frontmatter, or none. A command that denies unlisted tools
+  (`"*": deny`) must allow `mode_switch` for the model to ask. To keep work in the right command,
+  deny it by path: for example, an implementation command that denies edits to your mockups folder
+  makes the model ask to switch to your planning command instead of editing mockups itself.
 - **Sent command messages:** show the command names in gray and your request below. Click a
   command name to expand or collapse the full text sent to the model. Revert, edit, and fork put
   the commands and request back in the prompt.
 - **Per-command permissions:** a `permission:` block in a command file's frontmatter (`allow` or
-  `deny` per tool) applies only to that command's turn. For example, a planning command can allow
+  `deny` per tool) applies to that command's turn and to plain messages while it stays active.
+  For example, a planning command can allow
   writing plan files and nothing else, or a command can allow `session_complete`.
 - **Which tools a command uses on Claude Code:** commands keep Claude Code's own tools (Bash,
-  Read, Edit, ...). A tool switches to oc's version only when the command limits it, for example
+  Read, Edit, Skill, ...). A tool switches to oc's version only when the command limits it, for example
   edits allowed only in a plans folder, because only oc can check those limits. Override this per
   tool with `toolHost:` in a command or skill file's frontmatter:
 
@@ -41,11 +63,16 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 
   `auto` picks as described above, `oc` always uses oc's tool, and `harness` always uses Claude
   Code's own tool, even if the command limits it. A tool the command denies stays off either way.
+- **Push commands:** `pushSession: true` in a command file's frontmatter marks a commit-and-push
+  command. Started as a session's first message, it names the session after the command and the
+  pushed commit, and lets the session auto-delete
+  ([Sessions](Sessions#names)).
   Claude Code's WebSearch has no oc version, so it follows the command's `websearch` permission,
   and `websearch: oc` turns it off. Normal oc models always use oc's tools, and Cursor already runs its tools through oc.
 
 ## Agent files
 
+- Agent files load from `agents/` or `agent/`; primary modes also load from `modes/` or `mode/`.
 - **Hot reload:** add, edit, or remove an agent file in `agents/` (for example a new entry in
   `agents/sub/general.md`) and the next task call can use it, without a restart. If a file breaks,
   oc keeps the last version that worked and shows a toast. A Claude Code chat sees new names in its
@@ -58,14 +85,20 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 ## Managing subagents
 
 Open `/viewSub` to list subagents, grouped by provider, then model, with each entry's effort on the right.
-Press **Enter** on an entry to copy its name. Choose **Add subagent…** or press **Ctrl+A**,
-select a model, and select one or more efforts if available. **No effort** uses the provider
-default. Confirm the selection, then edit the suggested name. Multiple efforts create separate
-entries with effort suffixes.
+The built-in `general` and `explore` agents come first under **Native**: **Enter** on one picks a
+new model, then a reasoning effort (**Auto** lets each task call choose). **Enter** on any other
+entry copies its name. Choose **Add subagent…** or press **Ctrl+A**, select a model, and select one
+or more efforts if available. **No effort** uses the provider default. For a Claude Code model
+with two or more Claude logins, pick the login the entry prefers, or **No preference**. Then edit
+the suggested name. Multiple efforts create separate entries with effort suffixes.
 
 Press **Ctrl+D** twice on a selected entry to delete it. This shortcut works only in the
 Subagents dialog and only for names in its writable agent file. The list refreshes after
-adding or deleting.
+adding or deleting. Keys are in the
+[keybind list](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md).
+
+**Subagent agent** (`/defaultSubagent`) in the oc palette sets `default_subagent`, and
+**Subagent model** (`/defaultSubagentModel`) changes that agent's model.
 
 The default writable file is `~/.config/opencode/agents/sub/general.md`. The `subagentFile`
 setting in `opencode.jsonc` can select another existing agent file. Keep that file under a loaded
@@ -83,14 +116,28 @@ process restarts, but calls to switched-off subagents are still refused.
 
 That switch does not stop subagents that are already running. **Stop session subagents** (`/stopSub`)
 aborts every child of the current chat and keeps the parent and its history. Esc on the parent chat
-also aborts its children. Neither deletes the session.
+works in stages: while the main turn runs, an interrupt (Esc twice) stops only that turn and
+background subagents keep running; another interrupt with the turn stopped stops the running
+subagents. In a subagent's view,
+Esc stops only that subagent. None of these deletes the session. Agents can stop one background
+subagent they started with the `task_cancel` tool; its session keeps the work so far.
 
 ### Subagent usage in the prompt bar
 
 The bar under the prompt shows each subagent's context use next to the chat's own tokens and cost,
-for example `Explore 45% . General 12% +2`. Entries are the chat's running subagents, newest first,
-three at most with `+N` for the rest. A subagent leaves the bar when it finishes. **Hide subagent usage** / **Show subagent usage** (`/subagentUsage`) toggles this; it is on
+for example `Explore 45%, General-2 12%, General-1 30% +2`. Entries are the chat's running
+subagents, newest first, three at most with `+N` for the rest. Running subagents with the same name
+are numbered oldest first and renumber when one finishes. A single running subagent shows its
+model, effort, and tokens instead, for example `↳General-gpt-5.6-sol-Low 10.3K (10%)`. A subagent
+leaves the bar when it finishes. **Hide subagent usage** / **Show subagent usage** (`/subagentUsage`) toggles this; it is on
 by default and the choice is kept.
+
+### Live subagent cards
+
+While a `task` subagent runs, its line in the transcript becomes a panel: a header with the agent,
+task, model, and context use, over its newest tool calls, thinking, and output. It goes back to one
+line when the subagent finishes. **Subagent live rows** (`/subagentRows`) sets the panel height:
+off, or 2 to 10 rows (default 4).
 
 ## Tools
 
@@ -113,14 +160,15 @@ by default and the choice is kept.
   task and adds one line naming the skill that fits it, or saying none does. The subagent decides
   whether to load it. The task text is sent to TypeSafe; clear the key to turn this off.
 - **Images:** in WezTerm, `ctrl+v` attaches a copied image file or image data. The image is saved
-  to `%LOCALAPPDATA%\oc\images` and the agent gets its path. Clicking an `[Image N]` chip in the
-  prompt opens a preview dialog with the image's name, size, and dimensions, and the image itself
+  to `%LOCALAPPDATA%\oc\images` (on macOS, `images` in oc's data folder; set
+  `attachment.image.save_dir` in [Configuration](Configuration) to change it) and the agent gets
+  its path. Clicking an `[Image N]` chip in the prompt opens a preview dialog with the image's name, size, and dimensions, and the image itself
   in terminals that support Kitty graphics or Sixel. **Enable image paste preview** in `ctrl+o`
   (`/imagePreview`) also opens it on every paste. **Clear saved images** in `ctrl+o` empties that
   folder.
 - **Background shell:** `bash` takes `background: true` to start a job that keeps running.
-  `bgStatus` and `bgKill` manage it. **bgRun** in `ctrl+o` shows or hides these tools from agents.
-  Details are on [Sessions](Sessions#background-shell).
+  `bgStatus` and `bgKill` manage it. It uses the normal `bash` approval. Details are on
+  [Sessions](Sessions#background-shell).
 - **Sub-agent model:** the `task` tool takes an optional `model`: `provider/model`, or
   `provider/model#variant` for a variant. It applies to that one call. This picks the model only;
   the child agent's permissions and prompt do not change, and the parent's reasoning effort is not
