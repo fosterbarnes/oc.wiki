@@ -69,10 +69,12 @@ window, each back on its session, then closes only those tabs in the old window.
 native `opencode`, and other oc instances keep running in the old window, which stays open if
 anything is left in it.
 
-On macOS in WezTerm, the reopened window comes to the front at the old window's position and size
-(size rounds to whole terminal cells). A full-screen window comes back full screen only if your
-`wezterm.lua` handles it: oc sets `OC_REVIVE_FULLSCREEN` to `1` or `0` for the new WezTerm process,
-so add this to your `gui-startup` handler:
+On macOS in WezTerm, the reopened window comes to the front at the old window's position and size.
+By default the size rounds to whole terminal cells, so a window snapped by a tool such as Rectangle
+can come back slightly off. Your `wezterm.lua` can restore the exact frame and full screen: oc sets
+`OC_REVIVE_WINDOW` to the old frame in pixels (`x,y,width,height`, empty when unknown) and
+`OC_REVIVE_FULLSCREEN` to `1` or `0` for the new WezTerm process, so add this to your `gui-startup`
+handler:
 
 ```lua
 wezterm.on('gui-startup', function(cmd)
@@ -80,8 +82,16 @@ wezterm.on('gui-startup', function(cmd)
   if os.getenv('OC_REVIVE_FULLSCREEN') == '1' then
     window:gui_window():toggle_fullscreen()
   end
+  local x, y, w, h = (os.getenv('OC_REVIVE_WINDOW') or ''):match('^(%-?%d+),(%-?%d+),(%d+),(%d+)$')
+  if x then
+    window:gui_window():set_position(tonumber(x), tonumber(y))
+    window:gui_window():set_inner_size(tonumber(w), tonumber(h))
+  end
 end)
 ```
+
+If the new window does not start, oc does not close the old window's other oc tabs, and `revive.log` says
+`New WezTerm window did not open`, followed by the command that reopens it by hand.
 
 ### Revive between commands
 

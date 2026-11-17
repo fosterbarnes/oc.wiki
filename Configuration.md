@@ -248,24 +248,29 @@ comes from your npm config, including `@scope:registry`.
 The `/plugins` dialog runs the same check when it opens and marks External plugins that have a
 newer version with "update X.Y.Z". It does not install anything; run `oc plug update`.
 
-## Plugin permission hook
+## Plugins and permission prompts
 
-A server plugin can decide permission prompts with the `permission.ask` hook:
+A server plugin can watch for permission prompts and answer them:
 
 ```ts
-export const MyPlugin = async () => ({
-  "permission.ask": async (input, output) => {
-    if (input.type === "bash" && [input.pattern ?? []].flat().every((p) => p.startsWith("git status")))
-      output.status = "allow"
+export const MyPlugin = async ({ client }) => ({
+  event: async ({ event }) => {
+    if (event.type !== "permission.asked") return
+    const request = event.properties
+    if (request.permission !== "bash" || !request.patterns.every((p) => p.startsWith("git status"))) return
+    await client.postSessionIdPermissionsPermissionId({
+      path: { id: request.sessionID, permissionID: request.id },
+      body: { response: "once" },
+    })
   },
 })
 ```
 
-- It runs only when your permission rules would show a prompt. An `allow` or `deny` rule in
-  `opencode.jsonc`, or an earlier "Allow always", decides first, and the hook is not called.
-- `output.status = "allow"` approves that one request with no prompt. `"deny"` refuses it like a
-  deny rule: the agent sees the error and continues. Leaving `"ask"` shows the prompt as usual.
-- `input.type` is the permission name (for example `bash` or `edit`), `input.pattern` the patterns
-  being asked about, and `input.title`, `input.sessionID`, `input.callID`, and `input.metadata`
-  describe the request.
-- If the hook throws, that tool call fails.
+- The event fires only when your permission rules would show a prompt. An `allow` or `deny` rule
+  in `opencode.jsonc`, or an earlier "Allow always", decides first.
+- The prompt is already open when the event arrives. The plugin's answer (`once`, `always`, or
+  `reject`) closes it, the same as answering in oc. If you answer in oc first, the plugin's
+  later answer gets a "not found" error.
+- The plugin SDK's `Event` type does not list `permission.asked`, so cast `event` in TypeScript.
+- The `permission.ask` hook is not called (the same as OpenCode 1.x), so a plugin can never hold
+  a prompt back.
