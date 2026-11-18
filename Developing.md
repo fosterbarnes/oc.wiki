@@ -16,3 +16,35 @@ these and the rest of the build tools (see [Install](Install#setup-exe)). On mac
 
 The version is in `src/.version/version`, the next commit message in
 `docs/buildNotes/buildNotes.txt`, and the development history in `docs/buildNotes/buildNotes.md`.
+
+## Mirror your oc source to another machine (beta)
+
+Palette **Mirror oc source to another machine** (`/mirror`) copies this machine's oc source
+folder (the one `/revive` builds from) to another of your machines over
+[Tailscale](https://tailscale.com): its commits, uncommitted changes, and new files. Ignored files
+such as `node_modules` never move; the other machine builds for itself when it revives.
+
+The dialog lists your other online machines on the same Tailscale account with their oc version,
+`in sync` when they already match, the number of their own changes a mirror would overwrite, and
+how many commits they are behind or ahead. `enter` on a machine mirrors to it. Afterwards that
+machine's source matches this one: same commit, same uncommitted changes. Files the other machine
+only has because of an earlier mirror are not its own changes, so they never trigger the `dirty`
+setting below.
+
+Requirements on both machines: an oc build with `/mirror`, a saved `/revive` source folder on the
+same branch, and ssh access from this machine. Settings live in `oc.json` under `mirror`:
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `dirty` | What the other machine does with its own uncommitted changes: `ask`, `refuse`, `overwrite`, or `backup` (`git stash -u` there, then mirror) | `ask` |
+| `revive` | Revive oc on the other machine afterwards: `ask`, `always`, or `never` | `ask` |
+| `hosts` | How to reach each machine, by Tailscale host name: `{ "pc": { "ssh": "goon" } }`. `auto` uses Tailscale SSH when that machine runs it, else `ssh <host name>`; `tailscale` forces Tailscale SSH; anything else is an ssh destination | `auto` |
+
+The first two can also be changed in the dialog. Tailscale SSH servers run only on Linux and the
+open-source macOS `tailscaled` ([Tailscale SSH](https://tailscale.com/kb/1193/ssh)); Windows and
+the macOS Tailscale app need OpenSSH with key login. A revive goes to one open oc window on the
+other machine; with none open, the mirror still happens and the revive is skipped.
+
+> [!CAUTION]
+> `overwrite` discards the other machine's uncommitted changes. If the other machine has commits
+> this one lacks, the dialog asks before dropping them from its branch (git's reflog still has them).
