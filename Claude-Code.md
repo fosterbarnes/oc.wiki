@@ -70,7 +70,8 @@ the login with the most 5-hour usage left, as last read by the sidebar. Logins a
 `claudeFailover`. Subagents, and agents without the question tool, always switch automatically.
 
 **Switch Claude account** in `ctrl+o` picks a login by hand for every chat, and **Switch Claude
-account (this session)** for the open chat only. These, and **Claude account failover**, show only
+account (this session)** for the open chat only; on Home it applies to the next chat you start from
+the prompt. These, and **Claude account failover**, show only
 with two or more `accounts`. When `accounts` is unset, the login is `CLAUDE_CONFIG_DIR` when set,
 else `~/.claude`. The choice applies at once to new chats and subagents; a chat
 that is mid-turn or has background jobs running finishes that work on its current login and moves
