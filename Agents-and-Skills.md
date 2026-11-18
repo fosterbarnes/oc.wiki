@@ -90,26 +90,61 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 - Not hot reloaded: files a `{file:...}` prompt points to, `agent` blocks in `opencode.jsonc`, and
   a config folder that did not exist when oc started. Use `/reload` for those.
 
+### Reasoning levels
+
+One subagent entry can offer several reasoning levels (the model's variants) instead of one entry
+per level. List them under `reasoning`, each `on`, `off`, or `manual`:
+
+```yaml
+---
+mode: subagent
+agents:
+  reviewer:
+    model: openai/gpt-6.1-sol
+    reasoning: { low: on, medium: on, high: manual }
+    description: Code review.
+---
+```
+
+- Agents see `- reviewer: reasoning low|medium. Code review.` and call it as
+  `subagent_type: "reviewer:low"`. A level is required; calling `reviewer` alone fails with the
+  list of valid calls.
+- `manual` levels are not listed to agents but work when named, for example when you ask for
+  `reviewer:high`. `off` (or leaving the level out) refuses it.
+- A level the model does not publish is refused. An entry with `reasoning` needs a `model` and
+  cannot also set `variant`; a name cannot contain `:`. Either mistake rejects the file, and oc keeps
+  serving its last good version.
+- The same `<agent>:<level>` form works in a command's `agent:` (with `subtask: true`), in
+  `default_subagent`, and in a typed `@reviewer:high` mention. The level sets that call's variant; it
+  cannot be combined with the task tool's `model` override.
+- Session switches, `task` permission rules, and `task_id` resumes go by the agent name, so
+  switching `reviewer` off blocks every level. A resume may use a different level.
+- The older `variants:` list in agent files is no longer supported.
+
 ## Managing subagents
 
-Open `/viewSub` to list subagents, grouped by provider, then model, with each entry's effort on the right.
-The built-in `general` and `explore` agents come first under **Native**: **Enter** on one picks a
-new model, then a reasoning effort (**Auto** lets each task call choose). **Enter** on any other
-entry copies its name. Choose **Add subagent…** or press **Ctrl+A**, select a model, and select one
-or more efforts if available. **No effort** uses the provider default. For a Claude Code model
-with two or more Claude logins, pick the login the entry prefers, or **No preference**. Then edit
-the suggested name. Multiple efforts create separate entries with effort suffixes.
+Open `/viewSub` to list subagents, grouped by provider, then model. An entry with reasoning levels
+shows its `on` levels on the right, `manual` ones and a pinned Claude login dimmed. The built-in
+`general` and `explore` agents come first under **Native**: **Enter** on one picks a new model,
+then a reasoning effort (**Auto** lets each task call choose). **Enter** on an entry with reasoning
+levels lists the model's levels; **Enter** on a level cycles it off → on → manual and saves at
+once. **Enter** on any other entry copies its name. Choose **Add subagent…** or press **Ctrl+A**,
+select a model, and select its levels; this creates one entry with those levels on (`xhigh` and
+`max` start as manual). For a Claude Code model with two or more Claude logins, pick the login the
+entry prefers, or **No preference**. Then edit the suggested name.
 
 Press **Ctrl+D** twice on a selected entry to delete it. This shortcut works only in the
-Subagents dialog and only for names in its writable agent file. The list refreshes after
+Subagents dialog and only for entries in an editable agent file. The list refreshes after
 adding or deleting. Keys are in the
 [keybind list](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md).
 
-**Subagent agent** (`/defaultSubagent`) in the oc palette sets `default_subagent`, and
+**Subagent agent** (`/defaultSubagent`) in the oc palette sets `default_subagent` (one choice per
+`on` level for entries with reasoning levels), and
 **Subagent model** (`/defaultSubagentModel`) changes that agent's model.
 
-The default writable file is `~/.config/opencode/agents/sub/general.md`. The `subagentFile`
-setting in `opencode.jsonc` can select another existing agent file. Keep that file under a loaded
+New entries go to `~/.config/opencode/agents/sub/general.md`; the `subagentFile` setting in
+`opencode.jsonc` can select another existing agent file. Toggling or deleting edits whichever agent
+file defines the entry. Keep that file under a loaded
 `agents/` directory so its entries are discovered and hot reloaded. Edits preserve comments and
 the Markdown body; malformed YAML or unsupported mapping layouts are rejected without writing.
 
@@ -215,7 +250,7 @@ Set these in `opencode.jsonc`:
 |---|---|---|---|
 | `agent.<name>.tab_order` | Finite number | Unset; alphabetical after numbered agents | Sets an agent's position in agent cycling (`shift+tab` in the oc layout, `tab` in opencode). The default agent stays first. |
 | `agent.<name>.display_name` | String | Title-cased agent name | Sets the readable agent label shown in the TUI. |
-| `default_subagent` | Existing agent name | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
+| `default_subagent` | Existing agent name, or `<agent>:<level>` for an agent with reasoning levels | Unset | Chooses the child agent when a task does not specify `subagent_type`. |
 | `instructionsByModel` | Map of `provider/model` glob patterns to arrays of paths/URLs or `{ "base": "..." }` | `{}` | Adds matching model instructions and can replace the built-in model prompt with a matching base file. |
 | `agent.<name>.forceModel` or `agent.<name>.options.forceModel` | Claude model name | Unset | Overrides the Claude model for this agent unless it pins a full provider/model identifier. |
 | `agent.<name>.reasoningEffort` or `agent.<name>.options.reasoningEffort` | `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | Inherited effort | Gives a Claude agent its own reasoning effort instead of the caller's effort. |
