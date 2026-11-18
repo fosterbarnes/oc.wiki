@@ -21,6 +21,14 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 - **Labels:** the `/` menu marks where each entry comes from: `:(oc)`, `:(command)`, `:(mcp)`,
   `:(skill)`. A command wins over a skill with the same name.
 - **Favorites:** `ctrl+f` in the `/` menu pins an entry to the top of the empty search.
+- **Menu order while typing:** an exact command name comes first, then an exact alias, then the
+  entry you last picked for the same text (pick `/revive` after typing `/re` once and `/re` keeps
+  offering it first), then fuzzy matches. When entries appear or vanish while you type nothing new,
+  the highlight stays on the same entry.
+- **Aliases:** `aliases: [push]` in a command file's frontmatter puts that command first when you
+  type `/push` in the menu. Aliases work only through the menu: pressing Enter on the highlighted
+  entry inserts the real name. `/push some text` sent without picking from the menu is not a
+  command.
 - **One command:** put it anywhere in the message; all your text is its request.
 - **Several commands run in order:** a message with two or more commands is split into steps that
   go through the queue, one turn each, each under its own rules only (rules never merge). Text
