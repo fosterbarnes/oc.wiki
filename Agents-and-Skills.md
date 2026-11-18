@@ -26,9 +26,10 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
   offering it first), then fuzzy matches. When entries appear or vanish while you type nothing new,
   the highlight stays on the same entry.
 - **Aliases:** `aliases: [push]` in a command file's frontmatter puts that command first when you
-  type `/push` in the menu. Aliases work only through the menu: pressing Enter on the highlighted
-  entry inserts the real name. `/push some text` sent without picking from the menu is not a
-  command.
+  type `/push` in the menu, and a typed `/push` anywhere in a message runs it like its real name,
+  including queued prompts (`alt+enter`) and messages with several commands. Aliases match exactly.
+  A real command name wins over another command's alias, and two commands sharing an alias give it
+  to the first one listed. `oc run` and ACP editors still need the real name.
 - **One command:** put it anywhere in the message; all your text is its request.
 - **Several commands run in order:** a message with two or more commands is split into steps that
   go through the queue, one turn each, each under its own rules only (rules never merge). Text
