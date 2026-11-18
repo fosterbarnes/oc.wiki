@@ -42,8 +42,8 @@ a hash means the push did not finish.
 
 **Push session auto-delete** in `ctrl+o` (`/pushAutoDelete`, off by default) deletes a session after
 a successful push once you leave it. Only sessions whose first message was a push command qualify;
-running one in the middle of other work keeps the session. The agent flags the session only when its commit reached the upstream
-branch. Pinned
+running one in the middle of other work keeps the session. oc flags the session only when its commit reached the upstream
+branch and the push command is still its only prompt. Pinned
 sessions, sessions open in another oc window, and sessions you prompted again after the push are
 kept. Sessions left by closing oc are deleted the next time oc starts with the setting on, or when
 you turn it on.
