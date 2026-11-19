@@ -196,7 +196,8 @@ off, or 2 to 10 rows (default 4).
   `cua_takeover`, and `cua_raw`, with no MCP server entry. oc starts one driver process when an agent
   first uses them and stops it after 10 idle minutes. Input goes to app windows in the background
   without stealing focus. The `cua` permission asks before foreground input, closing an app oc did
-  not launch, file uploads and downloads, reading the clipboard, or capturing the whole screen.
+  not launch, file uploads and downloads, or capturing the whole screen. Reading the clipboard is
+  blocked: oc reads it only when you paste.
   `cua_takeover` asks once to allow foreground input for a set number of minutes, for when you step
   away. Set `CUA_DRIVER_PATH` if the driver is not on PATH or in its default install folder. For
   Claude models, add the eight names to `proxyOpencodeTools`.
