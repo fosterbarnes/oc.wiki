@@ -117,30 +117,43 @@ step sets this key (**No preference** leaves it out).
 ### API credit rollover
 
 A Claude Console API key, such as the monthly API credit that comes with Max, Ultra, and Team
-plans, can be a last resort for when every login is at its limit. Save the key in a file of its
-own (never in the config file itself), for example `~/.config/opencode/secrets/claudeCredit.key`,
-then add `apiAccount` to the `claude-code` provider options and run `/revive`:
+plans, can be one more Claude account. It runs the same Claude Code with the same tools, settings,
+and skills as your logins; only the billing differs. Add `apiAccount` to the `claude-code`
+provider options and run `/revive`. The simplest way keeps the key in the OS keychain (macOS
+Keychain, Windows Credential Manager):
 
 ```jsonc
-"apiAccount": { "apiKey": "{file:~/.config/opencode/secrets/claudeCredit.key}" }
+"apiAccount": { "keychain": true }
 ```
 
-`{env:NAME}` works too, but oc only sees an environment variable set after it started once every oc
-process and terminal has been closed: `/revive` and the background server keep the old
-environment.
+Then run **Set Claude API key** in `ctrl+o` and paste the key. Or keep it in a file of its own
+(never in the config file itself): `"apiAccount": { "apiKey": "{file:~/.config/opencode/secrets/claudeCredit.key}" }`.
+`{env:NAME}` works too, but oc only sees a variable set after every oc process and terminal has
+been closed. Name it like a login in `oc.json` `claudeAccountNames` (`"~/.claudeApi": "Team API"`).
 
 The key gets its own folder, `~/.claudeApi` (`dir` sets another), linked to `~/.claude` like an
-added account. It runs the same Claude Code with the same tools, settings, and skills; only the
-billing differs. When a turn hits the limit and every login is limited, oc asks
-**Continue on API credits?** in that turn. **Use API credits** keeps that chat on the key until any
-login resets, then the chat goes back to it on its next turn. **Stop** waits for the reset as usual.
-Other chats ask for themselves. Subagents never use the key on their own.
+added account. Don't list that folder in `accounts`. You can use it in these places; every picker
+marks it **bills API credits**:
 
-**Claude API credit rollover** in `ctrl+o` (shown only with `apiAccount` set) changes this: **Ask**
-(the default), **Always** (no question), or **Off**. It is saved in `oc.json` as
-`claudeApiRollover`. When the credit runs out, the turn ends with **API credits used up** and the
-chat waits for a login to reset. Credits expire monthly. Turn off auto-reload, or set a spend
-limit, in the Console if you never want to pay past the included credit.
+- **Switch Claude account**: every new or unpinned chat uses it, after a confirm. When the credit
+  runs out, oc goes back to your best login.
+- **Switch Claude account (this session)**: this chat only. On Home it picks the account for the
+  next chat.
+- An agent's `claudeAccount: "~/.claudeApi"`.
+- As a last resort: when a turn hits the limit and every login is limited, oc asks
+  **Continue on API credits?** in that turn. **Use API credits** keeps that chat on the key until
+  any login resets. **Stop** waits for the reset. Subagents never use the key on their own.
+
+**Claude API credit rollover** in `ctrl+o` (shown only with `apiAccount` set) changes the last
+resort: **Ask** (the default), **Always** (no question), or **Off**. It is saved in `oc.json` as
+`claudeApiRollover`.
+
+When a login refuses only one model (for example a model that needs extra usage your organization
+turned off), oc sets that model aside on that login and tries your other logins, then the
+rollover. Other models keep using the login.
+
+Credits expire monthly. Turn off auto-reload, or set a spend limit, in the Console if you never
+want to pay past the included credit.
 
 ## Schedule Claude warm-up (beta)
 
@@ -298,7 +311,7 @@ Set these under `provider.claude-code.options` in `opencode.jsonc`.
 | `mcpConfig` | String or array of strings | Unset | Supplies additional MCP configuration to the Claude provider. |
 | `strictMcpConfig` | Boolean | Unset for ordinary turns; forced true for command and text-only turns | Restricts Claude to the supplied MCP configuration. |
 | `proxyTools` | Case-insensitive names: `task`, `task_batch`, `task_cancel`, `question`, `session_tail`, `run_after_turn`, `time`, `schedule_prompt`, `schedule_list`, `schedule_cancel`, `schedule` | `Task`, `run_after_turn`, `time`, `schedule` | Exposes selected oc tools through Claude's proxy. `Task` also adds `task_batch` and `task_cancel`; `schedule` adds `schedule_prompt`, `schedule_list`, and `schedule_cancel`. |
-| `apiAccount` | Object: `apiKey` (required), `dir` | Unset; `dir` defaults to `~/.claudeApi` | Adds a Claude Console API key as a last-resort account. See [API credit rollover](#api-credit-rollover). |
+| `apiAccount` | Object: `apiKey` or `keychain: true`, `dir` | Unset; `dir` defaults to `~/.claudeApi` | Adds a Claude Console API key as an account you can pick globally, per chat, or per agent, and as a last resort. See [API credit rollover](#api-credit-rollover). |
 | `claudeSettings` | Object of Claude Code `settings.json` keys | Unset | Applies these settings to every Claude process, whichever pooled account runs it (for example `{ "autoCompactEnabled": true }`). Takes effect when Claude's process next starts. oc logs a warning at startup when pooled accounts disagree on a key this does not pin. |
 | `proxyOpencodeTools` | Array of oc registry tool names, matched case-insensitively | Empty/unset | Forwards additional named oc tools (for example `clipboard`) through the proxy using the calling agent's permissions. `jev_*` entries are skipped quietly while no Jev key is set, and `cua_*` entries while cua-driver is not installed. |
 | `stripContextReminders` | Boolean | `false` | Removes DCP reminder blocks when no reachable compress proxy needs them. |
