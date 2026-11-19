@@ -69,6 +69,12 @@ pwsh -NoProfile -File ./.scripts/install.ps1 -NoBuild
 `oc` and `occ` install to `~/.local/bin`; keep that folder on PATH. See
 [docs/dev/macos.md](https://github.com/fosterbarnes/oc/blob/main/docs/dev/macos.md).
 
+**One-time signing setup (macOS only, once per Mac):** without it, each new build asks for your
+Keychain password again (for example for the Claude API credit key), even after **Always
+Allow**. Create a code signing certificate named `oc local signing` and trust it; builds then sign
+with it and keep that permission. Windows needs nothing. Steps:
+[docs/dev/macos.md, Stable signing](https://github.com/fosterbarnes/oc/blob/main/docs/dev/macos.md).
+
 ## Windows integration
 
 - **Terminal tab:** the title starts with `■` in the active agent's color, and busy, idle, and
