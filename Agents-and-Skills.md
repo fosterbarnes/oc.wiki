@@ -210,7 +210,9 @@ off, or 2 to 10 rows (default 4).
   its path. Clicking an `[Image N]` chip in the prompt opens a preview dialog with the image's name, size, and dimensions, and the image itself
   in terminals that support Kitty graphics or Sixel. **Enable image paste preview** in `ctrl+o`
   (`/imagePreview`) also opens it on every paste. **Clear saved images** in `ctrl+o` empties that
-  folder.
+  folder. Images also paste into a question's **Type your own answer** and **dismiss with message**
+  fields: the field shows `[Image N]`, and the agent gets the saved path with your answer. Other
+  text fields show a toast instead.
 - **Background shell:** `bash` takes `background: true` to start a job that keeps running.
   `bgStatus` and `bgKill` manage it. It uses the normal `bash` approval. Details are on
   [Sessions](Sessions#background-shell).
