@@ -102,7 +102,10 @@ reorder favorites inside their category; at the top or bottom edge the favorite 
 neighboring category (or out to uncategorized), so you can also fill a category without the
 picker. **Esc** returns to the previous menu.
 
-Names, category order, colors, assignments, and favorite order are saved in the TUI state's `model.json`.
-Existing favorites start without a category. Removing or hiding a favorite clears its category
+Names, category order, colors, assignments, favorite order, and hidden models are saved in `tui.json`
+(keys `model_favorites`, `model_favorite_categories`, `model_favorite_category_colors`, `model_hidden`),
+so they export and sync with your other settings ([Configuration](Configuration#moving-settings-between-machines)).
+Recently used models and reasoning levels stay per machine in the TUI state's `model.json`.
+Favorites you had in `model.json` move to `tui.json` the first time oc starts. Existing favorites start without a category. Removing or hiding a favorite clears its category
 assignment. Favorite cycling keeps following the saved favorite list; categories group the menu
 without changing the current model or selecting one.

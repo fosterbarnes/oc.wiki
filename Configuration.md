@@ -144,13 +144,16 @@ oc treats these as items you can export, import, and sync:
 - Files in `~/.config/opencode` (and `~/.opencode`): skills, `commands`, `agents`, `themes`,
   `prompts`, top-level `.md` instructions, and code in `tool`, `plugins`, and `scripts`.
 - Settings, one key at a time: each `opencode.jsonc` key (each agent, command, MCP server, and
-  provider separately), `tui.json` keys, and `oc.json` preferences. Comments in your files are kept.
+  provider separately), `tui.json` keys (including favorite and hidden models), and `oc.json`
+  preferences. Comments in your files are kept.
 - Paths under one machine's home folder become the other machine's (`C:\Users\you\...` becomes
   `/Users/you/...`).
 
 Never included: sign-ins (`auth.json`), sessions, machine settings in `oc.json` (`homeDir`,
-`ocDir`, `server`, `revive`, `executable`, `sync`), `.env`, `.pem`, and `.key` files, and inline
-API keys or tokens in settings. Each machine keeps its own value for a hidden key. `{env:...}` and
+`ocDir`, `server`, `revive`, `executable`, `sync`), recently used models (`model.json`), `.env`,
+`.pem`, and `.key` files, and API keys or tokens in settings (inline or top-level; they are
+redacted). Files are copied as they are, so keep secrets out of them. Each machine keeps its own
+value for a hidden key. `{env:...}` and
 `{file:...}` references are copied as written. Backup copies are skipped: files ending in `.bak`,
 `.bak-<anything>`, `.orig`, or `~`.
 
