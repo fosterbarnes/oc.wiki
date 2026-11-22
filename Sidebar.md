@@ -21,7 +21,7 @@ Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
 - **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one entry per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token); `«` marks the account this session runs on. Two layouts, switched with **Layout: grouped / table** in the Usage menu: **grouped** (default) puts each account's renewal on its name line, then one line per window (`5h`, `wk`, `mo`) with a bar and a short reset time (the clock today, the weekday this week, else the date); **table** gives each Claude account and Codex one line under shared `5h` / `week` / `renew` columns, drops the renew and reset columns when the sidebar is too narrow, and shows other providers below it in the grouped style. Usage turns yellow at 80% and red at 95%. Stale numbers are dimmed; the Usage menu shows how old each reading is. Click **Usage** (or **Show usage** in `ctrl+o`) for used and remaining percent and full reset dates. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)). See [Usage calendar](#usage-calendar).
+- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one entry per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token); `«` marks the account this session runs on. Until you pick providers, the sidebar shows only the ones you are signed in to. Two layouts, set with `usageLayout` in [Sidebar settings](#sidebar-settings): **grouped** (default) puts each account's renewal on its name line, then one line per window (`5h`, `wk`, `mo`) with a bar and a short reset time (the clock today, the weekday this week, else the date); **table** gives each Claude account and Codex one line under shared `5h` / `week` / `renew` columns, drops the renew and reset columns when the sidebar is too narrow, and shows other providers below it in the grouped style. Usage turns yellow at 80% and red at 95%. Stale numbers are dimmed; hover for their age. Click **Usage** to collapse or expand the section. If Cursor shows `sign in`, click it to paste a Cursor session cookie. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Blank lines between providers are set with `usageSpacing`. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting).
@@ -34,9 +34,6 @@ Top to bottom:
 
 Choices you make in the sidebar are saved for you; see [Sidebar settings](#sidebar-settings) to edit
 them by hand.
-
-In a session, open `ctrl+o` and choose **Show usage** under **Claude**
-to open the same Usage menu without clicking the sidebar.
 
 ## Plan renewal lines
 
@@ -52,21 +49,9 @@ Where the date comes from:
   assumed monthly. It is marked `~` because an annual plan or a plan change makes it wrong.
 - **Cursor:** the end of the billing cycle Cursor reports.
 
-To fix a wrong or missing date, select the provider's **Plan** row in the Usage menu, then **Set
-renewal date**: a day of the month, or an end date as `YYYY-MM-DD` for a cancelled plan. Your date
-replaces the automatic one until you choose **Clear renewal date** there.
-
-## Usage calendar
-
-**Usage calendar** in the Usage menu lists upcoming resets
-for every shown provider and Claude account, grouped by day, with a count per day for the next week
-at the top. Each window shows only its next known reset: a 5-hour window that has not started has
-none. Cursor's billing cycle end is listed as its renewal, and Codex and Claude plan renewals are
-listed too.
-
-For any other subscription, add it under **Subscription dates**: a name, then either a day of the
-month (renews monthly; short months use their last day) or an end date as `YYYY-MM-DD`. An ended
-subscription stays listed for a week. Select an entry to remove it.
+To fix a wrong or missing date, add an entry with that `provider` to `usageSubscriptions` in
+[Sidebar settings](#sidebar-settings): a day of the month, or an end date as `YYYY-MM-DD` for a
+cancelled plan. Your date replaces the automatic one until you remove the entry.
 
 ## Script runner
 
@@ -87,7 +72,7 @@ zsh/bash), so either default works.
 ## Sidebar settings
 
 Settings are in `sidebar.json` in oc's config folder (`%USERPROFILE%\.config\opencode\sidebar.json`;
-macOS `~/.config/opencode/sidebar.json`). The script and usage menus write it for you; the MCP
+macOS `~/.config/opencode/sidebar.json`). The script menu and `Configure usage providers` write it for you; the MCP
 and LSP switches are set only here. Pins, favorites, and file roots are saved per project in
 `.local\state\opencode\sidebar` under your user folder, never in the project. A Cursor usage token
 you paste is kept in its own owner-only `cursor-session` file in oc's data folder
@@ -98,9 +83,9 @@ you paste is kept in its own owner-only `cursor-session` file in oc's data folde
 | `visibility.showMcp` | Boolean | `true` | Shows the MCP section. |
 | `visibility.showLsp` | Boolean | `true` | Shows the LSP section. |
 | `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | Unset: every provider with a login | Selects the provider usage meters shown. |
-| `usageSpacing` | Boolean | `false` | Adds a blank line between usage provider groups. |
-| `usageLayout` | `grouped`, `table` | `grouped` | Sidebar Usage layout; also set with **Layout** in the Usage menu. |
-| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`, `cursor`) and `"account"` (Claude config folder) | `[]` | Subscription dates shown in the usage calendar. With `provider`, the date overrides that plan line. |
+| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`, `cursor`) and `"account"` (Claude config folder) | `[]` | Manual plan dates. An entry with `provider` (and `account` for one Claude login) overrides that plan line; entries without `provider` are ignored. |
+| `usageLayout` | `grouped`, `table` | `grouped` | `grouped`: a name line, then one line per window with a bar. `table`: one line per Claude account and Codex under shared columns. |
+| `usageSpacing` | Boolean | `false` | Puts a blank line between providers in the Usage section. |
 | `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
 | `scripts.shell.args` | Array of strings | `-NoLogo`, `-NoExit`, `-Command` | Sets shell arguments before a package-script command. |
 | `scripts.terminal` | `native`, `wezterm-tab`, `wezterm-window`, `wezterm-horizontal`, `wezterm-vertical` | `native` | Chooses where scripts open. |
