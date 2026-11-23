@@ -2,7 +2,15 @@ oc runs the Claude Code CLI installed on your machine, signed in with your own a
 Code keeps its own system prompt, built-in tools, transcript, and `/compact`. oc streams the
 replies into the session, and the context % updates while a turn is still running.
 
-- **Skills:** oc's skills load as native Claude Code skills. An agent or command that denies
+- **Instructions:** Claude Code loads `~/.claude/CLAUDE.md` and the project's `AGENTS.md` itself.
+  oc adds the rest when Claude's process starts: its global `AGENTS.md`, other `instructions`
+  files, and text from system-prompt plugins. Changes apply when that process next starts.
+- **Permissions:** on Claude Code 2.1.317 or newer, oc checks each of Claude's built-in tool calls
+  against the active agent and command rules, including patterns and `ask`. If oc cannot answer,
+  the call is blocked. A rule checks the call itself, not what an allowed script does later, so a
+  read-only command needs no shell or a short shell allowlist.
+- **Skills:** oc's skills load as native Claude Code skills. If `~/.claude/skills` has a different
+  skill with the same name, oc's stays available as `oc:<name>`. An agent or command that denies
   `skill` turns Claude's `Skill` off too.
 - **oc tools:** oc offers some of its own tools to Claude through the `proxyTools` setting. The
   default is subagents (`Task`), `run_after_turn`, `time`, and `schedule`; add `Question` for
