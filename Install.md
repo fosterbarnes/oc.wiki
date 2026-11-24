@@ -77,7 +77,7 @@ with it and keep that permission. Windows needs nothing. Steps:
 
 ## Windows integration
 
-- **Terminal tab:** the title starts with `■` in the active agent's color, and busy, idle, and
+- **Terminal tab:** the title starts with `■` (`⦿` in native `opencode`) in the active agent's color, and busy, idle, and
   error states show as tab progress where the terminal supports it. WezTerm colors the square
   through the tab-title snippet in
   [docs/wezterm.md](https://github.com/fosterbarnes/oc/blob/main/docs/wezterm.md).

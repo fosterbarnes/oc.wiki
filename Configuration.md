@@ -29,7 +29,6 @@ may require editing the file directly.
 | `server.hostname` | `127.0.0.1`, `localhost`, or `::1` | `127.0.0.1` | Selects the resident server's loopback address. |
 | `server.port` | Number | `4096` | Selects the resident server's port. |
 | `server.startAtLogin` | Boolean | `false` | Stores the sign-in startup preference (Windows Run entry or macOS LaunchAgent). Use the palette or `oc config set serverStartAtLogin true/false` to register or remove startup, rather than editing this field alone. The old `server.startOnWindowsUserStart` is still read and is replaced on the next save. |
-| `revive.path` | Executable or `.ps1` path | Unset | Replaces the built-in `/revive-no-install` action with the configured program. |
 | `revive.launcher` | `oc` or `occ` | `occ` | Reopens Home with `oc` or the most recent session with `occ` after a resident revive. |
 | `revive.build` | `false` or `{ "source": "<absolute-folder>" }` | Unset; first `/revive` asks for a source choice | Saves whether revive builds and installs from a source folder or only restarts. |
 | `revive.build.source` | Absolute source directory | No default inside the object | Selects the oc checkout whose `src` workspace revive installs dependencies and builds. |
@@ -150,7 +149,8 @@ oc treats these as items you can export, import, and sync:
   `/Users/you/...`).
 
 Never included: sign-ins (`auth.json`), sessions, machine settings in `oc.json` (`homeDir`,
-`ocDir`, `server`, `revive`, `executable`, `sync`), recently used models (`model.json`), `.env`,
+`ocDir`, `server`, `revive`, `executable`, `sync`, `allowImport`, `mirror`,
+`claudeAccountNames`), recently used models (`model.json`), `.env`,
 `.pem`, and `.key` files, and API keys or tokens in settings (inline or top-level; they are
 redacted). Files are copied as they are, so keep secrets out of them. Each machine keeps its own
 value for a hidden key. `{env:...}` and
@@ -159,7 +159,7 @@ value for a hidden key. `{env:...}` and
 
 Pickers show items as a tree: type, then folder (or settings key), then item. `enter` toggles a
 row and everything under it (`[x]` all, `[-]` some, `[ ]` none). **Tag** rows at the bottom group
-items across types: **Windows-only** (`.ps1`, `.bat`, `.cmd`, `.exe`, Windows paths),
+items across types: **Windows-only** (`.ps1`, `.psm1`, `.bat`, `.cmd`, `.exe`, Windows paths),
 **Mac/Linux-only** (`.sh`, `.bash`, `.zsh`), and **Local MCP servers**. Tags come from file
 extensions and paths, so a script that only runs on one OS without such a sign is not tagged.
 

@@ -16,8 +16,8 @@ and https://www.theregister.com/software/2026/02/20/anthropic-clarifies-ban-on-t
 For chat, oc runs the official, unmodified Claude Code CLI, which you sign in to through
 Anthropic's own login. Anthropic's Claude Code terms describe signing in to the unmodified Claude
 Code CLI with your own subscription as allowed, and forbid third-party apps that use subscription
-credentials directly. One exception to be aware of: the optional Claude usage meter in the sidebar
-(off by default) reads the CLI's saved token to fetch your usage numbers. The Cursor provider talks
+credentials directly. One exception to be aware of: the Claude usage meter in the sidebar
+(shown when the CLI is signed in) reads the CLI's saved token to fetch your usage numbers. The Cursor provider talks
 to Cursor's service in an unofficial way. oc is not affiliated with Anthropic, Cursor, or OpenAI;
 you are responsible for following each provider's terms.
 

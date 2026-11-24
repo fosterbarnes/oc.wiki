@@ -49,7 +49,7 @@ On a Mac the oc layout uses `cmd` instead of `ctrl` for its shortcuts: `cmd+o` o
 `cmd+p` all commands, `cmd+m` models, `cmd+s` sessions, `cmd+n` new session, `cmd+d` variant, and
 the list and dialog keys on this page (`cmd+f` pin, `cmd+r` rename, `cmd+g`, `cmd+h`, and so on).
 Terminal and typing keys stay on `ctrl`: the `ctrl+x` leader, `ctrl+c`, `ctrl+z`, prompt editing
-(`ctrl+a`, `ctrl+e`, `ctrl+k`, `ctrl+w`), `ctrl+p` / `ctrl+n` in lists, and message scrolling. Key
+(`ctrl+e`, `ctrl+k`, `ctrl+w`), `ctrl+a` select-all (`cmd+a` too), `ctrl+p` / `ctrl+n` in lists, and message scrolling. Key
 hints in oc show `cmd`. `cmd+q` quits the terminal, so queueing (and send-and-stay on Home) uses
 `cmd+alt+q` (Cmd+Option+Q, left Option); `alt+q` still works. Every macOS key is in the "oc (macOS)"
 column of [docs/keybinds.md](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md). Your

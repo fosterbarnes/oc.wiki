@@ -147,7 +147,8 @@ chain reaches the front, the oc window that has the session open runs it, and th
 "Paused by a revive chain" until the chain finishes. Prompts queued behind it then run, even after
 its revive. If no oc window has the session open, the chain and everything behind it wait.
 
-The queue manager edits, cancels, and resumes entries. `ctrl+d` cancels the selected entry. The
+The queue manager edits, cancels, and resumes entries. `ctrl+d` marks the selected entry red, and
+`ctrl+d` again cancels it. The
 manager has no key by default; see [Keybinds](Keybinds#keys). A due auto-resume waits while the
 queue has unscheduled entries.
 

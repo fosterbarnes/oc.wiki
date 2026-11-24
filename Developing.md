@@ -15,7 +15,7 @@ these and the rest of the build tools (see [Install](Install#setup-exe)). On mac
 [Install](Install#macos).
 
 The version is in `src/.version/version`, the next commit message in
-`docs/buildNotes/buildNotes.txt`, and the development history in `docs/buildNotes/buildNotes.md`.
+`buildNotes.txt` at the repo root, and the development history in `docs/buildNotes/buildNotes.md`.
 
 ## Mirror your oc source to another machine (beta)
 
@@ -43,7 +43,8 @@ same branch, and ssh access from this machine. Settings live in `oc.json` under 
 The first two can also be changed in the dialog. Tailscale SSH servers run only on Linux and the
 open-source macOS `tailscaled` ([Tailscale SSH](https://tailscale.com/kb/1193/ssh)); Windows and
 the macOS Tailscale app need OpenSSH with key login. A revive goes to one open oc window on the
-other machine; with none open, the mirror still happens and the revive is skipped.
+other machine; with none open, oc builds there and, if its server is idle, installs and restarts
+the server.
 
 > [!CAUTION]
 > `overwrite` discards the other machine's uncommitted changes. If the other machine has commits

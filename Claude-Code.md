@@ -73,8 +73,8 @@ List Claude config folders in `accounts` and oc treats them as one account:
 A chat stays on one login until Claude rejects a request for usage, then continues the same turn on
 the login with the most 5-hour usage left, as last read by the sidebar. Logins already at 100%
 (5-hour or weekly) are skipped. **Claude account failover** in `ctrl+o` changes this: **Auto**
-(the default) switches as above, **Ask** asks in the running turn which login to continue on, or
-**Stop** to end the turn so auto-resume can wake it after the reset. It is saved in `oc.json` as
+(the default) switches as above, and **Ask** asks in the running turn which login to continue on,
+with a **Stop** answer that ends the turn so auto-resume can wake it after the reset. It is saved in `oc.json` as
 `claudeFailover`. Subagents, and agents without the question tool, always switch automatically.
 
 **Switch Claude account** in `ctrl+o` picks a login by hand for every chat, and **Switch Claude
@@ -175,28 +175,30 @@ If the CLI is missing, no connected-account warm-up entries appear.
 
 ### Palette entries
 
-With at least one connected subscription login, `ctrl+o` under **Claude**
-lists one entry per login:
+`ctrl+o` under **Claude** lists one entry per account:
 
 ```text
-Schedule Claude warm-up: claude1
-Schedule Claude warm-up: claude2
+Schedule Claude warm-up: Pro
+Schedule Claude warm-up: you@example.com
 ```
 
-Labels come from the global account pool. If two folders share a basename, the parent path is
-shown so you can tell them apart. With no connected logins, there is no warm-up entry.
+Each label is the account's saved name, else its email. Accounts signed in on this machine come
+first, then other accounts in your shared settings, so an account with no login here can still
+have an entry.
 
 Esc in the schedule editor returns to the menu that opened it. Esc from a times or preset
 screen returns to the schedule editor first. Returning restores the highlighted item and
 search text, so you land on the row that opened the screen you just left.
 
-Signing out hides that account's entry and leaves its saved schedule dormant. Signing back into
-the same configured account folder restores it. A temporary status-probe error keeps the last
-known account list and displays the error.
+Signing out keeps the account's entry and schedule. Its editor shows **Not signed in here:
+another machine sends it**, and only a machine where the account is signed in sends its greetings;
+if several are, one of them sends each slot. A temporary status-probe error keeps the last known
+account list and displays the error.
 
-Schedules are **machine-global**. They follow the global `accounts` list in `opencode.jsonc`
-only. A project file that overrides `provider.claude-code` for that project does **not** schedule
-background warm-ups for that override.
+Schedules sync with the rest of `oc.json`. Which logins count as signed in here comes from the
+global `accounts` list in `opencode.jsonc` only. A project file that overrides
+`provider.claude-code` for that project does **not** schedule background warm-ups for that
+override.
 
 ### Defaults and schedule shape
 
@@ -248,11 +250,12 @@ attempt only: time plus outcome, or **No attempts yet**. There is no run history
 
 ### If the schedule file is damaged
 
-Schedules are stored in `~/.local/share/opencode/claude-code/warmup.json`. If one account's
-entry cannot be read, that account shows as not configured, the editor names it, and the other
-accounts keep running; saving that account's schedule replaces the entry. If the whole file
-cannot be read, warm-ups stop and the editor shows the error; saving any schedule starts a new
-file and keeps the old one beside it as `warmup.json.bad`.
+Schedules are stored in `oc.json` under `claudeAccounts`, keyed by account email. If one
+account's schedule there is invalid, that account shows as not configured with no warning, and
+the other accounts keep running; saving a valid schedule replaces it. If `oc.json` cannot be
+read, fix that file first. The last attempt and claimed slots are kept in
+`~/.local/share/opencode/claude-code/warmup-state.json`; if that file is damaged, only that
+record is lost, not your schedules.
 
 ### When greetings run and what they skip
 
@@ -263,8 +266,9 @@ The server listener fires each due time while the server is running. You do not 
 | Resident `oc` (`oc` / `occ`) | Continue after you close every TUI while the server stays up |
 | Native `opencode` | Only while that `opencode` process is alive |
 
-If the PC sleeps, the server stops, or a tick is late by more than about a minute, missed slots
-are **skipped**. oc does not catch up with a burst of back-to-back greetings.
+If the PC sleeps, the server stops, or a tick is late by more than about a minute, oc catches up
+only the latest missed slot per account from the last five hours. It does not send a burst of
+back-to-back greetings.
 
 Each greeting is one small CLI call (Haiku, low effort, no tools, not stored as an oc session).
 A greeting can still run when a TUI is already open.

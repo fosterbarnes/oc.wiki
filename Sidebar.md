@@ -25,7 +25,7 @@ Top to bottom:
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting).
-- **Sub-agents:** the session's running and recently finished sub-agents. Click `[all]` beside the heading to show only running or only idle (done, failed, or stopped) ones. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab (**Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
+- **Sub-agents:** the session's running and recently finished sub-agents. Click `[all]` beside the heading to show only running or only idle (done, failed, or stopped) ones. Click one to open it, in this view or in a new WezTerm or Windows Terminal tab or a new Terminal.app window (needs the resident server; **Subagent tabs** in `ctrl+o`, or `subagent_tabs` in [Configuration](Configuration)).
 - **Todos** (from stock OpenCode). Off by default; turn on with **Todos** in `ctrl+o`.
 - **Scripts:** see [Script runner](#script-runner).
 - **Files:** a tree of the project, or any folder you set as the file root. Click a file to put its path in your prompt; right-click to also copy it. Search uses [Everything](https://www.voidtools.com/) (needs `es.exe` on PATH and Everything running).
@@ -57,17 +57,18 @@ cancelled plan. Your date replaces the automatic one until you remove the entry.
 
 The sidebar lists two kinds of scripts:
 
-- `package.json` scripts, run with the project's package manager (bun, pnpm, yarn, or npm, from the lock file).
-- Files in the project's `.scripts` folder, run by extension: PowerShell, sh, Bash, Zsh, Python, Node, TypeScript, cmd, Ruby, and PHP by default.
+- `package.json` scripts, run with the project's package manager (bun, pnpm, yarn, or npm, from `package.json`'s `packageManager` field, else the lock file).
+- Files in the `.scripts` folder of the file root (see **Files** above), run by extension: PowerShell, sh, Bash, Zsh, Python, Node, TypeScript, cmd, Ruby, and PHP by default.
 
 Click a script to run it. Right-click to paste it into your prompt and copy it. Pinned scripts (`*`)
 sort first.
 
 `Configure project scripts` sets the shell, which languages and extensions count (add your own), and
 where scripts open. In WezTerm or Windows Terminal they can open in a new tab, a new window, or a
-split; elsewhere they open in their own window. A new WezTerm pane runs WezTerm's default shell; on
-macOS and Linux oc waits for its prompt and types the command in that shell's syntax (PowerShell or
-zsh/bash), so either default works.
+split; elsewhere they open in their own window. A new WezTerm pane runs the script with `pwsh`
+directly. When `pwsh` is not found, or the command is only placed and not run, the pane runs
+WezTerm's default shell; on macOS and Linux oc waits for its prompt and types the command in that
+shell's syntax (PowerShell or zsh/bash), so either default works.
 
 ## Sidebar settings
 
