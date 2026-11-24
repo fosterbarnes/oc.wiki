@@ -76,7 +76,7 @@ These settings may be in global or project `opencode.jsonc`.
 | `agent.<name>.reasoningEffort` or `agent.<name>.options.reasoningEffort` | `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | Inherited effort | Gives a Claude agent its own reasoning effort instead of the caller's effort. |
 | `permission.session_complete` | `allow`, `ask`, or `deny` | `deny` before user/agent overrides | Controls whether the session-complete tool may mark the current session complete. |
 | `permission.session_failed` | `allow`, `ask`, or `deny` | `deny` before user/agent overrides | Controls whether the session-failed tool may mark the current session failed. |
-| `permission.run_after_turn` | `allow`, `ask`, `deny`, or executable-path pattern rules | General wildcard `allow` before overrides | Controls permission to queue an executable or script after the agent finishes its turn. |
+| `permission.run_after_turn` | `allow`, `ask`, `deny`, or executable-path pattern rules | General wildcard `allow` before overrides | Controls permission to queue an executable or script after the agent finishes its turn. One command per turn; a second call in the same turn is refused. |
 
 Claude Code provider options are on the [Claude Code](Claude-Code#claude-provider-options) page.
 
