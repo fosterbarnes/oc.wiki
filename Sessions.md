@@ -57,6 +57,13 @@ answer. The agent carries on. Stopping a session clears an open question.
 instead, press `m`, type a message, and press Enter: the agent reads the message and keeps working.
 A question reopened after a restart has no `m` option; answer it or type in the prompt instead.
 
+A typed answer can be a slash command, such as `/reExplain` or `/greet bob`. The agent gets the
+command's instructions and follows them once for that answer. The command does not stay active the
+way it does when sent from the prompt. Commands that need a turn of their own are not run: subtask
+commands, commands with their own agent, model, permissions, or tool host, push commands, and
+commands with shell output (`` !`...` ``). The agent is told to ask you to send those from the
+prompt. A question reopened after a restart sends the command as plain text.
+
 ## Long tool blocks
 
 When an edit, write, patch, or other titled tool block is taller than the screen, its title (for
