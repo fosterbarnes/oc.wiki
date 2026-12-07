@@ -124,8 +124,7 @@ answer shows in a dialog. It is not added to the conversation or the prompt hist
 alone to open an input box. It works while the session is busy, and Esc cancels it. Answers are
 text only and stop after 120 seconds.
 
-Only API providers support `/btw`. Claude Code and Cursor show "/btw is not available on
-<provider> yet".
+Only API providers support `/btw`. Claude Code shows "/btw is not available on <provider> yet".
 
 ## Queued prompts
 

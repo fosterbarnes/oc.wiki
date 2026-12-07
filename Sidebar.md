@@ -21,7 +21,7 @@ Top to bottom:
 
 - **Buttons:** Switch Session, Command Palette, oc Palette, and Subagents by default. In either palette (`ctrl+p` or `ctrl+o`), highlight any entry and press `alt+p` to add it as a button or remove it; pinned entries show `◆`. Right-click a button to remove it. **Reset sidebar buttons** in `ctrl+o` (`/sidebarReset`) brings back the defaults. New buttons go at the end; to reorder, edit `sidebar_buttons` in [Configuration](Configuration).
 - **Model and reasoning:** click to change model or cycle reasoning level. These follow the current session.
-- **Usage:** hour and week usage for Codex, Claude, Cursor, Go, and OpenRouter, with one entry per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token); `«` marks the account this session runs on. A configured Claude API-credit account gets a **Claude API** line with what oc's own turns on it cost today and this month (Claude Code's estimate, counted from v0.2.411 on; not your Console balance), or `out of credits` while it is limited. Until you pick providers, the sidebar shows only the ones you are signed in to. Two layouts, set with `usageLayout` in [Sidebar settings](#sidebar-settings): **grouped** (default) puts each account's renewal on its name line, then one line per window (`5h`, `wk`, `mo`) with a bar and a short reset time (the clock today, the weekday this week, else the date); **table** gives each Claude account and Codex one line under shared `5h` / `week` / `renew` columns, drops the renew and reset columns when the sidebar is too narrow, and shows other providers below it in the grouped style. Usage turns yellow at 80% and red at 95%. Stale numbers are dimmed; hover for their age. Click **Usage** to collapse or expand the section. If Cursor shows `sign in`, click it to paste a Cursor session cookie. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Blank lines between providers are set with `usageSpacing`. Codex, each Claude account, and Cursor also get a plan line (see [Plan renewal lines](#plan-renewal-lines)).
+- **Usage:** hour and week usage for Codex, Claude, Go, and OpenRouter, with one entry per Claude account, labeled with the name set under **Claude accounts** in the oc palette (it reads each account's saved login token to fetch the numbers: `.credentials.json` in its Claude config folder, or on macOS the login Keychain entry Claude Code keeps; it never refreshes or stores the token); `«` marks the account this session runs on. A configured Claude API-credit account gets a **Claude API** line with what oc's own turns on it cost today and this month (Claude Code's estimate, counted from v0.2.411 on; not your Console balance), or `out of credits` while it is limited. Until you pick providers, the sidebar shows only the ones you are signed in to. Two layouts, set with `usageLayout` in [Sidebar settings](#sidebar-settings): **grouped** (default) puts each account's renewal on its name line, then one line per window (`5h`, `wk`, `mo`) with a bar and a short reset time (the clock today, the weekday this week, else the date); **table** gives each Claude account and Codex one line under shared `5h` / `week` / `renew` columns, drops the renew and reset columns when the sidebar is too narrow, and shows other providers below it in the grouped style. Usage turns yellow at 80% and red at 95%. Stale numbers are dimmed; hover for their age. Click **Usage** to collapse or expand the section. Pick providers with `Configure usage providers`; picking any saves your own list, and **Show connected providers** there goes back to the automatic list. Blank lines between providers are set with `usageSpacing`. Codex and each Claude account also get a plan line (see [Plan renewal lines](#plan-renewal-lines)).
 - **Context, MCP, and LSP** (from stock OpenCode). An MCP server shows **Connecting** while it
   connects or reconnects after startup, then its result.
 - **Plugins:** every configured server and TUI plugin with its version and any load error. Opens by itself when a plugin failed. A failed plugin or MCP server also shows an error toast; see [Troubleshooting](Troubleshooting).
@@ -37,7 +37,7 @@ them by hand.
 
 ## Plan renewal lines
 
-Codex, each Claude account, and Cursor show when the plan renews: `Renews ~11/14 (18d)` on the name
+Codex and each Claude account show when the plan renews: `Renews ~11/14 (18d)` on the name
 line in the grouped layout, `18d` in the table's `renew` column. Click it to open that provider's
 billing page. It turns yellow within 3 days of the date and once a plan has ended.
 
@@ -47,7 +47,6 @@ Where the date comes from:
   login refreshes, so an older login reads `Renewal date unknown` until then.
 - **Claude:** the subscription start date in that account's Claude Code profile (`.claude.json`),
   assumed monthly. It is marked `~` because an annual plan or a plan change makes it wrong.
-- **Cursor:** the end of the billing cycle Cursor reports.
 
 To fix a wrong or missing date, add an entry with that `provider` to `usageSubscriptions` in
 [Sidebar settings](#sidebar-settings): a day of the month, or an end date as `YYYY-MM-DD` for a
@@ -75,16 +74,14 @@ shell's syntax (PowerShell or zsh/bash), so either default works.
 Settings are in `sidebar.json` in oc's config folder (`%USERPROFILE%\.config\opencode\sidebar.json`;
 macOS `~/.config/opencode/sidebar.json`). The script menu and `Configure usage providers` write it for you; the MCP
 and LSP switches are set only here. Pins, favorites, and file roots are saved per project in
-`.local\state\opencode\sidebar` under your user folder, never in the project. A Cursor usage token
-you paste is kept in its own owner-only `cursor-session` file in oc's data folder
-(`.local\share\opencode`), next to `auth.json`.
+`.local\state\opencode\sidebar` under your user folder, never in the project.
 
 | Key | Values | Default | What it does |
 |---|---|---|---|
 | `visibility.showMcp` | Boolean | `true` | Shows the MCP section. |
 | `visibility.showLsp` | Boolean | `true` | Shows the LSP section. |
-| `usageProviders` | `openai`, `cursor`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | Unset: every provider with a login | Selects the provider usage meters shown. |
-| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`, `cursor`) and `"account"` (Claude config folder) | `[]` | Manual plan dates. An entry with `provider` (and `account` for one Claude login) overrides that plan line; entries without `provider` are ignored. |
+| `usageProviders` | `openai`, `opencode-go`, `openrouter`, `claude-code`; `[]` disables all | Unset: every provider with a login | Selects the provider usage meters shown. |
+| `usageSubscriptions` | Array of `{ "label", "renewDay": 1..31 }` or `{ "label", "endsOn": "YYYY-MM-DD" }`, optionally with `"provider"` (`openai`, `claude-code`) and `"account"` (Claude config folder) | `[]` | Manual plan dates. An entry with `provider` (and `account` for one Claude login) overrides that plan line; entries without `provider` are ignored. |
 | `usageLayout` | `grouped`, `table` | `grouped` | `grouped`: a name line, then one line per window with a bar. `table`: one line per Claude account and Codex under shared columns. |
 | `usageSpacing` | Boolean | `false` | Puts a blank line between providers in the Usage section. |
 | `scripts.shell.executable` | Command or path | `pwsh` | Selects the shell for package scripts. |
@@ -101,6 +98,6 @@ you paste is kept in its own owner-only `cursor-session` file in oc's data folde
 | `scripts.languages[].extensions` | Array of extensions | Existing extensions; new language uses `[]` | Selects file extensions recognized as runnable scripts. Extensions are normalized to lowercase with a leading dot. |
 
 Older oc builds kept these settings in `.config\openSidebar\config.json` under your user folder and
-in each project's `.config/openSidebar.json`. The first time a sidebar opens, oc copies them (and an
-old Cursor token) into the files above. It never changes or deletes the old files and stops reading
+in each project's `.config/openSidebar.json`. The first time a sidebar opens, oc copies them into
+the files above. It never changes or deletes the old files and stops reading
 them after the copy; delete them once you no longer run an older build.

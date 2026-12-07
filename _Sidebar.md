@@ -13,7 +13,6 @@
 **Models**
 - [Claude Code](Claude-Code)
 - [Claude Agent](Claude-Agent)
-- [Cursor](Cursor)
 
 **Reference**
 - [Configuration](Configuration)

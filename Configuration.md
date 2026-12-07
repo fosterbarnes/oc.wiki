@@ -84,7 +84,7 @@ Claude Code provider options are on the [Claude Code](Claude-Code#claude-provide
 oc asks for as much output as the model's `limit.output` allows, up to 256,000 tokens, but never
 more than what still fits in the context window after the prompt. Models with no output limit get
 32,000. When a reply stops because it hit the output limit, oc asks the model to continue, up to
-twice in a row. Claude Code and Cursor chats handle this themselves.
+twice in a row. Claude Code chats handle this themselves.
 
 OpenAI-compatible models (`npm: "@ai-sdk/openai-compatible"`) that differ from the usual Chat
 Completions shape can set `compatibility` on the model in `provider.<id>.models.<id>`:
@@ -126,7 +126,7 @@ Completions shape can set `compatibility` on the model in `provider.<id>.models.
 | `prompt.max_width` | Positive integer or `auto` | `75` | Maximum width of the Home prompt. `auto` uses 70% of the terminal width, at least 75. |
 | `smooth_streaming` **(beta)** | Boolean | `false` | Reveals streamed replies and reasoning at a steady pace instead of in bursts, about 130 ms behind arrival. A finished part shows its full text at once. Toggle it with **Smooth streaming** in `ctrl+o`. |
 | `daily_theme` **(beta)** | Boolean | `false` | Uses a different built-in theme each day, changing at local midnight. Every oc user on the same version gets the same theme on the same date. While on, it overrides `theme` and your saved pick, which comes back when you turn it off. Picking a theme in **Themes** turns it off. Toggle it with **Daily theme** in `ctrl+o`. |
-| `auto_confirm_updates` | Boolean | `false` | Third party updates install without the confirm prompt, so updating can close Claude Desktop, Cursor, and ChatGPT without asking. PowerShell and WezTerm still show their Windows admin prompt, and PowerShell the macOS password prompt for Microsoft's installer. Toggle it with **Auto confirm updates** in `ctrl+o`. |
+| `auto_confirm_updates` | Boolean | `false` | Third party updates install without the confirm prompt, so updating can close Claude Desktop and ChatGPT without asking. PowerShell and WezTerm still show their Windows admin prompt, and PowerShell the macOS password prompt for Microsoft's installer. Toggle it with **Auto confirm updates** in `ctrl+o`. |
 | `palette_keys` | Object mapping command names to key chords | `{}` | Hotkeys for palette commands, set with **Set hotkey** (`ctrl+k`) in the command list. |
 | `keybinds.<name>` | Binding | Depends on `keybind_preset` | Rebinds one command. Names and defaults for both layouts are in [docs/keybinds.md](https://github.com/fosterbarnes/oc/blob/main/docs/keybinds.md). |
 

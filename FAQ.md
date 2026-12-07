@@ -1,7 +1,7 @@
-## Do I need Claude Code or Cursor subscriptions?
+## Do I need a Claude Code subscription?
 
-No. oc works with any model stock OpenCode supports. The Claude Code and Cursor models are extras
-for people who already pay for those plans.
+No. oc works with any model stock OpenCode supports. The Claude Code models are an extra for
+people who already pay for a Claude plan.
 
 ## Does this replace OpenCode?
 
@@ -17,9 +17,8 @@ For chat, oc runs the official, unmodified Claude Code CLI, which you sign in to
 Anthropic's own login. Anthropic's Claude Code terms describe signing in to the unmodified Claude
 Code CLI with your own subscription as allowed, and forbid third-party apps that use subscription
 credentials directly. One exception to be aware of: the Claude usage meter in the sidebar
-(shown when the CLI is signed in) reads the CLI's saved token to fetch your usage numbers. The Cursor provider talks
-to Cursor's service in an unofficial way. oc is not affiliated with Anthropic, Cursor, or OpenAI;
-you are responsible for following each provider's terms.
+(shown when the CLI is signed in) reads the CLI's saved token to fetch your usage numbers. oc is not affiliated with
+Anthropic or OpenAI; you are responsible for following each provider's terms.
 
 ## Why doesn't `ctrl+c` quit?
 

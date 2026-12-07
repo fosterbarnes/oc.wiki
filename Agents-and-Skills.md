@@ -77,7 +77,7 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
   pushed commit, and lets the session auto-delete
   ([Sessions](Sessions#names)).
   Claude Code's WebSearch has no oc version, so it follows the command's `websearch` permission,
-  and `websearch: oc` turns it off. Normal oc models always use oc's tools, and Cursor already runs its tools through oc.
+  and `websearch: oc` turns it off. Normal oc models always use oc's tools.
 
 ## Agent files
 

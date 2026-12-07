@@ -58,9 +58,6 @@ once per terminal type.
 `VISUAL`, or `EDITOR`) is a `.cmd` or `.bat` file, such as VS Code's `code`. Set `openEditedWith`
 to the editor's `.exe` ([Configuration](Configuration#tuijson-or-tuijsonc)).
 
-**"Cursor requires Node.js for its HTTP/2 transport"** Install Node.js and make sure `node` is on
-PATH. If the Cursor relay is missing, that can fail before the Node.js check.
-
 **"Install es.exe and add it to PATH for file search"** or **"Everything search needs es.exe..."**
 Install [Everything](https://www.voidtools.com/) and its command-line tool, keep Everything
 running, and put `es.exe` on PATH.
@@ -87,13 +84,13 @@ If revive is blocked on an older build, use the manual [build and install script
 anything: memory in use (on Windows split into programs, Windows kernel, and the rest; on macOS
 total and free memory), uptime, the 15
 processes using the most memory and the 10 using the most CPU, every oc, opencode, Claude,
-ChatGPT, Codex, and Cursor process with everything it started, which oc owns each `claude.exe`,
+ChatGPT, and Codex process with everything it started, which oc owns each `claude.exe`,
 and flagged problems such as processes left behind by an oc that exited. Run it when memory is
 high, before anything is closed.
 
 **Kill all AI processes** (or `/killall`) writes the same report, asks to confirm, then stops all
-of those processes, this oc and its terminal windows included. Unsaved work in Cursor or the
-Claude, ChatGPT, and Codex apps is lost. Its window lists anything that failed to stop or started
+of those processes, this oc and its terminal windows included. Unsaved work in the Claude,
+ChatGPT, and Codex apps is lost. Its window lists anything that failed to stop or started
 again.
 
 Both write `killall-<time>.log` and a `.json` copy to `%LOCALAPPDATA%\oc\killall` (macOS:
@@ -136,7 +133,3 @@ the capture fails, an `.error.txt` with the same name is written instead. The co
 the process does not pick the request up within 5 seconds: it is not oc, it runs an older build,
 or a capture of that kind is still running. `OPENCODE_AUTO_HEAP_SNAPSHOT=1` still writes a heap
 snapshot on its own when memory passes 2 GB.
-
-Cursor wire debugging is separate. Set `CURSOR_PROVIDER_DEBUG=1` or `true`; optionally set
-`CURSOR_PROVIDER_DEBUG_FILE` to choose its log file. Otherwise it writes to a temp-folder
-`cursor-provider-logs-...` path.

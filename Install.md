@@ -6,7 +6,6 @@ What oc needs, how to install it, and how to remove it.
 |---|---|
 | oc | Windows 10 or 11, x64; PowerShell 7 (`pwsh`) on PATH. macOS (Apple Silicon) is newer and less tested, with no installer yet: see [macOS](#macos). Linux is not supported yet. Full Windows, macOS, and Linux support ships on or before 0.3.0. |
 | Claude Code models | Claude Code CLI (`claude`), installed and signed in |
-| Cursor models | Node.js on PATH and a Cursor account |
 | Sidebar file search | [Everything](https://www.voidtools.com/) running, with `es.exe` on PATH |
 | Scripts or sub-agents opening in a new tab | WezTerm or Windows Terminal |
 | Pasting images with `ctrl+v` | WezTerm |
@@ -28,8 +27,7 @@ What oc needs, how to install it, and how to remove it.
 3. Leave **Set up dependencies** checked on the last page. The **oc Dependency Installer** window lists
    what oc can use, shows what is already installed, and installs the checked items. PowerShell 7
    is required (filled purple dot); Git, Node.js, Everything + `es.exe`, WezTerm, and the Claude
-   Code and Codex CLIs start checked (purple ring, **Default**); the Cursor CLI and the desktop apps
-   are optional. Hover a header icon or dot for its meaning. Once WezTerm is installed, the oc
+   Code and Codex CLIs start checked (purple ring, **Default**); the desktop apps are optional. Hover a header icon or dot for its meaning. Once WezTerm is installed, the oc
    shortcuts open oc inside it. Machine-wide installers (PowerShell, Git, Node.js, Everything,
    WezTerm) and the Claude and Codex desktop apps each ask for admin approval. The second checkbox column (monitor
    icon) adds a desktop shortcut for any installed or ticked item (none by default); CLI shortcuts
@@ -53,8 +51,7 @@ Reopen **oc Dependency Installer** from the Start menu any time to check or add 
 
 The first launch starts the background server. Later launches connect to it, so they open faster.
 
-To use Claude Code models, install and sign in to the Claude Code CLI first. To use Cursor models,
-pick a Cursor model in `/models` and sign in through your browser.
+To use Claude Code models, install and sign in to the Claude Code CLI first.
 
 ### macOS
 

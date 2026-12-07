@@ -48,7 +48,7 @@ replies into the session, and the context % updates while a turn is still runnin
   and a row in **Update all**; one installed later appears the next time you open the palette.
   A toast shows each
   item's progress: download percent, verifying, and installing time. **Auto confirm updates**
-  installs without the confirm prompt, which can close Claude Desktop, Cursor, and ChatGPT
+  installs without the confirm prompt, which can close Claude Desktop and ChatGPT
   without asking. Account switching, warm-up, and auto-resume stay under **Third party harness
   management**. Running chats keep the old CLI until their process restarts.
 

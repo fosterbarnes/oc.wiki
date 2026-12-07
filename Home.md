@@ -1,5 +1,5 @@
-**oc** is a build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code and
-Cursor models, one session list for every project, a background server for fast launches, and a
+**oc** is a build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code
+models, one session list for every project, a background server for fast launches, and a
 sidebar with usage, files, scripts, and sub-agents.
 
 > [!NOTE]
@@ -11,8 +11,8 @@ sidebar with usage, files, scripts, and sub-agents.
 
 1. **Install:** follow [Install](Install).
 2. **Open a project:** run `oc <folder>`, or `occ` to reopen your last session. See [Launching](Launching).
-3. **Pick a model:** press `ctrl+m`. To use your Claude or Cursor subscription, see
-   [Claude Code](Claude-Code) or [Cursor](Cursor).
+3. **Pick a model:** press `ctrl+m`. To use your Claude subscription, see
+   [Claude Code](Claude-Code).
 4. **Find oc's commands:** press `ctrl+o` for the oc command list.
 
 `ctrl+c` does not quit in oc. Quit with `ctrl+x` then `q`, or `/exit`. See [Keybinds](Keybinds).
@@ -28,7 +28,6 @@ sidebar with usage, files, scripts, and sub-agents.
 | Learn or change the keys | [Keybinds](Keybinds) |
 | Use my Claude subscription, or several Claude accounts | [Claude Code](Claude-Code) |
 | Use OpenCode's Claude Agent provider with my Claude Code login | [Claude Agent](Claude-Agent) |
-| Use my Cursor subscription | [Cursor](Cursor) |
 | Write agents, commands, and skills | [Agents and Skills](Agents-and-Skills) |
 | Look up a setting | [Configuration](Configuration) |
 | Find separate projects that work with oc | [Companion Tools](Companion-Tools) |

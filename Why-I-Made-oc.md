@@ -25,7 +25,7 @@ For example:
 - Sending a prompt marks the session in progress. Agents can mark their own session complete when done, if you allow the `session_complete` permission. See [Sessions](Sessions).
 - More info is on the rest of this wiki, starting at [Home](Home).
 
-Another thing you may not be used to lol... if you have an existing Cursor AI subscription plan or Claude Code subscription plan, oc knows how to interact with Cursor and Claude Code harnesses. (not talking API keys. those work out of the box with OpenCode. I'm talking monthly/yearly subscriptions)
+Another thing you may not be used to lol... if you have an existing Claude Code subscription plan, oc knows how to interact with the Claude Code harness. (not talking API keys. those work out of the box with OpenCode. I'm talking monthly/yearly subscriptions)
 At the end of the day, this means that you may select any model from some subscriptions you already pay for under the same exact /models menu where your native-to-OpenCode models live. While this may FEEL like you are 'hacking' around the system to somehow get external-harnessed-models to somehow 'expose' the underlying model API or system to 'get in'.... that's not how it works at all lmao.
 
 It's really just a simple deterministic system designed around harness interaction, skills, and tool translation. The intention is not to replace the products it works with. For how this fits each provider's terms, see the [FAQ](FAQ#is-using-my-claude-subscription-this-way-allowed). The intention is to give a user a more streamlined, simplified general workflow solution, while leaving harness-specific features like computer use and others to their respective 'host' harness.
@@ -34,9 +34,11 @@ That's also why, to get the full experience, oc assumes the user has:
 
 - OpenAI ChatGPT $20 monthly plan (Codex, through stock OpenCode's own connection)
 - Claude Code $20 monthly plan
-- Cursor AI $20 monthly plan
 
-These are my own subscriptions and habits, not requirements (see the [FAQ](FAQ#do-i-need-claude-code-or-cursor-subscriptions)). You may have one, two, all three, or none and oc will still work, but oc was designed for this model access environment. Many of its tools were built to make efficient use of three separate $20 desktop app plans under one simple coding harness.
+These are my own subscriptions and habits, not requirements (see the [FAQ](FAQ#do-i-need-a-claude-code-subscription)). You may have one, both, or none and oc will still work, but oc was designed for this model access environment. Many of its tools were built to make efficient use of separate $20 desktop app plans under one simple coding harness.
+
+> [!NOTE]
+> oc's Cursor support was removed on 2026-12-07. The Cursor parts below describe how I worked before that.
 
 Day to day, I find my usage goes like this (written while Opus 5.5 is leading):
 
