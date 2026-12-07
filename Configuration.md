@@ -157,6 +157,10 @@ value for a hidden key. `{env:...}` and
 `{file:...}` references are copied as written. Backup copies are skipped: files ending in `.bak`,
 `.bak-<anything>`, `.orig`, or `~`.
 
+The `local` folder (`~/.config/opencode/local`) belongs to one machine: it is never exported or
+synced, and nothing imported or synced can write into it. Put per-machine files there, such as a
+machine rules file that a shared `AGENTS.md` imports with a line like `@~/.config/opencode/local/machine.md`.
+
 Pickers show items as a tree: type, then folder (or settings key), then item. `enter` toggles a
 row and everything under it (`[x]` all, `[-]` some, `[ ]` none). **Tag** rows at the bottom group
 items across types: **Windows-only** (`.ps1`, `.psm1`, `.bat`, `.cmd`, `.exe`, Windows paths),
