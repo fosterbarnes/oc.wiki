@@ -18,6 +18,14 @@ How oc extends OpenCode's slash commands, skills, agents, and agent tools.
 - **Hot reload:** add or edit a command or skill file, including in a new `.opencode` folder,
   and the next `/` menu has the change. If a file breaks, oc keeps the last version that worked
   and shows a toast.
+- **Other harnesses' skills:** oc palette (`ctrl+o`) **Claude Code skills** and **Codex / Agents
+  skills** turn loading of `~/.claude/skills` and `~/.agents/skills` on or off. Claude Code's
+  folder is off by default, because it holds Claude's own claude.ai skills, which need
+  Claude-only tools; `~/.agents/skills` is on. When on, oc reads `~/.claude/skills` the way
+  Claude Code does: only `~/.claude/skills/<name>/SKILL.md`, never the deeper `synced` or `.trash`
+  copies. The change applies at once, without a restart, and
+  is saved as `skills.claude_code` / `skills.agents` in `opencode.jsonc`. A project's own
+  `.claude/skills` and `.agents/skills` folders always load.
 - **Labels:** the `/` menu marks where each entry comes from: `:(oc)`, `:(command)`, `:(mcp)`,
   `:(skill)`. A command wins over a skill with the same name.
 - **Favorites:** `ctrl+f` in the `/` menu pins an entry to the top of the empty search.
