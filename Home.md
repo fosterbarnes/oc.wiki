@@ -1,3 +1,8 @@
+> [!WARNING]
+> This wiki is out of date. oc is being cleaned up: features are being reviewed and some will be
+> removed, so pages here may describe behavior that changed or no longer exists. The wiki will be
+> rewritten once the cleanup is done.
+
 **oc** is a build of [OpenCode](https://github.com/anomalyco/opencode) with extra features: Claude Code
 models, one session list for every project, a background server for fast launches, and a
 sidebar with usage, files, scripts, and sub-agents.
